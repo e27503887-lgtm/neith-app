@@ -1,17 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { Syne, Inter } from "next/font/google";
-import Navbar from "./Navbar";
-import Sidebar from "./components/Sidebar";
-import Footer from "./components/Footer";
-import MobileTabBar from "./components/MobileTabBar";
-import PageTransition from "./components/PageTransition";
-import NotificationSystem from "./components/NotificationSystem";
-import BrandSplash from "./components/BrandSplash";
-import InviteConsumer from "./components/InviteConsumer";
-import ComposePostHost from "./components/ComposePostHost";
+import AppShell from "./components/AppShell";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
-import InstallPWAButton from "./components/InstallPWAButton";
 import "./globals.css";
 
 // Başlık fontu: Syne (700–800). Değişken font olduğundan weight belirtmeye
@@ -78,21 +69,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="tr" className={`${syne.variable} ${inter.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        <Navbar />
-        <Sidebar />
-        <div className="lg:ml-16 flex min-h-screen flex-col">
-          <div className="flex-1">
-            <PageTransition>{children}</PageTransition>
-          </div>
-          <Footer />
-        </div>
-        <NotificationSystem />
-        <MobileTabBar />
-        <BrandSplash />
-        <InviteConsumer />
-        <ComposePostHost />
+        <AppShell>{children}</AppShell>
         <ServiceWorkerRegister />
-        <InstallPWAButton />
         <Analytics />
       </body>
     </html>

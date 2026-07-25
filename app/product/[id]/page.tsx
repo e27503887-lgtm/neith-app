@@ -10,6 +10,10 @@ import StartChatButton from "../../components/StartChatButton";
 import CommentSection from "../../components/CommentSection";
 import ProductActions from "./ProductActions";
 import ProductGallery from "./ProductGallery";
+import FabricFitCard from "../../components/product/fabric/FabricFitCard";
+import SizeAdvisorCard from "../../components/SizeAdvisorCard";
+import ModestBadge from "../../components/product/fabric/ModestBadge";
+import { formatModestBreakdown } from "@/lib/modest";
 import CompleteTheLook from "../../components/CompleteTheLook";
 import SocialProofLine from "../../components/SocialProofLine";
 import ReportTrigger from "../../components/ReportTrigger";
@@ -156,6 +160,41 @@ export default async function ProductDetailPage({ params }: Props) {
                 </div>
               )}
             </div>
+
+            <ModestBadge
+              score={product.modest_score ?? null}
+              expandable
+              breakdown={formatModestBreakdown({
+                opacity_score: product.opacity_score ?? null,
+                lining_type: product.lining_type ?? null,
+                slit_info: product.slit_info ?? null,
+                sleeve_length: product.sleeve_length ?? null,
+                length_reference: product.length_reference ?? null,
+              })}
+            />
+
+            <SizeAdvisorCard
+              product={{
+                id: product.id,
+                category: product.category,
+                fit: product.fit ?? null,
+                stretch_level: product.stretch_level ?? null,
+                fabric_composition: product.fabric_composition ?? null,
+                fit_feedback: product.fit_feedback ?? null,
+              }}
+            />
+
+            <FabricFitCard
+              fit={product.fit ?? null}
+              stretchLevel={product.stretch_level ?? null}
+              opacityScore={product.opacity_score ?? null}
+              composition={product.fabric_composition ?? null}
+              modelReference={product.model_reference ?? null}
+              liningType={product.lining_type ?? null}
+              slit={product.slit_info ?? null}
+              sleeveLength={product.sleeve_length ?? null}
+              garmentLength={product.garment_length ?? null}
+            />
 
             <div className="flex items-center gap-3">
               <Link

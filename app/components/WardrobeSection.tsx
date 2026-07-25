@@ -7,7 +7,8 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2, Wand2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../utils/supabase";
 import { getCategoryLabel } from "@/lib/categories";
@@ -15,6 +16,7 @@ import { normalizeWardrobeLabel, WARDROBE_OTHER_LABEL, type WardrobeItem } from 
 import AddWardrobeItemModal from "./AddWardrobeItemModal";
 
 export default function WardrobeSection({ user }: { user: User }) {
+  const router = useRouter();
   const [items, setItems] = useState<WardrobeItem[] | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<WardrobeItem | null>(null);
@@ -149,6 +151,18 @@ export default function WardrobeSection({ user }: { user: User }) {
                             revealed ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                           }`}
                         >
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              router.push(`/ne-giysem?lock=${item.id}`);
+                            }}
+                            aria-label="Bu parçayla ne giyerim?"
+                            title="Bu parçayla ne giyerim?"
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-dark hover:bg-primary-hover transition-colors"
+                          >
+                            <Wand2 size={13} strokeWidth={1.5} />
+                          </button>
                           <button
                             type="button"
                             onClick={(e) => {

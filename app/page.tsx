@@ -339,9 +339,17 @@ export default async function Home({ searchParams }: Props) {
           <p className="text-gray-500 text-sm mt-3">
             Kombinlerini keşfettir, sevmediğin parçalara yeni bir sahip bul — hepsi tek bir yerde.
           </p>
-          <a href="#feed" className="btn-primary mt-6">
-            Keşfet
-          </a>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a href="#feed" className="btn-primary">
+              Keşfet
+            </a>
+            <Link
+              href="/listings?modest=1"
+              className="inline-flex items-center gap-1.5 border border-primary text-ink text-xs uppercase tracking-wide px-3 py-2 hover:bg-primary hover:text-dark transition-colors"
+            >
+              Kapalı Giyim
+            </Link>
+          </div>
         </div>
       </section>
 

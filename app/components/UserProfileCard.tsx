@@ -122,6 +122,21 @@ export default function UserProfileCard({
       </div>
 
       <div className="p-6">
+        {isOwner && (
+          <Link
+            href="/profile/beden-pasaportu"
+            className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-black/5 px-5 py-4 transition-colors hover:border-primary"
+          >
+            <div>
+              <p className="text-sm font-semibold text-ink">Beden Pasaportum</p>
+              <p className="text-xs text-gray-500">
+                Sana özel beden önerisi için ölçülerini gir — yalnızca sen görürsün.
+              </p>
+            </div>
+            <span className="text-primary text-sm font-medium whitespace-nowrap">Aç →</span>
+          </Link>
+        )}
+
         <div className="flex items-center justify-between gap-4 mb-6">
           <div>
             <p className="text-sm uppercase tracking-[0.24em] text-gray-500">Paylaşılan Kombinler</p>

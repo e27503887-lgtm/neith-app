@@ -1,0 +1,45 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Navbar from "../Navbar";
+import Sidebar from "./Sidebar";
+import Footer from "./Footer";
+import MobileTabBar from "./MobileTabBar";
+import PageTransition from "./PageTransition";
+import NotificationSystem from "./NotificationSystem";
+import BrandSplash from "./BrandSplash";
+import InviteConsumer from "./InviteConsumer";
+import ComposePostHost from "./ComposePostHost";
+import InstallPWAButton from "./InstallPWAButton";
+
+// Global site "chrome"u (header/footer/nav ve markalı yardımcılar) yalnızca
+// normal route'larda render eder. /kutlama izole bir sürpriz route'tur:
+// marka izolasyonu gereği orada HİÇBİR chrome (nav/footer/tema yardımcıları)
+// görünmez ve sayfa kendi bağımsız görünümünü kullanır.
+export default function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isolated = pathname?.startsWith("/kutlama");
+
+  if (isolated) {
+    return <>{children}</>;
+  }
+
+  return (
+    <>
+      <Navbar />
+      <Sidebar />
+      <div className="lg:ml-16 flex min-h-screen flex-col">
+        <div className="flex-1">
+          <PageTransition>{children}</PageTransition>
+        </div>
+        <Footer />
+      </div>
+      <NotificationSystem />
+      <MobileTabBar />
+      <BrandSplash />
+      <InviteConsumer />
+      <ComposePostHost />
+      <InstallPWAButton />
+    </>
+  );
+}

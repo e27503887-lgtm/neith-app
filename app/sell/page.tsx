@@ -18,6 +18,7 @@ import CategoryPicker from "../components/CategoryPicker";
 import StyleTagPicker from "../components/StyleTagPicker";
 import FitPicker from "../components/FitPicker";
 import FabricPicker from "../components/FabricPicker";
+import FabricInfoSection from "../components/FabricInfoSection";
 import PhotoTipCard from "../components/PhotoTipCard";
 import FieldHint from "../components/FieldHint";
 
@@ -25,6 +26,20 @@ function validateTitle(value: string): string | null {
   if (!value.trim()) return "Başlık gerekli.";
   if (value.trim().length < 3) return "Başlık en az 3 karakter olmalı.";
   return null;
+}
+
+// File'ı ham base64'e çevirir (data URL ön ekini atar) — Ximilar köprüsüne
+// gönderim için.
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === "string" ? reader.result : "";
+      resolve(result.split(",")[1] ?? "");
+    };
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
 }
 
 function validatePrice(value: string): string | null {
@@ -43,6 +58,22 @@ import {
 } from "@/lib/colors";
 import type { Fit } from "@/lib/outfit-engine";
 import type { Fabric } from "@/lib/fabric";
+import {
+  suggestStretchFromElastane,
+  elastanePercent,
+  MATERIAL_LABELS,
+  type CompositionEntry,
+  type StretchLevel,
+  type FabricWeightFeel,
+} from "@/lib/fabricComposition";
+import type { XimilarSuggestion } from "@/lib/ximilar";
+import type {
+  LiningType,
+  SlitInfo,
+  SleeveLength,
+  GarmentLength,
+  HemPosition,
+} from "@/lib/modest";
 
 const MAX_FILES = 5;
 const MAX_VIDEO_SIZE = 25 * 1024 * 1024;
@@ -69,6 +100,22 @@ export default function SellPage() {
   const [styleTag, setStyleTag] = useState<string | null>(null);
   const [fit, setFit] = useState<Fit | null>(null);
   const [fabric, setFabric] = useState<Fabric | null>(null);
+  const [composition, setComposition] = useState<CompositionEntry[]>([]);
+  const [stretchLevel, setStretchLevel] = useState<StretchLevel | null>(null);
+  const [stretchManual, setStretchManual] = useState(false);
+  const [opacityScore, setOpacityScore] = useState<number | null>(null);
+  const [fabricWeight, setFabricWeight] = useState<FabricWeightFeel | null>(null);
+  const [modelHeightCm, setModelHeightCm] = useState<number | null>(null);
+  const [modelSizeWorn, setModelSizeWorn] = useState<string | null>(null);
+  // Ximilar önerisi (opsiyonel, flag'e bağlı). Sadece satıcı "Uygula" derse
+  // form alanlarını doldurur; auto_tags ham etiketleri submit'te kaydedilir.
+  const [fabricSuggestion, setFabricSuggestion] = useState<XimilarSuggestion | null>(null);
+  const [autoTags, setAutoTags] = useState<unknown>(null);
+  const [liningType, setLiningType] = useState<LiningType | null>(null);
+  const [slit, setSlit] = useState<SlitInfo | null>(null);
+  const [sleeveLength, setSleeveLength] = useState<SleeveLength | null>(null);
+  const [garmentLength, setGarmentLength] = useState<GarmentLength | null>(null);
+  const [hemPosition, setHemPosition] = useState<HemPosition | null>(null);
   const [dominantColor, setDominantColor] = useState<string | null>(null);
   const [colorGroup, setColorGroup] = useState<ColorGroup | null>(null);
   const [colorManual, setColorManual] = useState(false);
@@ -146,7 +193,63 @@ export default function SellPage() {
       setMedia(next);
       void updateAutoColor(next);
       void updateAutoCategory(next);
+      void updateFabricSuggestions(next);
     }
+  }
+
+  // Kapak fotoğrafını Ximilar köprüsüne gönderir (flag kapalıysa server
+  // sessizce boş döner). Öneri gelirse satıcı onayına sunulur; auto_tags
+  // ham etiketleri submit'e kadar bekletilir. Hata durumunda sessiz kalır.
+  async function updateFabricSuggestions(items: MediaItem[]) {
+    const firstImage = items.find((m) => m.type === "image");
+    if (!firstImage) return;
+
+    try {
+      const compressed = await compressImage(firstImage.file, "main");
+      const base64 = await fileToBase64(compressed);
+
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session) return;
+
+      const res = await fetch("/api/fabric-tags", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ image_base64: base64 }),
+      });
+
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data?.enabled || !data?.suggestion) return;
+
+      const suggestion = data.suggestion as XimilarSuggestion;
+      if (!suggestion.category && suggestion.materials.length === 0) return;
+
+      setFabricSuggestion(suggestion);
+      setAutoTags(data.auto_tags ?? null);
+    } catch {
+      // Sessiz düşüş — öneri katmanı hiçbir zaman satıcıyı engellememeli.
+    }
+  }
+
+  // Satıcı "Uygula" derse önerilen kategori/malzemeleri forma yazar. Malzeme
+  // yüzdeleri boş bırakılır; satıcı doldurur (otomatik yüzde atanmaz).
+  function applyFabricSuggestion() {
+    if (!fabricSuggestion) return;
+    if (fabricSuggestion.category) {
+      setCategory(fabricSuggestion.category);
+      setCategoryAutoDetected(false);
+    }
+    if (fabricSuggestion.materials.length > 0) {
+      handleCompositionChange(
+        fabricSuggestion.materials.map((material) => ({ material, percent: NaN }))
+      );
+    }
+    setFabricSuggestion(null);
   }
 
   // Kapak fotoğrafından dominant rengi hesaplar; kullanıcı elle renk
@@ -188,6 +291,20 @@ export default function SellPage() {
     const next = media.filter((_, i) => i !== index);
     setMedia(next);
     void updateAutoColor(next);
+  }
+
+  // Kompozisyon değişince, kullanıcı esneme payını elle seçmediyse elastan
+  // yüzdesinden öneri yapar (yalnızca ön-doldurma, üzerine yazılabilir).
+  function handleCompositionChange(next: CompositionEntry[]) {
+    setComposition(next);
+    if (stretchManual) return;
+    const suggestion = suggestStretchFromElastane(elastanePercent(next));
+    setStretchLevel(suggestion);
+  }
+
+  function handleStretchChange(value: StretchLevel | null) {
+    setStretchManual(true);
+    setStretchLevel(value);
   }
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
@@ -264,6 +381,26 @@ export default function SellPage() {
 
     const coverImage = uploadedMedia.find((m) => m.type === "image")?.url ?? uploadedMedia[0].url;
 
+    // Geçerli kompozisyon satırları (malzeme seçili + yüzde > 0). Hiç yoksa null.
+    const cleanComposition = composition
+      .filter((e) => Number.isFinite(e.percent) && e.percent > 0)
+      .map((e) => ({ material: e.material, percent: e.percent }));
+
+    const modelReference =
+      modelHeightCm != null || modelSizeWorn
+        ? { height_cm: modelHeightCm, size_worn: modelSizeWorn }
+        : null;
+
+    // Etek ucu referansı: model boyu (Faz 1) + etek ucu konumu birlikte.
+    const lengthReference =
+      hemPosition || modelHeightCm != null
+        ? {
+            model_height_cm: modelHeightCm,
+            hem_position: hemPosition,
+            touches_ground: hemPosition === "yerde",
+          }
+        : null;
+
     const { data: insertedProduct, error: insertError } = await supabase
       .from("products")
       .insert([
@@ -281,6 +418,17 @@ export default function SellPage() {
           image_url: coverImage,
           username,
           user_id: user.id,
+          fabric_composition: cleanComposition.length > 0 ? cleanComposition : null,
+          stretch_level: stretchLevel,
+          opacity_score: opacityScore,
+          fabric_weight: fabricWeight,
+          model_reference: modelReference,
+          auto_tags: autoTags,
+          lining_type: liningType,
+          slit_info: slit,
+          sleeve_length: sleeveLength,
+          garment_length: garmentLength,
+          length_reference: lengthReference,
         },
       ])
       .select("id")
@@ -321,6 +469,20 @@ export default function SellPage() {
     setStyleTag(null);
     setFit(null);
     setFabric(null);
+    setComposition([]);
+    setStretchLevel(null);
+    setStretchManual(false);
+    setOpacityScore(null);
+    setFabricWeight(null);
+    setModelHeightCm(null);
+    setModelSizeWorn(null);
+    setFabricSuggestion(null);
+    setAutoTags(null);
+    setLiningType(null);
+    setSlit(null);
+    setSleeveLength(null);
+    setGarmentLength(null);
+    setHemPosition(null);
     setDominantColor(null);
     setColorGroup(null);
     setColorManual(false);
@@ -409,6 +571,66 @@ export default function SellPage() {
           <StyleTagPicker value={styleTag} onChange={setStyleTag} />
 
           <FabricPicker value={fabric} onChange={setFabric} />
+
+          {fabricSuggestion && (
+            <div className="border border-primary bg-surface p-4">
+              <p className="text-sm text-ink mb-1">
+                Öneri:{" "}
+                <span className="font-medium">
+                  {fabricSuggestion.materials.map((m) => MATERIAL_LABELS[m]).join(", ")}
+                  {fabricSuggestion.materials.length > 0 && fabricSuggestion.category ? " · " : ""}
+                  {fabricSuggestion.category ? "kategori tespit edildi" : ""}
+                </span>{" "}
+                — doğru mu?
+              </p>
+              <p className="text-xs text-gray-500 mb-3">
+                Fotoğraftan otomatik tahmin. Uygularsan alanları doldururuz, yüzdeleri sen
+                girersin.
+              </p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={applyFabricSuggestion}
+                  className="text-xs uppercase tracking-wide px-3 py-1.5 bg-primary text-dark border border-primary"
+                >
+                  Uygula
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFabricSuggestion(null)}
+                  className="text-xs uppercase tracking-wide px-3 py-1.5 border border-neutral-300 text-gray-600 hover:text-ink transition-colors"
+                >
+                  Yoksay
+                </button>
+              </div>
+            </div>
+          )}
+
+          <FabricInfoSection
+            category={category}
+            liningType={liningType}
+            onLiningChange={setLiningType}
+            slit={slit}
+            onSlitChange={setSlit}
+            sleeveLength={sleeveLength}
+            onSleeveChange={setSleeveLength}
+            garmentLength={garmentLength}
+            onGarmentLengthChange={setGarmentLength}
+            hemPosition={hemPosition}
+            onHemChange={setHemPosition}
+            composition={composition}
+            onCompositionChange={handleCompositionChange}
+            stretchLevel={stretchLevel}
+            onStretchChange={handleStretchChange}
+            opacityScore={opacityScore}
+            onOpacityChange={setOpacityScore}
+            fabricWeight={fabricWeight}
+            onFabricWeightChange={setFabricWeight}
+            modelHeightCm={modelHeightCm}
+            modelSizeWorn={modelSizeWorn}
+            onModelHeightChange={setModelHeightCm}
+            onModelSizeChange={setModelSizeWorn}
+          />
 
           <PhotoTipCard />
 

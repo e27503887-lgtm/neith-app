@@ -20,6 +20,25 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## "Ne Giysem?" — bağlam & öneri motoru (Faz 3)
+
+Tüm harici çağrılar server-side route handler'lardan yapılır; anahtarlar client bundle'a **asla** sızmaz. Hepsi kalıcı ücretsiz katman (kredi kartı gerektirmez).
+
+`.env.local` (ve Vercel env vars) değişkenleri:
+
+| Değişken | Servis | Not |
+|---|---|---|
+| `IPINFO_TOKEN` | IPinfo (IP→şehir/koordinat) | 50.000/ay. Boşsa IP çözümü atlanır, UI manuel şehir sorar. |
+| (anahtarsız) | Open-Meteo (hava + geocoding) | 10.000/gün, anahtar gerekmez. |
+| `GROQ_API_KEY` | Groq (Llama, kombin üretim beyni) | 30 istek/dk, 14.400/gün. Boşsa OpenRouter'a düşer. |
+| `OPENROUTER_API_KEY` | OpenRouter (Groq fallback, `:free` model) | 50/gün. Boşsa kural tabanlı motora düşer. |
+
+Motor fallback zinciri: Groq → OpenRouter → kural tabanlı. Her ikisi de boş/erişilemezse kullanıcı yine kombin görür (deterministik motor). Migration: `db/outfit_requests.sql`.
+
+Migration: `db/weather_cache.sql` (Supabase SQL editöründe çalıştırın) — şehir+gün bazlı 3 saatlik hava cache'i + `profiles.city` kolonu.
+
+Endpoint: `GET /api/context?date=YYYY-MM-DD` (Bearer token gerekli) → `{ city, date, temp_min, temp_max, precipitation_prob, wind, summary_tr, needs_city? }`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

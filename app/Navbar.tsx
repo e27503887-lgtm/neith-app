@@ -14,6 +14,7 @@ import {
   Sparkles,
   Trophy,
   UsersRound,
+  Wand2,
   X,
   User as UserIcon,
   ShoppingBag,
@@ -212,6 +213,15 @@ export default function Navbar() {
         </button>
 
         <Link
+          href="/ne-giysem"
+          aria-label="Ne Giysem?"
+          title="Ne Giysem?"
+          className="hidden md:inline text-primary hover:text-primary-hover transition-colors"
+        >
+          <Wand2 size={19} strokeWidth={2} />
+        </Link>
+
+        <Link
           href="/intelligence"
           aria-label="Stil Asistanı"
           title="Stil Asistanı"
@@ -363,6 +373,13 @@ export default function Navbar() {
                     className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
                   >
                     Gönderilerim
+                  </Link>
+                  <Link
+                    href="/ne-giysem"
+                    role="menuitem"
+                    className="block px-4 py-2.5 text-sm text-primary hover:bg-gray-50"
+                  >
+                    Ne Giysem?
                   </Link>
                   <Link
                     href="/intelligence"

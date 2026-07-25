@@ -65,13 +65,27 @@ export async function compressImage(
   preset: CompressionPreset = "main"
 ): Promise<File> {
   // Videolar ve bilinmeyen tipler dokunulmadan geçer; sınırları çağıran taraf uygular.
-  if (!isImageFile(file)) return file;
+  if (!isImageFile(file)) {
+    // eslint-disable-next-line no-console
+    console.log("[compressImage:diag] isImageFile=false, dosya olduğu gibi geçiyor", {
+      name: file.name,
+      type: file.type,
+    });
+    return file;
+  }
 
   // HEIC/HEIF (iPhone formatı): browser-image-compression bunu çözemiyor —
   // önce JPEG'e çevrilip mevcut sıkıştırma adımına öyle gönderilir.
   // Kullanıcı hiçbir hata görmeden, dosya sanki zaten JPEG'miş gibi ilerler.
   let source = file;
-  if (isHeicFile(file)) {
+  const heicRoute = isHeicFile(file);
+  // eslint-disable-next-line no-console
+  console.log("[compressImage:diag] adım: HEIC kontrolü", {
+    name: file.name,
+    type: file.type,
+    isHeicFile: heicRoute,
+  });
+  if (heicRoute) {
     try {
       source = await convertHeicToJpeg(file);
     } catch (err) {
@@ -83,6 +97,14 @@ export async function compressImage(
   }
 
   const options = PRESETS[preset];
+
+  // eslint-disable-next-line no-console
+  console.log("[compressImage:diag] adım: browser-image-compression çağrılıyor", {
+    name: source.name,
+    type: source.type,
+    size: source.size,
+    options,
+  });
 
   try {
     const compressed = await imageCompression(source, {

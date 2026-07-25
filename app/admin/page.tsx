@@ -7,6 +7,7 @@ import { supabase } from "../utils/supabase";
 import ArticleManager from "./ArticleManager";
 import AdminReports from "../components/AdminReports";
 import AdminTournamentPanel from "../components/AdminTournamentPanel";
+import AiUsageBanner from "../components/AiUsageBanner";
 
 type Product = {
   id: number | string;
@@ -265,6 +266,8 @@ export default function AdminPage() {
               : `${products.length} ilan, ${outfits.length} kombin, ${pendingCount} bekleyen başvuru`}
           </p>
         </div>
+
+        <AiUsageBanner />
 
         <div className="flex gap-6 border-b border-neutral-200 mb-6">
           {tabs.map((t) => (

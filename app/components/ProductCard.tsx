@@ -9,6 +9,7 @@ import LikeButton from "./LikeButton";
 import SaveButton from "./SaveButton";
 import BrandBadge from "./BrandBadge";
 import SellerRating from "./SellerRating";
+import ModestBadge from "./product/fabric/ModestBadge";
 import { supabase } from "../utils/supabase";
 import { notifyCartUpdated } from "../utils/cart";
 
@@ -23,6 +24,7 @@ type Product = {
   account_type?: string | null;
   seller_type?: string | null;
   user_id?: string | null;
+  modest_score?: number | null;
 };
 
 export default function ProductCard({
@@ -108,6 +110,12 @@ export default function ProductCard({
             </Link>
           </div>
         </Link>
+
+        {product.modest_score != null && product.modest_score >= 4 && (
+          <div className="pointer-events-none absolute left-3 top-3">
+            <ModestBadge score={product.modest_score} />
+          </div>
+        )}
 
         <div className="absolute inset-x-0 top-0 flex items-start justify-end gap-2 p-3">
           <div onClick={(event) => event.stopPropagation()}>

@@ -3,6 +3,7 @@ import {
   Grid,
   HandCoins,
   Mail,
+  Ruler,
   Shirt,
   Sparkles,
   Star,
@@ -20,7 +21,8 @@ export type BadgeKey =
   | "koleksiyoncu"
   | "davetci"
   | "kurucu_uye"
-  | "moda_haftasi_kazanani";
+  | "moda_haftasi_kazanani"
+  | "beden_ustasi";
 
 export const BADGES: Record<BadgeKey, { label: string; icon: LucideIcon; description: string }> = {
   ilk_ilan: {
@@ -67,6 +69,11 @@ export const BADGES: Record<BadgeKey, { label: string; icon: LucideIcon; descrip
     label: "Moda Haftası Kazananı",
     description: "Moda Haftası’nda ödül kazan",
     icon: Trophy,
+  },
+  beden_ustasi: {
+    label: "Beden Ustası",
+    description: "Beden Pasaportunu tamamla",
+    icon: Ruler,
   },
 };
 
