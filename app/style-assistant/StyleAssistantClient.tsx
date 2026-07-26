@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useObject } from "@ai-sdk/react";
 import { Sparkles, X } from "lucide-react";
 import { outfitResponseSchema } from "./schema";
@@ -29,9 +30,23 @@ export default function StyleAssistantClient() {
     };
   }, []);
 
+  /**
+   * Endpoint oturum istiyor. Token'ı `headers` ile veremeyiz: o değer hook
+   * kurulurken bir kez okunur, oysa token asenkron gelir ve yenilenir.
+   * Bunun yerine her istekte taze token ekleyen bir `fetch` veriyoruz.
+   */
+  const authedFetch = useCallback<typeof fetch>(async (input, init) => {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    const headers = new Headers(init?.headers);
+    if (token) headers.set("Authorization", `Bearer ${token}`);
+    return fetch(input, { ...init, headers });
+  }, []);
+
   const { object, submit, stop, isLoading, error } = useObject({
     api: "/api/style-assistant/outfits",
     schema: outfitResponseSchema,
+    fetch: authedFetch,
   });
 
   const outfits = useMemo(() => object?.outfits ?? [], [object]);
@@ -142,9 +157,23 @@ export default function StyleAssistantClient() {
           Kombinler kuruluyor…
         </p>
       )}
+      {/* Hata mesajı ayırt edici olmalı: "giriş yap" ile "hakkın bitti"
+          farklı eylemler gerektiriyor, ikisine de aynı şeyi demek
+          kullanıcıyı çıkmaza sokar. */}
       {error && (
         <p role="alert" className="text-sm text-danger">
-          Bir şeyler ters gitti. Tekrar dener misin?
+          {/rate_limit|429/.test(error.message) ? (
+            "Saatlik deneme hakkın doldu. Biraz sonra tekrar dene."
+          ) : /401|Giriş/.test(error.message) ? (
+            <>
+              Bu özellik için giriş yapmalısın.{" "}
+              <Link href="/login" className="underline underline-offset-4">
+                Giriş yap
+              </Link>
+            </>
+          ) : (
+            "Bir şeyler ters gitti. Tekrar dener misin?"
+          )}
         </p>
       )}
     </div>
