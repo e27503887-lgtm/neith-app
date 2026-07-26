@@ -81,9 +81,14 @@ export default function MobileTabBar() {
         }`}
       />
 
-      {/* Açılır aksiyonlar: kapsülün üstünde dikey yığın. */}
+      {/* Açılır aksiyonlar: kapsülün üstünde dikey yığın.
+          Kapsayıcı DAİMA `pointer-events-none`: butonlar kapalıyken
+          opacity-0 olsa da yer kaplamaya devam ediyor, dolayısıyla bu şerit
+          kapsülün üzerinde görünmez bir tıklama tuzağı oluşturuyordu.
+          Tıklamayı yalnızca açık durumdaki butonlar (pointer-events-auto)
+          karşılar. */}
       <div
-        className="md:hidden fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4"
+        className="md:hidden pointer-events-none fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4"
         style={{ bottom: "calc(5.25rem + env(safe-area-inset-bottom))" }}
       >
         {MENU_OPTIONS.map((option, index) => {
@@ -102,7 +107,7 @@ export default function MobileTabBar() {
               }}
               className={`flex h-11 w-full max-w-64 items-center gap-3 rounded-2xl border border-white/8 bg-white/6 px-4 text-sm font-medium text-fg backdrop-blur-xl transition-all duration-150 ease-in-out active:bg-white/10 ${
                 menuOpen
-                  ? "translate-y-0 opacity-100"
+                  ? "pointer-events-auto translate-y-0 opacity-100"
                   : "pointer-events-none translate-y-1 opacity-0"
               }`}
             >

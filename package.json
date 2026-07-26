@@ -10,12 +10,16 @@
     "test:engine": "tsx scripts/test-outfit-engine.ts"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.20",
+    "@ai-sdk/react": "^4.0.40",
     "@supabase/supabase-js": "^2.110.0",
     "@tensorflow-models/mobilenet": "^2.1.1",
     "@tensorflow/tfjs": "^4.22.0",
     "@vercel/analytics": "^2.0.1",
+    "ai": "^7.0.37",
     "browser-image-compression": "^2.0.2",
     "canvas-confetti": "^1.9.4",
+    "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "heic2any": "^0.0.4",
     "lucide-react": "^1.23.0",
@@ -23,7 +27,9 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-image-crop": "^11.1.2",
-    "rss-parser": "^3.13.0"
+    "rss-parser": "^3.13.0",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
