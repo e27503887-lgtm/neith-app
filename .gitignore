@@ -46,3 +46,6 @@ next-env.d.ts
 # local perf measurement artifacts
 home_baseline.html
 home_after.html
+
+.vercel
+.env*
