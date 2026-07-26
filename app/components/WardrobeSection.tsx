@@ -89,16 +89,16 @@ export default function WardrobeSection({ user }: { user: User }) {
     .concat(groups.has(WARDROBE_OTHER_LABEL) ? [WARDROBE_OTHER_LABEL] : []);
 
   return (
-    <section id="dolabim" className="border border-neutral-200 bg-surface p-6 md:p-8 scroll-mt-24">
-      <div className="intel-header intel-header--wardrobe flex items-center justify-between gap-4 mb-6">
+    <section id="dolabim" className="border border-white/6 bg-white/4 p-6 md:p-8 scroll-mt-24">
+      <div className="flex items-center justify-between gap-4 mb-6">
         <div>
           <p className="section-label mb-2">Kişisel</p>
-          <h2 className="font-serif italic text-3xl text-ink">Dolabım</h2>
+          <h2 className="italic text-3xl text-fg">Dolabım</h2>
         </div>
         <button
           type="button"
           onClick={openAddModal}
-          className="intel-btn--wardrobe inline-flex items-center gap-1.5 bg-primary text-dark text-xs uppercase tracking-widest font-medium px-5 py-2.5 transition-colors hover:bg-accent shrink-0"
+          className="inline-flex items-center gap-1.5 bg-primary text-primary-ink text-xs uppercase tracking-widest font-medium px-5 py-2.5 transition-colors hover:bg-primary shrink-0"
         >
           <Plus size={14} strokeWidth={2} />
           Parça Ekle
@@ -107,12 +107,12 @@ export default function WardrobeSection({ user }: { user: User }) {
 
       {items.length === 0 ? (
         <div className="flex flex-col items-center text-center py-12 gap-3">
-          <p className="font-serif italic text-xl text-ink">Dolabın henüz boş.</p>
-          <p className="text-sm text-gray-500">İlk parçanı ekleyerek başla!</p>
+          <p className="italic text-xl text-fg">Dolabın henüz boş.</p>
+          <p className="text-sm text-fg-muted">İlk parçanı ekleyerek başla!</p>
           <button
             type="button"
             onClick={openAddModal}
-            className="intel-btn--wardrobe mt-2 inline-flex items-center gap-1.5 bg-primary text-dark text-xs uppercase tracking-widest font-medium px-6 py-3 transition-colors hover:bg-accent"
+            className="mt-2 inline-flex items-center gap-1.5 bg-primary text-primary-ink text-xs uppercase tracking-widest font-medium px-6 py-3 transition-colors hover:bg-primary"
           >
             <Plus size={14} strokeWidth={2} />
             Parça Ekle
@@ -122,7 +122,7 @@ export default function WardrobeSection({ user }: { user: User }) {
         <div className="space-y-8">
           {orderedLabels.map((label) => (
             <div key={label}>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-3">{label}</p>
+              <p className="text-xs uppercase tracking-wide text-fg-muted mb-3">{label}</p>
               <div className="flex gap-3 overflow-x-auto pb-1">
                 {groups.get(label)!.map((item) => {
                   const revealed = revealedId === item.id;
@@ -132,7 +132,7 @@ export default function WardrobeSection({ user }: { user: User }) {
                       className="group relative w-24 shrink-0"
                       onClick={() => setRevealedId(revealed ? null : item.id)}
                     >
-                      <div className="relative aspect-square w-24 overflow-hidden border border-neutral-200 bg-neutral-50">
+                      <div className="relative aspect-square w-24 overflow-hidden border border-white/6 bg-white/2">
                         <Image
                           src={item.image_url}
                           alt={item.label ?? "Dolap parçası"}
@@ -140,9 +140,8 @@ export default function WardrobeSection({ user }: { user: User }) {
                           sizes="96px"
                           className="object-cover"
                         />
-                        <span className="intel-strip intel-strip--wardrobe" aria-hidden />
                         {item.category && (
-                          <span className="absolute bottom-1 left-1 bg-paper/90 text-ink text-[9px] uppercase tracking-wide px-1.5 py-0.5">
+                          <span className="absolute bottom-1 left-1 bg-black/50 backdrop-blur-md text-fg text-[9px] uppercase tracking-wide px-1.5 py-0.5">
                             {getCategoryLabel(item.category)}
                           </span>
                         )}
@@ -159,7 +158,7 @@ export default function WardrobeSection({ user }: { user: User }) {
                             }}
                             aria-label="Bu parçayla ne giyerim?"
                             title="Bu parçayla ne giyerim?"
-                            className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-dark hover:bg-primary-hover transition-colors"
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-ink hover:bg-primary-hover transition-colors"
                           >
                             <Wand2 size={13} strokeWidth={1.5} />
                           </button>
@@ -170,7 +169,7 @@ export default function WardrobeSection({ user }: { user: User }) {
                               openEditModal(item);
                             }}
                             aria-label="Düzenle"
-                            className="flex h-7 w-7 items-center justify-center rounded-full bg-paper text-ink hover:text-accent transition-colors"
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-canvas text-fg hover:text-primary transition-colors"
                           >
                             <Pencil size={13} strokeWidth={1.5} />
                           </button>
@@ -181,7 +180,7 @@ export default function WardrobeSection({ user }: { user: User }) {
                               handleDelete(item);
                             }}
                             aria-label="Sil"
-                            className="flex h-7 w-7 items-center justify-center rounded-full bg-paper text-ink hover:text-accent transition-colors"
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-canvas text-fg hover:text-primary transition-colors"
                           >
                             <Trash2 size={13} strokeWidth={1.5} />
                           </button>

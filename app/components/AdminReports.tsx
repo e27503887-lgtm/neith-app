@@ -103,11 +103,11 @@ export default function AdminReports() {
   }
 
   if (reports === null) {
-    return <p className="text-sm text-gray-500">Yükleniyor...</p>;
+    return <p className="text-sm text-fg-muted">Yükleniyor...</p>;
   }
 
   if (reports.length === 0) {
-    return <p className="text-sm text-gray-500">Henüz şikayet yok.</p>;
+    return <p className="text-sm text-fg-muted">Henüz şikayet yok.</p>;
   }
 
   const sorted = [...reports].sort(
@@ -117,7 +117,7 @@ export default function AdminReports() {
   );
 
   return (
-    <div className="border border-neutral-200 divide-y divide-neutral-200">
+    <div className="border border-white/6 divide-y divide-white/6">
       {sorted.map((report) => {
         const href = targetHref(report, usernameById);
         return (
@@ -126,35 +126,35 @@ export default function AdminReports() {
               <span
                 className={`border px-2 py-0.5 text-[10px] uppercase tracking-wide ${
                   report.status === "open"
-                    ? "border-accent text-accent"
-                    : "border-neutral-300 text-gray-500"
+                    ? "border-primary text-primary"
+                    : "border-white/12 text-fg-muted"
                 }`}
               >
                 {STATUS_LABELS[report.status] ?? report.status}
               </span>
-              <span className="text-xs uppercase tracking-wide text-gray-500">
+              <span className="text-xs uppercase tracking-wide text-fg-muted">
                 {TYPE_LABELS[report.target_type] ?? report.target_type}
               </span>
-              <span className="text-sm font-medium text-ink">{report.reason}</span>
-              <span className="ml-auto text-xs text-gray-500">
+              <span className="text-sm font-medium text-fg">{report.reason}</span>
+              <span className="ml-auto text-xs text-fg-muted">
                 {new Date(report.created_at).toLocaleDateString("tr-TR")}
               </span>
             </div>
 
             {report.description && (
-              <p className="text-sm text-gray-600 leading-6">{report.description}</p>
+              <p className="text-sm text-fg-muted leading-6">{report.description}</p>
             )}
 
             <div className="flex items-center gap-4">
               {href ? (
                 <Link
                   href={href}
-                  className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors"
+                  className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors"
                 >
                   İçeriğe git →
                 </Link>
               ) : (
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-fg-muted">
                   Hedef: {report.target_type} #{report.target_id}
                 </span>
               )}
@@ -164,7 +164,7 @@ export default function AdminReports() {
                     type="button"
                     onClick={() => setStatus(report, "reviewed")}
                     disabled={busyId === report.id}
-                    className="text-xs uppercase tracking-wide border border-neutral-300 text-gray-600 px-3 py-1.5 hover:border-primary hover:text-ink transition-colors disabled:opacity-50"
+                    className="text-xs uppercase tracking-wide border border-white/12 text-fg-muted px-3 py-1.5 hover:border-primary hover:text-fg transition-colors disabled:opacity-50"
                   >
                     İncelendi
                   </button>
@@ -174,7 +174,7 @@ export default function AdminReports() {
                     type="button"
                     onClick={() => setStatus(report, "actioned")}
                     disabled={busyId === report.id}
-                    className="text-xs uppercase tracking-wide border border-primary text-ink px-3 py-1.5 hover:bg-primary hover:text-dark transition-colors disabled:opacity-50"
+                    className="text-xs uppercase tracking-wide border border-primary text-fg px-3 py-1.5 hover:bg-primary hover:text-primary-ink transition-colors disabled:opacity-50"
                   >
                     İşlem Yapıldı
                   </button>

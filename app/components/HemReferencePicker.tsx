@@ -11,13 +11,13 @@ export default function HemReferencePicker({
 }) {
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-2">
+      <p className="text-sm font-medium text-fg-body mb-2">
         Etek ucu modelde nerede bitiyor?
       </p>
       <select
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value === "" ? null : (e.target.value as HemPosition))}
-        className="w-full p-2 border border-neutral-300 rounded-md bg-surface text-sm"
+        className="w-full min-h-11 rounded-xl border border-white/8 bg-white/4 p-2 text-sm"
       >
         <option value="">Seçilmedi</option>
         {HEM_POSITION_OPTIONS.map((option) => (

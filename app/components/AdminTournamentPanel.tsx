@@ -119,7 +119,7 @@ export default function AdminTournamentPanel() {
   }
 
   if (active === undefined) {
-    return <p className="text-sm text-gray-500">Yükleniyor...</p>;
+    return <p className="text-sm text-fg-muted">Yükleniyor...</p>;
   }
 
   const matchesByRound = ROUND_ORDER.map((round) => ({
@@ -129,21 +129,21 @@ export default function AdminTournamentPanel() {
 
   return (
     <div className="space-y-8">
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
 
       {!active ? (
-        <div className="border border-neutral-200 p-6 text-center">
-          <p className="text-sm text-gray-600 mb-4">Şu anda aktif bir turnuva yok.</p>
+        <div className="border border-white/6 p-6 text-center">
+          <p className="text-sm text-fg-muted mb-4">Şu anda aktif bir turnuva yok.</p>
           <button type="button" onClick={handleStart} disabled={busy} className="btn-primary">
             {busy ? "Başlatılıyor..." : "Bu Haftanın Turnuvasını Başlat"}
           </button>
         </div>
       ) : (
-        <div className="border border-neutral-200 p-6">
+        <div className="border border-white/6 p-6">
           <div className="flex items-center justify-between gap-4 mb-6">
             <div>
               <p className="section-label mb-1">Aktif Turnuva</p>
-              <h3 className="font-serif text-xl text-ink">
+              <h3 className="text-xl text-fg">
                 {active.current_round ? ROUND_LABELS[active.current_round] : "—"}
               </h3>
             </div>
@@ -155,7 +155,7 @@ export default function AdminTournamentPanel() {
           <div className="space-y-6">
             {matchesByRound.map(({ round, items }) => (
               <div key={round}>
-                <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">
+                <p className="text-xs uppercase tracking-wide text-fg-muted mb-2">
                   {ROUND_LABELS[round]}
                 </p>
                 <div className="space-y-2">
@@ -166,15 +166,15 @@ export default function AdminTournamentPanel() {
                     return (
                       <div
                         key={match.id}
-                        className="flex items-center gap-3 border border-neutral-200 px-3 py-2 text-sm"
+                        className="flex items-center gap-3 border border-white/6 px-3 py-2 text-sm"
                       >
                         <MiniOutfit outfit={a} />
-                        <span className="text-xs text-gray-500 w-16 text-center shrink-0">
+                        <span className="text-xs text-fg-muted w-16 text-center shrink-0">
                           {match.votes_a} - {match.votes_b}
                         </span>
                         <MiniOutfit outfit={b} align="right" />
                         {match.winner_id && (
-                          <span className="text-[10px] uppercase tracking-wide text-accent shrink-0">
+                          <span className="text-[10px] uppercase tracking-wide text-primary shrink-0">
                             %{String(match.winner_id) === String(match.outfit_a_id) ? pct.a : pct.b} kazandı
                           </span>
                         )}
@@ -191,25 +191,25 @@ export default function AdminTournamentPanel() {
       <div>
         <p className="section-label mb-3">Turnuva Geçmişi</p>
         {history.length === 0 ? (
-          <p className="text-sm text-gray-500">Henüz tamamlanmış turnuva yok.</p>
+          <p className="text-sm text-fg-muted">Henüz tamamlanmış turnuva yok.</p>
         ) : (
-          <div className="divide-y divide-neutral-200 border border-neutral-200">
+          <div className="divide-y divide-white/6 border border-white/6">
             {history.map((t) => {
               const champion = t.champion_outfit_id
                 ? outfitsById.get(String(t.champion_outfit_id))
                 : null;
               return (
                 <div key={t.id} className="flex items-center gap-3 px-3 py-2.5 text-sm">
-                  <span className="text-xs text-gray-500 w-24 shrink-0">
+                  <span className="text-xs text-fg-muted w-24 shrink-0">
                     {new Date(t.created_at).toLocaleDateString("tr-TR")}
                   </span>
                   {champion ? (
                     <>
                       <MiniOutfit outfit={champion} />
-                      <span className="text-xs text-gray-600">🏆 {champion.title}</span>
+                      <span className="text-xs text-fg-muted">🏆 {champion.title}</span>
                     </>
                   ) : (
-                    <span className="text-xs text-gray-500">Şampiyon kaydı yok</span>
+                    <span className="text-xs text-fg-muted">Şampiyon kaydı yok</span>
                   )}
                 </div>
               );
@@ -223,14 +223,14 @@ export default function AdminTournamentPanel() {
 
 function MiniOutfit({ outfit, align = "left" }: { outfit?: OutfitLite; align?: "left" | "right" }) {
   if (!outfit) {
-    return <span className="flex-1 text-xs text-gray-400">—</span>;
+    return <span className="flex-1 text-xs text-fg-subtle">—</span>;
   }
   return (
     <div className={`flex flex-1 min-w-0 items-center gap-2 ${align === "right" ? "flex-row-reverse text-right" : ""}`}>
-      <span className="relative w-8 h-8 shrink-0 overflow-hidden bg-neutral-100">
+      <span className="relative w-8 h-8 shrink-0 overflow-hidden bg-white/4">
         <Image src={outfit.image_url} alt={outfit.title} fill sizes="32px" className="object-cover" />
       </span>
-      <span className="truncate text-xs text-gray-700">@{outfit.username}</span>
+      <span className="truncate text-xs text-fg-body">@{outfit.username}</span>
     </div>
   );
 }

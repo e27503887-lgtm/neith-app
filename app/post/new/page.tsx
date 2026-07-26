@@ -227,11 +227,11 @@ export default function NewPostPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 px-6 pb-12">
-      <div className="max-w-md mx-auto bg-paper p-8 rounded-xl shadow-sm border border-neutral-200">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
+      <div className="mx-auto max-w-md rounded-2xl border border-white/6 bg-white/4 p-6 md:p-8">
         <h1 className="text-xl font-bold mb-6">Gönderi Paylaş</h1>
 
-        {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
+        {error && <p className="text-danger text-sm mb-4">{error}</p>}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <PhotoTipCard />
@@ -248,7 +248,7 @@ export default function NewPostPage() {
               tagsByItemId={tagsByItemId}
               onTagsChange={handleTagsChange}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               1-6 fotoğraf/video · videolar 25MB&apos;dan küçük ve en fazla 60 saniye olmalı.
               Fotoğraflar yüklenmeden önce otomatik küçültülür.
             </p>
@@ -259,7 +259,7 @@ export default function NewPostPage() {
             onChange={(e) => setCaption(e.target.value)}
             placeholder="Bir şeyler yaz... (opsiyonel)"
             rows={3}
-            className="w-full p-3 border rounded-md resize-none"
+            className="w-full resize-none rounded-xl border p-3"
           />
 
           <button disabled={loading} className="btn-primary w-full">

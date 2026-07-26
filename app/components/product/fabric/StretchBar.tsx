@@ -14,18 +14,18 @@ export default function StretchBar({ level }: { level: number | null }) {
 
   return (
     <div>
-      <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5">
+      <p className="text-xs font-medium text-fg-muted uppercase tracking-wide mb-1.5">
         Esneklik
       </p>
       <div className="flex gap-1" role="img" aria-label={`Esneme payı ${level}/4`}>
         {SEGMENTS.map((seg) => (
           <span
             key={seg}
-            className={`h-2 flex-1 rounded-sm ${seg <= level ? "bg-primary" : "bg-dark-3"}`}
+            className={`h-2 flex-1 rounded-sm ${seg <= level ? "bg-primary" : "bg-white/6"}`}
           />
         ))}
       </div>
-      <p className="text-xs text-gray-600 mt-2 leading-relaxed">{stretchAdvice(level)}</p>
+      <p className="text-xs text-fg-muted mt-2 leading-relaxed">{stretchAdvice(level)}</p>
     </div>
   );
 }

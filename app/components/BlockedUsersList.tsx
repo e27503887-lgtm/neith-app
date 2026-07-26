@@ -52,9 +52,9 @@ export default function BlockedUsersList() {
   if (!blocked || blocked.length === 0) return null;
 
   return (
-    <section className="mt-10 border-t border-neutral-200 pt-6">
-      <p className="text-sm font-medium text-gray-700 mb-3">Engellenenler</p>
-      <ul className="divide-y divide-neutral-200 border border-neutral-200">
+    <section className="mt-10 border-t border-white/6 pt-6">
+      <p className="text-sm font-medium text-fg-body mb-3">Engellenenler</p>
+      <ul className="divide-y divide-white/6 border border-white/6">
         {blocked.map((profile) => (
           <li key={profile.id} className="flex items-center gap-3 p-3">
             {profile.avatar_url ? (
@@ -66,16 +66,16 @@ export default function BlockedUsersList() {
                 className="w-7 h-7 rounded-full object-cover"
               />
             ) : (
-              <div className="w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600">
+              <div className="w-7 h-7 rounded-full bg-white/6 flex items-center justify-center text-xs font-semibold text-fg-muted">
                 {profile.username?.[0]?.toUpperCase()}
               </div>
             )}
-            <span className="text-sm text-ink flex-1 truncate">@{profile.username}</span>
+            <span className="text-sm text-fg flex-1 truncate">@{profile.username}</span>
             <button
               type="button"
               onClick={() => handleUnblock(profile.id)}
               disabled={busyId === profile.id}
-              className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors disabled:opacity-50"
+              className="text-xs uppercase tracking-wide text-fg-muted hover:text-primary transition-colors disabled:opacity-50"
             >
               {busyId === profile.id ? "Kaldırılıyor..." : "Engeli Kaldır"}
             </button>

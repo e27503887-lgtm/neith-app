@@ -80,8 +80,8 @@ export default async function OutfitDetailPage({ params }: Props) {
 
   if (!outfit) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6 flex items-center justify-center">
-        <p className="text-gray-500">Kombin bulunamadı.</p>
+      <main className="min-h-screen bg-canvas pt-24 px-6 flex items-center justify-center">
+        <p className="text-fg-muted">Kombin bulunamadı.</p>
       </main>
     );
   }
@@ -152,9 +152,9 @@ export default async function OutfitDetailPage({ params }: Props) {
   }));
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
+    <main className="min-h-screen bg-canvas pt-24 pb-12 px-6">
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
-        <div className="bg-surface border border-neutral-200 p-6 md:p-10 flex flex-col md:flex-row gap-8">
+        <div className="border border-white/6 bg-white/4 p-6 md:p-10 flex flex-col md:flex-row gap-8">
           <ProductGallery media={media} title={outfit.title} />
 
           <div className="flex-1 flex flex-col gap-4">
@@ -164,12 +164,12 @@ export default async function OutfitDetailPage({ params }: Props) {
                 <EloTierBadge eloRating={outfit.elo_rating} />
               </div>
               {outfit.description && (
-                <p className="text-gray-600 mt-2">{outfit.description}</p>
+                <p className="text-fg-muted mt-2">{outfit.description}</p>
               )}
               {outfit.era && (
                 <Link
                   href={`/era/${outfit.era}`}
-                  className="inline-block mt-3 text-xs uppercase tracking-wide text-gray-600 border border-neutral-300 px-2 py-0.5 hover:border-accent hover:text-accent transition-colors"
+                  className="inline-block mt-3 text-xs uppercase tracking-wide text-fg-muted border border-white/12 px-2 py-0.5 hover:border-primary hover:text-primary transition-colors"
                 >
                   {getEraLabel(outfit.era)}
                 </Link>
@@ -178,7 +178,7 @@ export default async function OutfitDetailPage({ params }: Props) {
 
             <Link
               href={`/profile/${owner?.username ?? ""}`}
-              className="flex items-center gap-1 text-sm text-gray-500 hover:text-accent transition-colors w-fit"
+              className="flex items-center gap-1 text-sm text-fg-muted hover:text-primary transition-colors w-fit"
             >
               @{owner?.username ?? "Bilinmeyen kullanıcı"}
               {owner?.account_type === "brand" && <BrandBadge />}
@@ -192,13 +192,13 @@ export default async function OutfitDetailPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="bg-surface border border-neutral-200 p-6 md:p-10">
+        <div className="border border-white/6 bg-white/4 p-6 md:p-10">
           <h3 className="section-label mb-4">
             Bu Kombindeki Parçalar
           </h3>
 
           {enrichedProducts.length === 0 && customPieces.length === 0 ? (
-            <p className="text-gray-500 text-sm">Bu kombine henüz parça eklenmemiş.</p>
+            <p className="text-fg-muted text-sm">Bu kombine henüz parça eklenmemiş.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {enrichedProducts.map((p) => (
@@ -208,9 +208,9 @@ export default async function OutfitDetailPage({ params }: Props) {
               {customPieces.map((c, index) => (
                 <div
                   key={`custom-${index}`}
-                  className="bg-surface border border-neutral-200 overflow-hidden"
+                  className="border border-white/6 bg-white/4 overflow-hidden"
                 >
-                  <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-100">
+                  <div className="relative w-full aspect-[3/4] overflow-hidden bg-white/4">
                     <Image
                       src={c.custom_image_url!}
                       alt={c.custom_label ?? "Satılık olmayan parça"}
@@ -218,12 +218,12 @@ export default async function OutfitDetailPage({ params }: Props) {
                       sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       className="object-cover"
                     />
-                    <span className="absolute top-2 left-2 bg-black/80 text-paper text-[10px] uppercase tracking-wide px-2 py-1">
+                    <span className="absolute top-2 left-2 bg-black/80 text-primary-ink text-[10px] uppercase tracking-wide px-2 py-1">
                       Satılık Değil
                     </span>
                   </div>
                   <div className="p-3">
-                    <p className="text-sm text-gray-600">{c.custom_label}</p>
+                    <p className="text-sm text-fg-muted">{c.custom_label}</p>
                   </div>
                 </div>
               ))}

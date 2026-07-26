@@ -56,8 +56,8 @@ export default function SocialFeed() {
     <div>
       <div className="flex flex-col gap-6">
         {posts.map((p) => (
-          <article key={p.id} className="bg-surface border border-neutral-200 rounded overflow-hidden">
-            <div className="relative w-full h-[520px] bg-gray-50">
+          <article key={p.id} className="border border-white/6 bg-white/4 rounded overflow-hidden">
+            <div className="relative w-full h-[520px] bg-white/2">
               <Image src={p.image_url} alt={p.caption ?? "Outfit görseli"} fill className="object-cover" />
               <div className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] uppercase tracking-[0.24em] text-black shadow-sm">
                 Yorum Paneli
@@ -67,40 +67,40 @@ export default function SocialFeed() {
             <div className="p-3">
               <div className="flex items-center justify-between mb-4 gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-black text-white px-3 py-1 text-[11px] uppercase tracking-[0.24em]">
-                  <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
+                  <span className="h-2 w-2 rounded-full bg-primary motion-safe:animate-pulse" />
                   Canlı Akış
                 </span>
-                <span className="text-xs text-gray-500">Yeni yorumlar canlı</span>
+                <span className="text-xs text-fg-muted">Yeni yorumlar canlı</span>
               </div>
 
               <div className="flex items-center justify-center mb-3 gap-6">
                 <button
                   onClick={() => toggleLike(p.id)}
-                  className={`flex items-center gap-2 text-sm text-light transition-transform duration-200 ${animating[p.id] ? "scale-110" : "scale-100"}`}
+                  className={`flex items-center gap-2 text-sm text-fg motion-safe:transition-transform duration-200 ${animating[p.id] ? "scale-110" : "scale-100"}`}
                 >
                   <Heart
                     size={20}
-                    className={`transition-transform duration-200 ${liked[p.id] ? "text-accent scale-110" : "text-light"}`}
+                    className={`motion-safe:transition-transform duration-200 ${liked[p.id] ? "text-primary scale-110" : "text-fg"}`}
                   />
                   <span className="text-sm">{likes[p.id]}</span>
                 </button>
 
-                <button className="flex items-center gap-2 text-sm text-light">
+                <button className="flex items-center gap-2 text-sm text-fg">
                   <MessageCircle size={20} />
                 </button>
 
-                <button className="flex items-center gap-2 text-sm text-light">
+                <button className="flex items-center gap-2 text-sm text-fg">
                   <Share2 size={20} />
                 </button>
               </div>
 
-              <p className="text-sm text-gray-700 mb-3 text-center">{p.caption}</p>
+              <p className="text-sm text-fg-body mb-3 text-center">{p.caption}</p>
 
               <div className="text-center mb-6">
                 <a href={`/outfit/${p.id}`} className="btn-primary inline-block">Shop the Outfit</a>
               </div>
 
-              <div className="border-t border-neutral-200 pt-4">
+              <div className="border-t border-white/6 pt-4">
                 <CommentSection productId={p.id} />
               </div>
             </div>

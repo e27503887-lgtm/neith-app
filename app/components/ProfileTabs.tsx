@@ -61,16 +61,22 @@ export default function ProfileTabs({
 
   return (
     <div>
-      <div className="flex gap-6 border-b border-neutral-200 mb-6">
+      {/* Ana sayfadaki akış filtresiyle aynı segment kontrolü — iki yerde
+          iki farklı sekme dili olmasın. */}
+      <div
+        role="tablist"
+        aria-label="Profil içeriği"
+        className="mb-6 flex gap-1 overflow-x-auto rounded-xl border border-white/6 bg-white/3 p-1"
+      >
         {TABS.map((tab) => (
           <button
             key={tab.key}
             type="button"
+            role="tab"
+            aria-selected={activeTab === tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`pb-3 -mb-px border-b-2 text-sm font-medium transition-colors ${
-              activeTab === tab.key
-                ? "border-accent text-ink"
-                : "border-transparent text-gray-500 hover:text-accent"
+            className={`tab-pill whitespace-nowrap ${
+              activeTab === tab.key ? "tab-pill-active" : "tab-pill-inactive"
             }`}
           >
             {tab.label}
@@ -81,7 +87,7 @@ export default function ProfileTabs({
       {activeTab === "products" &&
         (products.length === 0 ? (
           <div className="flex flex-col items-start gap-3">
-            <p className="text-gray-500 text-sm">Henüz ürün paylaşılmamış.</p>
+            <p className="text-fg-muted text-sm">Henüz ürün paylaşılmamış.</p>
             {isOwner && (
               <Link href="/sell" className="btn-primary">
                 İlan Ver
@@ -94,17 +100,17 @@ export default function ProfileTabs({
               <Link
                 key={product.id}
                 href={`/product/${product.id}`}
-                className="group relative aspect-square overflow-hidden bg-neutral-50"
+                className="group relative aspect-square overflow-hidden bg-white/2"
               >
                 <Image
                   src={product.image_url}
                   alt={product.title}
                   fill
                   sizes="(min-width: 1024px) 20vw, 33vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                 />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-                  <span className="text-white text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-150 flex items-center justify-center">
+                  <span className="text-white text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out">
                     {product.price.toLocaleString("tr-TR")} ₺
                   </span>
                 </div>
@@ -118,7 +124,7 @@ export default function ProfileTabs({
       {activeTab === "posts" &&
         (posts.length === 0 ? (
           <div className="flex flex-col items-start gap-3">
-            <p className="text-gray-500 text-sm">Henüz gönderi paylaşılmamış.</p>
+            <p className="text-fg-muted text-sm">Henüz gönderi paylaşılmamış.</p>
             {isOwner && (
               <button type="button" onClick={openComposePost} className="btn-primary">
                 Gönderi Paylaş
@@ -131,7 +137,7 @@ export default function ProfileTabs({
               <Link
                 key={post.id}
                 href={`/post/${post.id}`}
-                className="group relative aspect-square overflow-hidden bg-neutral-50"
+                className="group relative aspect-square overflow-hidden bg-white/2"
               >
                 {post.cover_type === "video" ? (
                   <video src={post.cover_url} className="w-full h-full object-cover" muted />
@@ -141,7 +147,7 @@ export default function ProfileTabs({
                     alt="Gönderi"
                     fill
                     sizes="(min-width: 1024px) 20vw, 33vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                   />
                 )}
                 {post.media_count > 1 && (
@@ -149,8 +155,8 @@ export default function ProfileTabs({
                     <Images size={14} strokeWidth={1.5} />
                   </span>
                 )}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-                  <span className="flex items-center gap-1.5 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-150 flex items-center justify-center">
+                  <span className="flex items-center gap-1.5 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out">
                     <Heart size={16} fill="currentColor" />
                     <span className="text-sm font-medium">{post.like_count}</span>
                   </span>

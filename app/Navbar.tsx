@@ -1,51 +1,75 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import dynamic from "next/dynamic";
 import {
   Search,
-  Heart,
-  Mail,
-  Compass,
-  Sparkles,
-  Trophy,
-  UsersRound,
-  Wand2,
-  X,
-  User as UserIcon,
   ShoppingBag,
-  PenLine,
-  Handshake,
+  ChevronDown,
+  User as UserIcon,
+  Shirt,
+  Store,
+  Tag,
+  Newspaper,
+  Sparkles,
+  Radio,
+  History,
+  Wand2,
+  UsersRound,
+  type LucideIcon,
 } from "lucide-react";
 import { supabase } from "./utils/supabase";
 import { CART_UPDATED_EVENT } from "./utils/cart";
 import { runWhenIdle } from "./utils/idle";
-import { openComposePost } from "./utils/composeEvents";
 import NotificationBell from "./components/NotificationBell";
+import CommandMenu from "./components/CommandMenu";
 
-// Mesaj paneli (framer-motion kullanır) yalnızca açıldığında yüklenir.
-const MobileMessagesPanel = dynamic(() => import("./components/MobileMessagesPanel"), {
-  ssr: false,
-});
 import type { User } from "@supabase/supabase-js";
 
 type Profile = { username: string; avatar_url: string | null };
 
+type MenuLink = { href: string; label: string; hint: string; icon: LucideIcon };
+
+/** Keşfet mega menüsü: statik gri liste değil, iki sütunlu yapılandırılmış popover. */
+const EXPLORE_SECTIONS: { title: string; links: MenuLink[] }[] = [
+  {
+    title: "Akışlar",
+    links: [
+      { href: "/outfits", label: "Kombinler", hint: "Topluluk akışı", icon: Shirt },
+      { href: "/stores", label: "Mağazalar", hint: "Satıcı vitrinleri", icon: Store },
+      { href: "/listings", label: "İlanlar", hint: "İkinci el gardırop", icon: Tag },
+      { href: "/live", label: "Canlı", hint: "Şu an paylaşılanlar", icon: Radio },
+    ],
+  },
+  {
+    title: "Editoryal",
+    links: [
+      { href: "/brands", label: "Markalar", hint: "Marka vitrini", icon: Newspaper },
+      { href: "/editorial", label: "Dergi", hint: "Moda yazıları", icon: Newspaper },
+      { href: "/fashion-week", label: "Moda Haftası", hint: "Pist analizleri", icon: Sparkles },
+      { href: "/era", label: "Dönemler", hint: "Arşiv stilleri", icon: History },
+    ],
+  },
+];
+
+const ACCOUNT_LINKS = [
+  { href: "/ne-giysem", label: "Ne Giysem?", icon: Wand2, accent: true },
+  { href: "/intelligence", label: "Stil Asistanı", icon: Sparkles, accent: false },
+  { href: "/twins", label: "Stil İkizlerim", icon: UsersRound, accent: false },
+];
+
 export default function Navbar() {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
-  const exploreRef = useRef<HTMLDivElement>(null);
-  const [messagesOpen, setMessagesOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const exploreRef = useRef<HTMLDivElement>(null);
+  const accountRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -67,8 +91,6 @@ export default function Navbar() {
       }
     }
 
-    // Sayfa ilk yüklendiğinde mevcut oturumu al. Sepet sayısı ilk boyamayı
-    // bekletmesin — tarayıcı boşta kalınca yüklenir.
     let cancelIdle = () => {};
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user ?? null);
@@ -79,7 +101,6 @@ export default function Navbar() {
       }
     });
 
-    // Giriş / çıkış olaylarını dinle, Navbar otomatik güncellensin
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
       if (session?.user) {
@@ -93,9 +114,13 @@ export default function Navbar() {
 
     const handleCartUpdated = () => {
       if (user?.id) {
-        supabase.from("cart_items").select("quantity").eq("user_id", user.id).then(({ data }) => {
-          setCartCount((data ?? []).reduce((sum, row) => sum + (row.quantity ?? 0), 0));
-        });
+        supabase
+          .from("cart_items")
+          .select("quantity")
+          .eq("user_id", user.id)
+          .then(({ data }) => {
+            setCartCount((data ?? []).reduce((sum, row) => sum + (row.quantity ?? 0), 0));
+          });
       }
     };
 
@@ -109,360 +134,270 @@ export default function Navbar() {
     };
   }, [user?.id]);
 
+  // Scroll durumu: passive listener + tek boolean state. Her frame'de değil,
+  // yalnızca eşik geçişinde re-render olur.
   useEffect(() => {
-    setMounted(true);
+    const onScroll = () => {
+      setScrolled((was) => {
+        const now = window.scrollY > 8;
+        return was === now ? was : now;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Keşfet menüsü: onBlur ile kapatma masaüstünde güvenilir değildi —
-  // butonun blur'u, içindeki bir Link'e tıklandığında navigasyondan ÖNCE
-  // tetiklenip menüyü kapatabiliyor, tıklamayı bazen yutuyordu. Dış
-  // tıklamayı dinleyen aynı desen NotificationBell'te de kullanılıyor.
+  // ⌘K / Ctrl+K global kısayolu.
   useEffect(() => {
-    if (!open) return;
-    function handleClickOutside(e: MouseEvent) {
-      if (exploreRef.current && !exploreRef.current.contains(e.target as Node)) {
-        setOpen(false);
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setCommandOpen((open) => !open);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [open]);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // Popover'lar için dış tıklama. onBlur masaüstünde güvenilir değil:
+  // buton blur'u, içindeki Link'e tıklandığında navigasyondan ÖNCE tetiklenip
+  // tıklamayı yutabiliyor.
+  useEffect(() => {
+    if (!exploreOpen && !accountOpen) return;
+    function onPointerDown(e: MouseEvent) {
+      const target = e.target as Node;
+      if (exploreRef.current && !exploreRef.current.contains(target)) setExploreOpen(false);
+      if (accountRef.current && !accountRef.current.contains(target)) setAccountOpen(false);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [exploreOpen, accountOpen]);
 
   async function handleLogout() {
+    setAccountOpen(false);
     await supabase.auth.signOut();
     router.push("/");
     router.refresh();
   }
 
-  function handleSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.key !== "Enter") return;
-    const q = query.trim();
-    if (!q) return;
-    router.push(`/search?q=${encodeURIComponent(q)}`);
-    setMobileSearchOpen(false);
-  }
-
   return (
-    <nav className="fixed w-full z-40 flex items-center gap-4 px-4 py-2.5 md:px-8 md:py-3 bg-paper border-b border-neutral-200">
-      <div className="flex items-center gap-3 shrink-0">
-        <Link href="/" className="text-xl font-serif font-extrabold tracking-tight text-light">
-          Neith<span className="text-primary">.</span>
-        </Link>
-
-        {/* Explore dropdown — ikon odaklı kompakt tetikleyici */}
-        <div className="relative" ref={exploreRef}>
-          <button
-            aria-expanded={open}
-            onClick={() => setOpen((s) => !s)}
-            className="flex items-center p-1.5 text-light hover:text-primary transition-colors"
-            aria-label="Keşfet"
-            title="Keşfet"
-          >
-            <Compass size={19} strokeWidth={2} />
-          </button>
-
-          {open && (
-            <div className="absolute left-0 mt-2 w-56 bg-surface border border-neutral-200 rounded shadow-lg z-50" role="menu" aria-label="Keşfet menüsü">
-              <nav className="flex flex-col py-2" role="menu">
-                <Link
-                  href={profile?.username ? `/profile/${profile.username}#outfits` : "/login"}
-                  role="menuitem"
-                  onClick={() => setOpen(false)}
-                  className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                >
-                  Profilim
-                </Link>
-                <Link href="/outfits" role="menuitem" onClick={() => setOpen(false)} className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Kombin Akışı</Link>
-                <Link href="/era" role="menuitem" onClick={() => setOpen(false)} className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Dönemler</Link>
-                <Link href="/fashion-week" role="menuitem" onClick={() => setOpen(false)} className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Moda Haftası</Link>
-                <Link href="/#recommendations" role="menuitem" onClick={() => setOpen(false)} className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Kombin Önerileri</Link>
-                <Link href="/live" role="menuitem" onClick={() => setOpen(false)} className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Canlı Akış</Link>
-                <Link href="/brands" role="menuitem" onClick={() => setOpen(false)} className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Marka Vitrini</Link>
-                <Link href="/editorial" role="menuitem" onClick={() => setOpen(false)} className="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Moda Dergisi</Link>
-              </nav>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="hidden md:flex flex-1 items-center justify-center gap-4 px-8">
-        <div className="relative w-full max-w-md">
-          <Search
-            size={15}
-            strokeWidth={2}
-            className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500"
-          />
-          <input
-            type="text"
-            placeholder="Ürün, kullanıcı veya mağaza ara..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleSearchKeyDown}
-            className="w-full bg-transparent border-b border-neutral-300 pl-6 pr-2 py-1.5 text-sm text-gray-700 focus:outline-none focus:border-primary transition-colors"
-          />
-        </div>
-      </div>
-
-      <div className="flex items-center gap-4 md:gap-5 text-sm ml-auto">
-        <button
-          onClick={() => setMobileSearchOpen(true)}
-          aria-label="Ara"
-          className="md:hidden text-light hover:text-primary transition-colors"
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-40 h-14 transition-colors duration-200 ease-in-out ${
+          scrolled ? "border-b border-white/6 bg-black/70 backdrop-blur-md" : "bg-transparent"
+        }`}
+      >
+        <nav
+          aria-label="Üst navigasyon"
+          className="mx-auto flex h-14 max-w-[100rem] items-center gap-1 px-4 md:px-6"
         >
-          <Search size={19} strokeWidth={2} />
-        </button>
-
-        <Link
-          href="/ne-giysem"
-          aria-label="Ne Giysem?"
-          title="Ne Giysem?"
-          className="hidden md:inline text-primary hover:text-primary-hover transition-colors"
-        >
-          <Wand2 size={19} strokeWidth={2} />
-        </Link>
-
-        <Link
-          href="/intelligence"
-          aria-label="Stil Asistanı"
-          title="Stil Asistanı"
-          className="hidden md:inline text-light hover:text-primary transition-colors"
-        >
-          <Sparkles size={19} strokeWidth={2} />
-        </Link>
-
-        <Link
-          href="/achievements"
-          aria-label="Başarılarım"
-          title="Başarılarım"
-          className="hidden md:inline text-light hover:text-primary transition-colors"
-        >
-          <Trophy size={19} strokeWidth={2} />
-        </Link>
-
-        <Link
-          href="/deals"
-          aria-label="Anlaşmalarım"
-          title="Anlaşmalarım"
-          className="hidden md:inline text-light hover:text-primary transition-colors"
-        >
-          <Handshake size={19} strokeWidth={2} />
-        </Link>
-
-        <Link
-          href="/twins"
-          aria-label="Stil İkizlerim"
-          title="Stil İkizlerim"
-          className="hidden md:inline text-light hover:text-primary transition-colors"
-        >
-          <UsersRound size={19} strokeWidth={2} />
-        </Link>
-
-        <Link
-          href="/sell"
-          className="hidden md:inline-flex bg-primary text-dark font-semibold text-xs uppercase tracking-wide px-4 py-1.5 rounded-lg hover:bg-primary-hover transition-colors duration-300"
-        >
-          İlan Ver
-        </Link>
-
-        <button
-          type="button"
-          onClick={openComposePost}
-          aria-label="Gönderi paylaş"
-          title="Gönderi Paylaş"
-          className="hidden md:inline text-light hover:text-primary transition-colors"
-        >
-          <PenLine size={19} strokeWidth={2} />
-        </button>
-
-        <Link href="/favorites">
-          <Heart size={19} strokeWidth={2} className="text-light hover:text-primary transition-colors" />
-        </Link>
-        <Link href="/cart" className="relative">
-          <ShoppingBag size={19} strokeWidth={2} className="text-light hover:text-primary transition-colors" />
-          {cartCount > 0 && (
-            <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent-yellow px-1 text-[10px] font-semibold text-dark">
-              {cartCount}
-            </span>
-          )}
-        </Link>
-        <button
-          onClick={() => setMessagesOpen(true)}
-          aria-label="Mesajlar"
-          className="md:hidden text-light hover:text-primary transition-colors"
-        >
-          <Mail size={19} strokeWidth={2} />
-        </button>
-        <Link href="/messages" className="hidden md:inline">
-          <Mail size={19} strokeWidth={2} className="text-light hover:text-primary transition-colors" />
-        </Link>
-        <NotificationBell />
-
-        {user ? (
-          <button
-            onClick={handleLogout}
-            className="hidden md:inline-flex border border-dark-3 text-light text-xs uppercase tracking-wide px-4 py-1.5 rounded-lg hover:border-primary hover:text-primary transition-colors duration-300"
-          >
-            Çıkış
-          </button>
-        ) : (
           <Link
-            href="/login"
-            className="hidden md:inline-flex border border-dark-3 text-light text-xs uppercase tracking-wide px-4 py-1.5 rounded-lg hover:border-primary hover:text-primary transition-colors duration-300"
+            href="/"
+            className="flex h-11 items-center pr-2 text-[15px] font-semibold tracking-tight text-fg"
           >
-            Giriş Yap
+            Neith<span className="text-primary">.</span>
           </Link>
-        )}
 
-        {/* Mobile-only account avatar — replaces the email/Çıkış pair above,
-            which was clipping on narrow screens. */}
-        <div className="relative md:hidden">
-          {user ? (
-            <>
-              <button
-                onClick={() => setAccountMenuOpen((s) => !s)}
-                onBlur={() => setTimeout(() => setAccountMenuOpen(false), 150)}
-                aria-expanded={accountMenuOpen}
-                aria-label="Hesap menüsü"
-                className="block shrink-0"
-              >
-                {profile?.avatar_url ? (
-                  <Image
-                    src={profile.avatar_url}
-                    alt={profile.username ?? "Profil"}
-                    width={28}
-                    height={28}
-                    className="w-7 h-7 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-accent-yellow flex items-center justify-center text-xs font-semibold text-dark">
-                    {(profile?.username ?? user.email ?? "?").charAt(0).toUpperCase()}
-                  </div>
-                )}
-              </button>
-
-              {accountMenuOpen && (
-                <div
-                  className="absolute right-0 mt-2 w-44 bg-surface border border-neutral-200 rounded shadow-lg z-50"
-                  role="menu"
-                  aria-label="Hesap menüsü"
-                >
-                  <Link
-                    href={`/profile/${profile?.username ?? ""}`}
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Profilim
-                  </Link>
-                  <Link
-                    href="/profile/edit"
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Ayarlar
-                  </Link>
-                  <Link
-                    href="/deals"
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Anlaşmalarım
-                  </Link>
-                  <Link
-                    href="/my-posts"
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Gönderilerim
-                  </Link>
-                  <Link
-                    href="/ne-giysem"
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-primary hover:bg-gray-50"
-                  >
-                    Ne Giysem?
-                  </Link>
-                  <Link
-                    href="/intelligence"
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Stil Asistanı
-                  </Link>
-                  <Link
-                    href="/achievements"
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Başarılarım
-                  </Link>
-                  <Link
-                    href="/invite"
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Arkadaşını Davet Et
-                  </Link>
-                  <Link
-                    href="/twins"
-                    role="menuitem"
-                    className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Stil İkizlerim
-                  </Link>
-                  <button
-                    onClick={handleLogout}
-                    role="menuitem"
-                    className="block w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
-                  >
-                    Çıkış Yap
-                  </button>
-                </div>
-              )}
-            </>
-          ) : (
-            <Link href="/login" aria-label="Giriş yap" className="block shrink-0">
-              <UserIcon size={22} strokeWidth={2} className="text-light" />
-            </Link>
-          )}
-        </div>
-      </div>
-
-      {mobileSearchOpen && (
-        <div className="md:hidden fixed inset-0 z-[70] bg-paper flex flex-col px-6 pt-6">
-          <div className="flex items-center gap-3">
-            <div className="relative flex-1">
-              <Search
-                size={16}
-                strokeWidth={2}
-                className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500"
-              />
-              <input
-                autoFocus
-                type="text"
-                placeholder="Ürün, kullanıcı veya mağaza ara..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={handleSearchKeyDown}
-                className="w-full bg-transparent border-b border-neutral-300 pl-6 pr-2 py-2 text-base text-gray-700 focus:outline-none focus:border-primary transition-colors"
-              />
-            </div>
+          {/* --- Keşfet mega menüsü (masaüstü) --- */}
+          <div ref={exploreRef} className="relative hidden md:block">
             <button
-              onClick={() => setMobileSearchOpen(false)}
-              aria-label="Kapat"
-              className="text-gray-500 hover:text-ink transition-colors"
+              type="button"
+              aria-expanded={exploreOpen}
+              aria-haspopup="true"
+              onClick={() => setExploreOpen((s) => !s)}
+              className="btn-ghost h-11"
             >
-              <X size={22} strokeWidth={2} />
+              Keşfet
+              <ChevronDown
+                size={14}
+                strokeWidth={2}
+                aria-hidden
+                className={`motion-safe:transition-transform duration-150 ${exploreOpen ? "rotate-180" : ""}`}
+              />
             </button>
-          </div>
-        </div>
-      )}
 
-      {mounted &&
-        messagesOpen &&
-        createPortal(
-          <MobileMessagesPanel onClose={() => setMessagesOpen(false)} />,
-          document.body
-        )}
-    </nav>
+            {exploreOpen && (
+              <div
+                className="motion-safe:animate-rise-in absolute left-0 top-full mt-1 w-[34rem] rounded-2xl border border-white/8 bg-canvas-raised/95 p-2 backdrop-blur-xl"
+                role="menu"
+              >
+                <div className="grid grid-cols-2 gap-1">
+                  {EXPLORE_SECTIONS.map((section) => (
+                    <section key={section.title}>
+                      <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-fg-subtle">
+                        {section.title}
+                      </p>
+                      {section.links.map((link) => {
+                        const Icon = link.icon;
+                        return (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            role="menuitem"
+                            onClick={() => setExploreOpen(false)}
+                            className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-white/6"
+                          >
+                            <Icon
+                              size={16}
+                              strokeWidth={1.75}
+                              aria-hidden
+                              className="mt-0.5 shrink-0 text-primary"
+                            />
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm text-fg">{link.label}</span>
+                              <span className="block truncate text-xs text-fg-muted">
+                                {link.hint}
+                              </span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </section>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* --- Sağ blok: arama, bildirim, sepet, hesap --- */}
+          <div className="ml-auto flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              aria-label="Ara"
+              className="flex h-11 items-center gap-2 rounded-xl border border-white/6 bg-white/3 px-3 text-sm text-fg-muted transition-colors duration-150 hover:border-white/12 hover:text-fg"
+            >
+              <Search size={15} strokeWidth={1.75} aria-hidden />
+              <span className="hidden lg:inline">Ara</span>
+              <kbd className="kbd ml-4 hidden lg:inline-flex">⌘K</kbd>
+            </button>
+
+            <NotificationBell />
+
+            <Link
+              href="/cart"
+              aria-label={cartCount > 0 ? `Sepet, ${cartCount} ürün` : "Sepet"}
+              className="relative flex h-11 w-11 items-center justify-center rounded-xl text-fg-muted transition-colors duration-150 hover:bg-white/4 hover:text-fg"
+            >
+              <ShoppingBag size={18} strokeWidth={1.75} aria-hidden />
+              {cartCount > 0 && (
+                <span
+                  data-numeric
+                  className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-ink"
+                >
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+
+            {/* --- Tek hesap giriş noktası --- */}
+            <div ref={accountRef} className="relative">
+              {user ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setAccountOpen((s) => !s)}
+                    aria-expanded={accountOpen}
+                    aria-haspopup="true"
+                    aria-label="Hesap menüsü"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl transition-colors duration-150 hover:bg-white/4"
+                  >
+                    {profile?.avatar_url ? (
+                      <Image
+                        src={profile.avatar_url}
+                        alt=""
+                        width={28}
+                        height={28}
+                        className="h-7 w-7 rounded-full border border-white/10 object-cover"
+                      />
+                    ) : (
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/6 text-xs font-semibold text-fg">
+                        {(profile?.username ?? user.email ?? "?").charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                  </button>
+
+                  {accountOpen && (
+                    <div
+                      className="motion-safe:animate-rise-in absolute right-0 top-full mt-1 w-60 rounded-2xl border border-white/8 bg-canvas-raised/95 p-1.5 backdrop-blur-xl"
+                      role="menu"
+                    >
+                      <Link
+                        href={`/profile/${profile?.username ?? ""}`}
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-white/6"
+                      >
+                        <UserIcon size={16} strokeWidth={1.75} aria-hidden className="text-fg-subtle" />
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm text-fg">
+                            {profile?.username ?? "Profilim"}
+                          </span>
+                          <span className="block truncate text-xs text-fg-muted">
+                            Profili görüntüle
+                          </span>
+                        </span>
+                      </Link>
+
+                      <hr className="my-1.5 border-white/6" />
+
+                      {ACCOUNT_LINKS.map((link) => {
+                        const Icon = link.icon;
+                        return (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            role="menuitem"
+                            onClick={() => setAccountOpen(false)}
+                            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-fg-body transition-colors duration-150 hover:bg-white/6 hover:text-fg"
+                          >
+                            <Icon
+                              size={16}
+                              strokeWidth={1.75}
+                              aria-hidden
+                              className={link.accent ? "text-primary" : "text-fg-subtle"}
+                            />
+                            {link.label}
+                          </Link>
+                        );
+                      })}
+
+                      <hr className="my-1.5 border-white/6" />
+
+                      <Link
+                        href="/profile/edit"
+                        role="menuitem"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-fg-body transition-colors duration-150 hover:bg-white/6 hover:text-fg"
+                      >
+                        Ayarlar
+                      </Link>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={handleLogout}
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-fg-muted transition-colors duration-150 hover:bg-white/6 hover:text-fg"
+                      >
+                        Çıkış Yap
+                      </button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  className="ml-1 flex h-11 items-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-ink transition-colors duration-150 hover:bg-primary-hover"
+                >
+                  Giriş Yap
+                </Link>
+              )}
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <CommandMenu open={commandOpen} onClose={() => setCommandOpen(false)} />
+    </>
   );
 }

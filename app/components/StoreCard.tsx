@@ -26,24 +26,24 @@ export default function StoreCard({
   onUnfollow?: () => void;
 }) {
   return (
-    <div className="card-hover group bg-surface border border-neutral-200 overflow-hidden flex flex-col">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-white/6 bg-white/4 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6">
       <Link href={`/profile/${store.username}`} className="block">
-        <div className="grid grid-cols-3 gap-px bg-neutral-200">
+        <div className="grid grid-cols-3 gap-px bg-white/6">
           {[0, 1, 2].map((i) => {
             const product = store.recentProducts[i];
             return (
-              <div key={i} className="relative aspect-square bg-neutral-100 overflow-hidden">
+              <div key={i} className="relative aspect-square bg-white/4 overflow-hidden">
                 {product ? (
                   <Image
                     src={product.image_url}
                     alt={store.username}
                     fill
                     sizes="(min-width: 1024px) 11vw, 33vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <StoreIcon size={18} strokeWidth={1} className="text-neutral-300" />
+                    <StoreIcon size={18} strokeWidth={1} className="text-fg-subtle" />
                   </div>
                 )}
               </div>
@@ -63,19 +63,19 @@ export default function StoreCard({
               className="w-9 h-9 rounded-full object-cover shrink-0"
             />
           ) : (
-            <div className="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600 shrink-0">
+            <div className="w-9 h-9 flex items-center justify-center rounded-full border border-white/10 bg-white/6 text-xs font-semibold text-fg shrink-0">
               {store.username?.[0]?.toUpperCase()}
             </div>
           )}
-          <span className="flex items-center gap-1 text-sm font-medium text-ink hover:text-accent transition-colors truncate">
+          <span className="flex items-center gap-1 text-sm font-medium text-fg hover:text-primary transition-colors truncate">
             <span className="truncate">{store.username}</span>
             <BrandBadge />
           </span>
         </Link>
 
-        {store.bio && <p className="text-xs text-gray-500 leading-5 line-clamp-2">{store.bio}</p>}
+        {store.bio && <p className="text-xs text-fg-muted leading-5 line-clamp-2">{store.bio}</p>}
 
-        <p className="text-xs text-gray-500 mt-auto">
+        <p className="text-xs text-fg-muted mt-auto">
           {store.productCount} ürün · {store.followerCount} takipçi
         </p>
 
@@ -83,7 +83,7 @@ export default function StoreCard({
           <FollowButton targetUserId={store.id} compact onFollow={onFollow} onUnfollow={onUnfollow} />
           <Link
             href={`/profile/${store.username}`}
-            className="text-[11px] uppercase tracking-wide font-medium border border-neutral-300 text-gray-600 px-3 py-1 hover:border-primary hover:text-ink transition-colors shrink-0"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-white/8 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 ease-in-out hover:border-white/12 hover:text-fg"
           >
             Mağazayı Ziyaret Et
           </Link>

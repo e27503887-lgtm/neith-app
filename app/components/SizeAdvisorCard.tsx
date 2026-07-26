@@ -129,25 +129,25 @@ export default function SizeAdvisorCard({ product }: { product: SizeAdvisorProdu
 
   const showReviewLine = review && review.sample_count >= 5;
   const reviewLine = showReviewLine ? (
-    <p className="mt-4 text-sm text-gray-600">
+    <p className="mt-4 text-sm text-fg-muted">
       🗣 Yorumcuların %{Math.round(review!.size_ratio * 100)}&apos;ı kalıbı{" "}
       {SIGNAL_LABEL[review!.size_signal] ?? review!.size_signal} buluyor
     </p>
   ) : null;
 
   return (
-    <div className="bg-surface border border-neutral-200 p-6 md:p-8">
+    <div className="border border-white/6 bg-white/4 p-6 md:p-8">
       <h2 className="text-lg font-bold tracking-tight mb-4">Senin Bedenin</h2>
 
       {rec.status === "ok" && (
         <>
           <div className="flex items-baseline gap-3">
             <span className="text-3xl font-bold text-primary">{rec.recommendedSize}</span>
-            <span className="text-xs uppercase tracking-wide text-gray-500">
+            <span className="text-xs uppercase tracking-wide text-fg-muted">
               {CONFIDENCE_LABEL[rec.confidence]}
             </span>
           </div>
-          <p className="mt-3 text-sm text-gray-700 leading-6">
+          <p className="mt-3 text-sm text-fg-body leading-6">
             {sentence ?? "Sana en uygun bedeni hesapladık."}
           </p>
           {rec.confidence === "dusuk" && (
@@ -169,7 +169,7 @@ export default function SizeAdvisorCard({ product }: { product: SizeAdvisorProdu
       )}
 
       {rec.status === "no_passport" && (
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-fg-body">
           Sana özel beden önerisi için{" "}
           <Link href="/profile/beden-pasaportu" className="text-primary hover:underline">
             {loggedIn === false ? "giriş yap ve Beden Pasaportu oluştur" : "Beden Pasaportu oluştur"}

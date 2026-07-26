@@ -14,7 +14,7 @@ export default function BrandPickCard({ product }: { product: BrandPickProduct }
   return (
     <Link
       href={`/product/${product.id}`}
-      className="card-hover group block bg-surface border border-neutral-200 overflow-hidden"
+      className="group block overflow-hidden rounded-2xl border border-white/6 bg-white/4 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6"
     >
       <div className="relative w-full aspect-[3/4] overflow-hidden">
         <Image
@@ -22,15 +22,15 @@ export default function BrandPickCard({ product }: { product: BrandPickProduct }
           alt={product.title}
           fill
           sizes="192px"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
         />
       </div>
       <div className="p-3">
-        <span className="flex items-center gap-1 text-xs uppercase tracking-wide text-gray-500 mb-1 truncate">
+        <span className="flex items-center gap-1 text-xs uppercase tracking-wide text-fg-muted mb-1 truncate">
           <BrandBadge /> {product.username}
         </span>
         <h2 className="text-sm truncate">{product.title}</h2>
-        <p className="font-semibold text-lg text-accent-yellow mt-0.5">{product.price.toLocaleString("tr-TR")} ₺</p>
+        <p className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-fg">{product.price.toLocaleString("tr-TR")} ₺</p>
       </div>
     </Link>
   );

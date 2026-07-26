@@ -52,8 +52,8 @@ export default function BodySilhouettePicker({
 }) {
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-1">Vücut tipi</p>
-      <p className="text-xs text-gray-500 mb-3">
+      <p className="text-sm font-medium text-fg-body mb-1">Vücut tipi</p>
+      <p className="text-xs text-fg-muted mb-3">
         Nötr silüetler — yalnızca sana beden önerisi için. Profilinde görünmez.
       </p>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -67,8 +67,8 @@ export default function BodySilhouettePicker({
               onClick={() => onChange(selected ? null : opt.value)}
               className={`flex flex-col items-center gap-1 rounded-2xl border p-3 transition-colors duration-200 ${
                 selected
-                  ? "border-primary bg-primary text-dark"
-                  : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+                  ? "border-primary bg-primary text-primary-ink"
+                  : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
               }`}
             >
               <Silhouette type={opt.value} active={selected} />
@@ -81,7 +81,7 @@ export default function BodySilhouettePicker({
         <button
           type="button"
           onClick={() => onChange(null)}
-          className="mt-2 text-xs text-gray-500 underline hover:text-ink"
+          className="mt-2 text-xs text-fg-muted underline hover:text-fg"
         >
           Belirtmek istemiyorum
         </button>

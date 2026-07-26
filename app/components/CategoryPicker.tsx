@@ -14,9 +14,9 @@ export default function CategoryPicker({
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
-        <p className="text-sm font-medium text-gray-700">Kategori</p>
+        <p className="text-sm font-medium text-fg-body">Kategori</p>
         {autoDetected && value && (
-          <span className="inline-flex items-center gap-1 text-[11px] text-accent">
+          <span className="inline-flex items-center gap-1 text-[11px] text-primary">
             ✨ Otomatik algılandı
           </span>
         )}
@@ -29,10 +29,10 @@ export default function CategoryPicker({
               key={category.value}
               type="button"
               onClick={() => onChange(selected ? null : category.value)}
-              className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+              className={`inline-flex min-h-11 items-center rounded-xl border px-3.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-150 ease-in-out ${
                 selected
-                  ? "bg-primary text-dark border-primary"
-                  : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+                  ? "border-primary bg-primary text-primary-ink"
+                  : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
               }`}
             >
               {category.label}

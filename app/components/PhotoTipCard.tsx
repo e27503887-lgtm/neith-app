@@ -33,10 +33,10 @@ export default function PhotoTipCard() {
   if (!visible) return null;
 
   return (
-    <div className="relative border border-neutral-200 bg-neutral-50 px-4 py-3 pr-9">
-      <p className="text-xs text-gray-600 leading-5">
+    <div className="relative border border-white/6 bg-white/2 px-4 py-3 pr-9">
+      <p className="text-xs text-fg-muted leading-5">
         <span className="mr-1">📸</span>
-        <span className="font-medium text-ink">İpucu:</span> Ayna karşısında, üzerinde çekilen
+        <span className="font-medium text-fg">İpucu:</span> Ayna karşısında, üzerinde çekilen
         fotoğraflar alıcıya daha çok güven verir. 10 saniyelik kısa bir video eklersen kumaşın
         hareketini de gösterebilirsin.
       </p>
@@ -44,7 +44,7 @@ export default function PhotoTipCard() {
         type="button"
         onClick={dismiss}
         aria-label="İpucunu kapat"
-        className="absolute top-2.5 right-2.5 text-gray-500 hover:text-ink transition-colors"
+        className="absolute top-2.5 right-2.5 text-fg-muted hover:text-fg transition-colors"
       >
         <X size={14} />
       </button>

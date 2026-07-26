@@ -88,13 +88,13 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
   }, [reload]);
 
   if (deal === undefined) {
-    return <main className="min-h-screen bg-paper pt-24 px-6" />;
+    return <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24" />;
   }
 
   if (deal === null || !userId || (userId !== deal.buyer_id && userId !== deal.seller_id)) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6 flex items-center justify-center">
-        <p className="text-gray-500">Anlaşma bulunamadı.</p>
+      <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24 flex items-center justify-center">
+        <p className="text-fg-muted">Anlaşma bulunamadı.</p>
       </main>
     );
   }
@@ -183,18 +183,18 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-16 pt-20 md:px-6 md:pt-24">
       <div className="max-w-2xl mx-auto flex flex-col gap-6">
-        <div className="border-b border-neutral-200 pb-6">
+        <div className="border-b border-white/6 pb-6">
           <p className="section-label mb-2">Anlaşma</p>
-          <h1 className="font-serif text-3xl text-ink tracking-tight">
+          <h1 className="text-h2">
             {product?.title ?? "Ürün"}
           </h1>
         </div>
 
         {deal.status === "cancelled" ? (
-          <div className="border border-neutral-300 bg-surface px-4 py-3">
-            <p className="text-sm text-gray-600">
+          <div className="border border-white/12 bg-white/4 px-4 py-3">
+            <p className="text-sm text-fg-muted">
               Bu anlaşma iptal edildi. Ürün satışta kalmaya devam ediyor.
             </p>
           </div>
@@ -210,17 +210,17 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                     <span
                       className={`flex h-7 w-7 items-center justify-center rounded-full border text-xs transition-colors ${
                         done
-                          ? "bg-primary border-primary text-paper"
+                          ? "bg-primary border-primary text-primary-ink"
                           : current
-                            ? "border-accent text-accent"
-                            : "border-neutral-300 text-gray-500"
+                            ? "border-primary text-primary"
+                            : "border-white/12 text-fg-muted"
                       }`}
                     >
                       {index + 1}
                     </span>
                     <span
                       className={`text-[10px] uppercase tracking-wide whitespace-nowrap ${
-                        current ? "text-accent" : done ? "text-ink" : "text-gray-500"
+                        current ? "text-primary" : done ? "text-fg" : "text-fg-muted"
                       }`}
                     >
                       {step.label}
@@ -228,7 +228,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                   </span>
                   {index < DEAL_STEPS.length - 1 && (
                     <span
-                      className={`mx-2 mb-5 h-px flex-1 ${done ? "bg-primary" : "bg-neutral-200"}`}
+                      className={`mx-2 mb-5 h-px flex-1 ${done ? "bg-primary" : "bg-white/6"}`}
                     />
                   )}
                 </li>
@@ -237,10 +237,10 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
           </ol>
         )}
 
-        <div className="border border-neutral-200 bg-surface p-4 flex items-center gap-4">
+        <div className="rounded-2xl border border-white/6 bg-white/4 p-4 flex items-center gap-4">
           <Link
             href={`/product/${deal.product_id}`}
-            className="relative h-24 w-20 shrink-0 overflow-hidden bg-neutral-100"
+            className="relative h-24 w-20 shrink-0 overflow-hidden bg-white/4"
           >
             {product?.image_url && (
               <Image
@@ -254,16 +254,16 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
           </Link>
           <div className="min-w-0 flex-1">
             {typeof deal.price === "number" && (
-              <p className="font-semibold text-xl text-ink">
+              <p className="font-semibold text-xl text-fg">
                 {deal.price.toLocaleString("tr-TR")} ₺
               </p>
             )}
-            <p className="text-xs uppercase tracking-wide text-gray-500 mt-1">
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
               {isSeller ? "Alıcı" : "Satıcı"}:{" "}
               {counterpart ? (
                 <Link
                   href={`/profile/${counterpart.username}`}
-                  className="text-ink hover:text-accent transition-colors"
+                  className="text-fg hover:text-primary transition-colors"
                 >
                   @{counterpart.username}
                 </Link>
@@ -271,7 +271,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                 "—"
               )}
             </p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               {new Date(deal.created_at).toLocaleDateString("tr-TR")} tarihinde anlaşıldı
               {deal.completed_at
                 ? ` · ${new Date(deal.completed_at).toLocaleDateString("tr-TR")} tarihinde tamamlandı`
@@ -284,31 +284,31 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
         </div>
 
         {(deal.status === "shipped" || deal.status === "completed") && deal.shipping_carrier && (
-          <div className="border border-neutral-200 bg-surface p-4">
+          <div className="rounded-2xl border border-white/6 bg-white/4 p-4">
             <p className="section-label mb-2">Kargo Bilgisi</p>
-            <p className="text-sm text-ink">
+            <p className="text-sm text-fg">
               {deal.shipping_carrier}
               {deal.tracking_number ? (
-                <span className="text-gray-600"> · Takip no: {deal.tracking_number}</span>
+                <span className="text-fg-muted"> · Takip no: {deal.tracking_number}</span>
               ) : null}
             </p>
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-fg-muted mt-2">
               Satıcılar genellikle 3 iş günü içinde kargolar. Gecikme olursa mesajla iletişime
               geçebilirsin.
             </p>
           </div>
         )}
 
-        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+        {error && <p className="text-sm text-danger">{error}</p>}
 
         {/* SATICI · agreed: kargoya ver */}
         {isSeller && deal.status === "agreed" && (
-          <div className="border border-neutral-200 bg-surface p-4 space-y-3">
+          <div className="rounded-2xl border border-white/6 bg-white/4 p-4 space-y-3">
             <p className="section-label">Kargoya Ver</p>
             <select
               value={carrier}
               onChange={(e) => setCarrier(e.target.value)}
-              className="w-full p-3 border border-neutral-300 bg-surface text-sm text-ink"
+              className="w-full min-h-11 rounded-xl border border-white/8 bg-white/4 p-3 text-sm text-fg"
             >
               {SHIPPING_CARRIERS.map((c) => (
                 <option key={c} value={c}>
@@ -320,7 +320,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
               value={tracking}
               onChange={(e) => setTracking(e.target.value)}
               placeholder="Takip numarası (opsiyonel)"
-              className="w-full p-3 border border-neutral-300 bg-surface text-sm"
+              className="w-full p-3 border border-white/12 bg-white/4 text-sm"
             />
             <button onClick={handleShip} disabled={busy} className="btn-primary w-full">
               {busy ? "Kaydediliyor..." : "Kargoya Verdim"}
@@ -340,7 +340,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
           <button
             onClick={handleCancel}
             disabled={busy}
-            className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors disabled:opacity-50 self-start"
+            className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 ease-in-out hover:text-fg disabled:opacity-50 self-start"
           >
             {busy ? "İşleniyor..." : "İptal Et"}
           </button>
@@ -348,7 +348,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
 
         {/* Tamamlandı: değerlendirme */}
         {deal.status === "completed" && (
-          <div className="border border-neutral-200 bg-surface p-4">
+          <div className="rounded-2xl border border-white/6 bg-white/4 p-4">
             <p className="section-label mb-3">Değerlendir</p>
             {myReview ? (
               <div>
@@ -357,18 +357,18 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                     <Star
                       key={v}
                       size={16}
-                      className={v <= myReview.rating ? "text-accent" : "text-neutral-300"}
+                      className={v <= myReview.rating ? "text-primary" : "text-fg-subtle"}
                       fill={v <= myReview.rating ? "currentColor" : "none"}
                       strokeWidth={1.5}
                     />
                   ))}
                 </div>
                 {myReview.comment && (
-                  <p className="font-serif italic text-sm text-gray-600 mt-2">
+                  <p className="italic text-sm text-fg-muted mt-2">
                     “{myReview.comment}”
                   </p>
                 )}
-                <p className="text-xs text-gray-500 mt-2">
+                <p className="text-xs text-fg-muted mt-2">
                   Değerlendirmen için teşekkürler.
                 </p>
               </div>
@@ -385,7 +385,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                     >
                       <Star
                         size={22}
-                        className={v <= rating ? "text-accent" : "text-neutral-300 hover:text-gray-500"}
+                        className={v <= rating ? "text-primary" : "text-fg-subtle hover:text-fg-muted"}
                         fill={v <= rating ? "currentColor" : "none"}
                         strokeWidth={1.5}
                       />
@@ -397,7 +397,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                   onChange={(e) => setComment(e.target.value.slice(0, 280))}
                   placeholder="Kısa bir yorum (opsiyonel)"
                   rows={2}
-                  className="w-full p-3 border border-neutral-300 bg-surface text-sm resize-none"
+                  className="w-full resize-none rounded-xl border border-white/8 bg-white/4 p-3 text-sm"
                 />
                 <button
                   onClick={handleReviewSubmit}
@@ -414,7 +414,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
         <p>
           <Link
             href="/deals"
-            className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors"
+            className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 ease-in-out hover:text-fg"
           >
             ← Anlaşmalarıma Dön
           </Link>

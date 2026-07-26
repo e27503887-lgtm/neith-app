@@ -75,7 +75,7 @@ export default function FabricFitCard(props: FabricFitCardProps) {
   }
 
   return (
-    <div className="bg-surface border border-neutral-200 p-6 md:p-8">
+    <div className="border border-white/6 bg-white/4 p-6 md:p-8">
       <h2 className="text-lg font-bold tracking-tight mb-4">Kumaş &amp; Kalıp</h2>
 
       <div className="flex flex-col gap-5">
@@ -88,10 +88,10 @@ export default function FabricFitCard(props: FabricFitCardProps) {
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             {cutRows.map((row) => (
               <div key={row.label}>
-                <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+                <span className="text-xs font-medium text-fg-muted uppercase tracking-wide">
                   {row.label}
                 </span>
-                <p className="text-sm text-gray-700">{row.value}</p>
+                <p className="text-sm text-fg-body">{row.value}</p>
               </div>
             ))}
           </div>

@@ -19,8 +19,8 @@ export default async function EraDetailPage({ params, searchParams }: Props) {
 
   if (!eraInfo) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6 flex items-center justify-center">
-        <p className="text-gray-500">Dönem bulunamadı.</p>
+      <main className="min-h-screen bg-canvas pt-24 px-6 flex items-center justify-center">
+        <p className="text-fg-muted">Dönem bulunamadı.</p>
       </main>
     );
   }
@@ -100,12 +100,12 @@ export default async function EraDetailPage({ params, searchParams }: Props) {
   ];
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
-      <section className="max-w-6xl mx-auto pt-6 pb-10 border-b border-neutral-200 mb-10">
-        <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-ink">
+    <main className="min-h-screen bg-canvas pt-24 pb-16 px-6">
+      <section className="max-w-6xl mx-auto pt-6 pb-10 border-b border-white/6 mb-10">
+        <h1 className="text-4xl md:text-5xl tracking-tight text-fg">
           {eraInfo.label}
         </h1>
-        <p className="text-gray-500 text-base mt-3 max-w-xl">{eraInfo.description}</p>
+        <p className="text-fg-muted text-base mt-3 max-w-xl">{eraInfo.description}</p>
       </section>
 
       <div className="max-w-6xl mx-auto">
@@ -119,15 +119,15 @@ export default async function EraDetailPage({ params, searchParams }: Props) {
           />
         ) : (
           <>
-            <div className="flex gap-6 border-b border-neutral-200 mb-8">
+            <div className="flex gap-6 border-b border-white/6 mb-8">
               {tabs.map((tab) => (
                 <Link
                   key={tab.value}
                   href={tab.href}
                   className={`pb-3 -mb-px border-b-2 text-sm font-medium whitespace-nowrap ${
                     activeFilter === tab.value
-                      ? "border-accent text-ink"
-                      : "border-transparent text-gray-500 hover:text-accent transition-colors"
+                      ? "border-primary text-fg"
+                      : "border-transparent text-fg-muted hover:text-primary transition-colors"
                   }`}
                 >
                   {tab.label}

@@ -8,6 +8,7 @@ import { Search, ShoppingBag, Store as StoreIcon } from "lucide-react";
 import { supabase } from "../utils/supabase";
 import ProductCard from "../components/ProductCard";
 import StoreCard, { type StoreCardData } from "../components/StoreCard";
+import PageHeader from "../components/ui/PageHeader";
 import SkeletonGrid from "../components/SkeletonGrid";
 import { CATEGORIES } from "@/lib/categories";
 import BrandBadge from "../components/BrandBadge";
@@ -54,7 +55,7 @@ function isWithinLastWeek(createdAt: string) {
 
 export default function StoresPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-paper pt-24 pb-24 px-6" />}>
+    <Suspense fallback={<div className="min-h-screen bg-canvas px-4 pb-24 pt-20 md:px-6 md:pt-24" />}>
       <StoresPageContent />
     </Suspense>
   );
@@ -337,49 +338,68 @@ function StoresPageContent() {
   const isLoggedIn = viewerAccountType !== undefined && viewerAccountType !== null;
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-24 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-24 pt-20 md:px-6 md:pt-24">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-8 border-b border-neutral-200 pb-8">
-          <p className="text-xs uppercase tracking-[0.24em] text-neutral-500 mb-2">Marka Vitrini</p>
-          <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-ink">Mağazalar</h1>
-          <p className="mt-3 text-sm text-gray-500">
-            {loading ? "Yükleniyor..." : activeTab === "following" ? "Takip ettiğin markalardan en yeni parçalar" : `${visibleProducts.length} ürün bulundu`}
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-2">
+        <PageHeader
+          eyebrow="Marka Vitrini"
+          title="Mağazalar"
+          description={
+            loading
+              ? "Yükleniyor…"
+              : activeTab === "following"
+                ? "Takip ettiğin markalardan en yeni parçalar"
+                : `${visibleProducts.length} ürün bulundu`
+          }
+        >
+          {/* Segment kontrolü — ana sayfa ve profil sekmeleriyle aynı dil. */}
+          <div
+            role="tablist"
+            aria-label="Mağaza görünümü"
+            className="mt-6 flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl border border-white/6 bg-white/3 p-1"
+          >
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "all"}
               onClick={() => setTab("all")}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${activeTab === "all" ? "bg-primary text-dark" : "bg-transparent text-muted border border-dark-3 hover:text-light"}`}
+              className={`tab-pill whitespace-nowrap ${
+                activeTab === "all" ? "tab-pill-active" : "tab-pill-inactive"
+              }`}
             >
               Tüm Ürünler
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "following"}
               onClick={() => setTab("following")}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${activeTab === "following" ? "bg-primary text-dark" : "bg-transparent text-muted border border-dark-3 hover:text-light"}`}
+              className={`tab-pill whitespace-nowrap ${
+                activeTab === "following" ? "tab-pill-active" : "tab-pill-inactive"
+              }`}
             >
               Takip Ettiklerim
             </button>
           </div>
-        </div>
+        </PageHeader>
 
         {activeTab === "following" ? (
           loading ? (
             <SkeletonGrid count={8} />
           ) : !isLoggedIn ? (
             <div className="flex flex-col items-center text-center py-20 gap-3">
-              <ShoppingBag size={28} strokeWidth={1} className="text-neutral-300" />
-              <p className="text-neutral-500 text-sm">Markaları takip etmek için giriş yap.</p>
-              <Link href="/login" className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors">
+              <ShoppingBag size={28} strokeWidth={1} className="text-fg-subtle" />
+              <p className="text-fg-muted text-sm">Markaları takip etmek için giriş yap.</p>
+              <Link href="/login" className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors">
                 Giriş yap
               </Link>
             </div>
           ) : followedBrands.length === 0 ? (
             <div className="flex flex-col items-center text-center py-20 gap-3">
-              <StoreIcon size={28} strokeWidth={1.2} className="text-gray-300" />
-              <p className="text-neutral-500 text-sm">Henüz bir marka takip etmiyorsun.</p>
+              <StoreIcon size={28} strokeWidth={1.2} className="text-fg-subtle" />
+              <p className="text-fg-muted text-sm">Henüz bir marka takip etmiyorsun.</p>
               <Link
                 href="/stores?tab=all"
-                className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors"
+                className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors"
               >
                 Tüm ürünlere göz at
               </Link>
@@ -392,7 +412,7 @@ function StoresPageContent() {
                     <Link
                       key={brand.id}
                       href={`/profile/${brand.username}`}
-                      className="flex items-center gap-3 rounded-full border border-neutral-200 bg-surface px-3 py-2 shadow-sm hover:border-primary transition-colors"
+                      className="flex items-center gap-3 rounded-full border border-white/6 bg-white/4 px-3 py-2 shadow-sm hover:border-primary transition-colors"
                     >
                       {brand.avatar_url ? (
                         <Image
@@ -403,17 +423,17 @@ function StoresPageContent() {
                           className="h-10 w-10 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-sm font-semibold text-gray-600">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/6 text-sm font-semibold text-fg-muted">
                           {brand.username?.[0]?.toUpperCase()}
                         </div>
                       )}
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1 text-sm font-medium text-ink">
+                        <div className="flex items-center gap-1 text-sm font-medium text-fg">
                           @{brand.username}
                           <BrandBadge />
                         </div>
                         {brand.newThisWeekCount > 0 ? (
-                          <p className="text-xs text-gray-500">{brand.newThisWeekCount} yeni ürün bu hafta</p>
+                          <p className="text-xs text-fg-muted">{brand.newThisWeekCount} yeni ürün bu hafta</p>
                         ) : null}
                       </div>
                     </Link>
@@ -431,23 +451,23 @@ function StoresPageContent() {
         ) : (
           <>
             <div className="relative max-w-md mt-2">
-              <Search size={15} strokeWidth={1.5} className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500" />
+              <Search size={15} strokeWidth={1.5} className="absolute left-0 top-1/2 -translate-y-1/2 text-fg-muted" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Ürün adına göre ara..."
-                className="w-full bg-transparent border-b border-neutral-300 pl-6 pr-2 py-1.5 text-sm text-gray-700 focus:outline-none focus:border-primary transition-colors"
+                className="w-full bg-transparent border-b border-white/12 pl-6 pr-2 py-1.5 text-sm text-fg-body focus:outline-none focus:border-primary transition-colors"
               />
             </div>
 
             <div className="flex items-end gap-4 mt-6 overflow-x-auto pb-1">
               <div className="shrink-0">
-                <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Marka</label>
+                <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Marka</label>
                 <select
                   value={brandFilter}
                   onChange={(e) => setBrandFilter(e.target.value)}
-                  className="border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+                  className="min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
                 >
                   <option value="">Tüm Markalar</option>
                   {stores.map((s) => (
@@ -459,11 +479,11 @@ function StoresPageContent() {
               </div>
 
               <div className="shrink-0">
-                <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Kategori</label>
+                <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Kategori</label>
                 <select
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+                  className="min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
                 >
                   <option value="">Tüm Kategoriler</option>
                   {CATEGORIES.map((c) => (
@@ -474,36 +494,36 @@ function StoresPageContent() {
                 </select>
               </div>
 
-              <div className="shrink-0">
-                <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Min Fiyat</label>
+              <div className="w-24 shrink-0">
+                <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Min Fiyat</label>
                 <input
                   type="number"
                   min="0"
                   value={minPrice}
                   onChange={(e) => setMinPrice(e.target.value)}
                   placeholder="0"
-                  className="w-24 border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+                  className="w-full min-w-0 min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
                 />
               </div>
 
-              <div className="shrink-0">
-                <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Max Fiyat</label>
+              <div className="w-24 shrink-0">
+                <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Max Fiyat</label>
                 <input
                   type="number"
                   min="0"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(e.target.value)}
                   placeholder="∞"
-                  className="w-24 border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+                  className="w-full min-w-0 min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
                 />
               </div>
 
               <div className="shrink-0">
-                <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Sırala</label>
+                <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Sırala</label>
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as Sort)}
-                  className="border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+                  className="min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
                 >
                   {SORT_OPTIONS.map((o) => (
                     <option key={o.value} value={o.value}>
@@ -516,7 +536,7 @@ function StoresPageContent() {
               {hasActiveFilters && (
                 <button
                   onClick={clearFilters}
-                  className="shrink-0 text-xs uppercase tracking-wide text-gray-500 underline underline-offset-4 hover:text-accent transition-colors pb-2"
+                  className="shrink-0 text-xs uppercase tracking-wide text-fg-muted underline underline-offset-4 hover:text-primary transition-colors pb-2"
                 >
                   Filtreleri Temizle
                 </button>
@@ -527,13 +547,13 @@ function StoresPageContent() {
               <SkeletonGrid count={8} />
             ) : stores.length === 0 ? (
               <div className="flex flex-col items-center text-center py-20 gap-3">
-                <StoreIcon size={28} strokeWidth={1.2} className="text-gray-300" />
-                <p className="text-neutral-500 text-sm">Henüz mağaza yok.</p>
-                <p className="text-neutral-500 text-xs">Markalar onaylandıkça burada listelenecek.</p>
+                <StoreIcon size={28} strokeWidth={1.2} className="text-fg-subtle" />
+                <p className="text-fg-muted text-sm">Henüz mağaza yok.</p>
+                <p className="text-fg-muted text-xs">Markalar onaylandıkça burada listelenecek.</p>
                 {viewerAccountType && viewerAccountType !== "brand" && (
                   <Link
                     href="/brand/apply"
-                    className="inline-flex items-center justify-center bg-accent-yellow text-dark text-xs uppercase tracking-wide font-semibold px-4 py-2 rounded-lg hover:bg-accent-yellow-hover transition-colors"
+                    className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-ink transition-colors duration-150 ease-in-out hover:bg-primary-hover"
                   >
                     Markanızı buraya eklemek için başvurun
                   </Link>
@@ -541,16 +561,16 @@ function StoresPageContent() {
               </div>
             ) : products.length === 0 ? (
               <div className="flex flex-col items-center text-center py-20 gap-3">
-                <ShoppingBag size={28} strokeWidth={1} className="text-neutral-300" />
-                <p className="text-neutral-500 text-sm">Markalar henüz ürün eklememiş.</p>
+                <ShoppingBag size={28} strokeWidth={1} className="text-fg-subtle" />
+                <p className="text-fg-muted text-sm">Markalar henüz ürün eklememiş.</p>
               </div>
             ) : visibleProducts.length === 0 ? (
               <div className="flex flex-col items-center text-center py-20 gap-3">
-                <ShoppingBag size={28} strokeWidth={1} className="text-neutral-300" />
-                <p className="text-neutral-500 text-sm">Bu kriterlere uygun ürün bulunamadı.</p>
+                <ShoppingBag size={28} strokeWidth={1} className="text-fg-subtle" />
+                <p className="text-fg-muted text-sm">Bu kriterlere uygun ürün bulunamadı.</p>
                 <button
                   onClick={clearFilters}
-                  className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors"
+                  className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors"
                 >
                   Filtreleri Temizle
                 </button>
@@ -564,8 +584,8 @@ function StoresPageContent() {
             )}
 
             {!loading && stores.length > 0 && (
-              <section className="mt-20 pt-10 border-t border-neutral-200">
-                <h2 className="font-serif text-2xl text-ink tracking-tight mb-5">Tüm Mağazalar</h2>
+              <section className="mt-20 pt-10 border-t border-white/6">
+                <h2 className="text-2xl text-fg tracking-tight mb-5">Tüm Mağazalar</h2>
                 <div className="flex gap-5 overflow-x-auto pb-2">
                   {stores.map((store) => (
                     <div key={store.id} className="shrink-0 w-72">

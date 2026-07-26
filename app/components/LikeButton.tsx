@@ -101,17 +101,25 @@ export default function LikeButton({
   }
 
   return (
+    // `showCount` kapalıyken (ör. ürün kartındaki yuvarlak buton) içeride
+    // hiç metin kalmıyor ve buton ekran okuyucuya adsız görünüyordu.
+    // aria-label her durumda ad verir, aria-pressed ise açık/kapalı
+    // durumunu bildirir.
     <button
+      type="button"
       onClick={handleClick}
-      className={`flex items-center gap-1 text-sm text-gray-600 transition-colors hover:text-accent ${className ?? ""}`}
+      aria-pressed={liked}
+      aria-label={liked ? "Beğeniyi geri al" : "Beğen"}
+      className={`flex items-center gap-1 text-sm text-fg-muted transition-colors duration-150 hover:text-fg ${className ?? ""}`}
     >
       <Heart
         size={iconSize}
         strokeWidth={1.5}
-        className={`${liked ? "text-accent" : "text-gray-500"} ${popping ? "animate-pop" : ""}`}
+        aria-hidden
+        className={`${liked ? "text-primary" : "text-fg-subtle"} ${popping ? "motion-safe:animate-pop" : ""}`}
         fill={liked ? "currentColor" : "none"}
       />
-      {showCount && <span>{count}</span>}
+      {showCount && <span data-numeric>{count}</span>}
     </button>
   );
 }

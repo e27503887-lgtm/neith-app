@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import FollowButton from "../../components/FollowButton";
 import { supabase } from "../../utils/supabase";
@@ -83,8 +84,20 @@ export default async function ProfilePage({ params }: Props) {
 
   if (!profile) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6 flex items-center justify-center">
-        <p className="text-gray-500">Kullanıcı bulunamadı.</p>
+      <main className="flex min-h-screen items-center justify-center bg-canvas px-4 pb-16 pt-20 md:px-6 md:pt-24">
+        <div className="w-full max-w-sm rounded-2xl border border-white/6 bg-white/4 p-8 text-center">
+          <p className="section-label justify-center">Bulunamadı</p>
+          <h1 className="mt-4 text-h3">Böyle bir kullanıcı yok</h1>
+          <p className="mt-2 text-sm leading-relaxed text-fg-muted">
+            Bu kullanıcı adı değişmiş ya da hesap kapatılmış olabilir.
+          </p>
+          <Link
+            href="/"
+            className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-medium text-primary-ink transition-colors duration-150 ease-in-out hover:bg-primary-hover"
+          >
+            Ana sayfaya dön
+          </Link>
+        </div>
       </main>
     );
   }
@@ -200,7 +213,7 @@ export default async function ProfilePage({ params }: Props) {
     });
 
     return (
-      <main className="min-h-screen bg-paper pt-24 pb-12">
+      <main className="min-h-screen bg-canvas pt-20 pb-12 md:pt-24">
         <BrandProfileHeader
           userId={profile.id}
           username={profile.username}
@@ -215,7 +228,7 @@ export default async function ProfilePage({ params }: Props) {
           showWardrobeValue={profile.show_wardrobe_value ?? true}
         />
 
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <div className="mx-auto max-w-6xl px-4 md:px-10">
           {CATEGORIES.map((c) => (
             <ProductShelf
               key={c.value}
@@ -239,11 +252,11 @@ export default async function ProfilePage({ params }: Props) {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
-      <div className="max-w-6xl mx-auto grid gap-8 xl:grid-cols-[1.2fr_0.8fr]">
-        <div className="space-y-8">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
+      <div className="mx-auto grid max-w-6xl gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+        <div className="space-y-6">
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-3 flex items-center justify-between gap-4">
               <p className="section-label">Moda Kimliği</p>
               <AdminPanelLink profileId={profile.id} isAdmin={!!profile.is_admin} />
             </div>
@@ -277,11 +290,14 @@ export default async function ProfilePage({ params }: Props) {
 
           <ProfileReviews userId={profile.id} />
 
-          <section id="outfits" className="bg-surface border border-neutral-200 p-6 scroll-mt-24">
-            <div className="flex items-center justify-between gap-4 mb-6">
+          <section
+            id="outfits"
+            className="scroll-mt-20 rounded-2xl border border-white/6 bg-white/4 p-5 md:p-8"
+          >
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="section-label">Tarz Defteri</p>
-                <h2 className="mt-2 font-serif text-2xl text-ink">Paylaşımlar</h2>
+                <h2 className="mt-3">Paylaşımlar</h2>
               </div>
               <div className="flex items-center gap-2">
                 <FollowButton targetUserId={profile.id} />

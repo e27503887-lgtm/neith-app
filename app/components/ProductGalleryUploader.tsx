@@ -16,7 +16,7 @@ export type GalleryItem = {
 // A very light, rounded card style — a deliberate, scoped exception to the
 // rest of Neith's sharp-corner/no-shadow system (see globals.css), matched
 // to what this specific gallery was asked to look like.
-const CARD_STYLE = "rounded-[14px] shadow-[0_2px_10px_rgba(0,0,0,0.06)]";
+const CARD_STYLE = "rounded-2xl border border-white/6";
 
 export default function ProductGalleryUploader({
   items,
@@ -65,11 +65,11 @@ export default function ProductGalleryUploader({
 
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-2">{label}</p>
+      <p className="text-sm font-medium text-fg-body mb-2">{label}</p>
 
       <div
         onClick={handleClick}
-        className={`${disabled ? "cursor-not-allowed opacity-40" : "cursor-pointer hover:text-ink hover:border-primary"} bg-neutral-50 border border-neutral-200 flex items-center justify-center gap-2 py-6 text-gray-500 transition-colors duration-300 ${CARD_STYLE}`}
+        className={`${disabled ? "cursor-not-allowed opacity-40" : "cursor-pointer hover:text-fg hover:border-primary"} bg-white/2 border border-white/6 flex items-center justify-center gap-2 py-6 text-fg-muted transition-colors duration-150 ${CARD_STYLE}`}
       >
         <input
           ref={inputRef}
@@ -95,7 +95,7 @@ export default function ProductGalleryUploader({
             return (
               <div key={item.id} className="flex flex-col gap-1">
                 <div
-                  className={`group relative aspect-square overflow-hidden bg-neutral-50 border border-neutral-200 ${CARD_STYLE}`}
+                  className={`group relative aspect-square overflow-hidden bg-white/2 border border-white/6 ${CARD_STYLE}`}
                 >
                   {isVideo ? (
                     <video src={item.previewUrl} className="w-full h-full object-cover" muted />
@@ -106,7 +106,7 @@ export default function ProductGalleryUploader({
                     type="button"
                     onClick={(e) => handleRemove(e, item.id)}
                     title="Kaldır"
-                    className="absolute top-1.5 right-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-dark opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    className="absolute top-1.5 right-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-ink opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                   >
                     <X size={12} strokeWidth={1.5} />
                   </button>
@@ -116,7 +116,7 @@ export default function ProductGalleryUploader({
                   <button
                     type="button"
                     onClick={() => setTaggingItemId(item.id)}
-                    className="text-[10px] uppercase tracking-wide text-gray-500 hover:text-ink transition-colors text-center"
+                    className="text-[10px] uppercase tracking-wide text-fg-muted hover:text-fg transition-colors text-center"
                   >
                     {tagCount > 0 ? `${tagCount} Etiket · Düzenle` : "Ürün Etiketle"}
                   </button>

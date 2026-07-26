@@ -149,7 +149,7 @@ export default function CommentSection({ productId, outfitId }: Props) {
       </h3>
 
       {comments.length === 0 ? (
-        <p className="text-gray-500 text-sm mb-4">İlk yorumu sen yaz!</p>
+        <p className="text-fg-muted text-sm mb-4">İlk yorumu sen yaz!</p>
       ) : (
         <div className="flex flex-col gap-4 mb-6">
           {comments.map((c) => (
@@ -164,7 +164,7 @@ export default function CommentSection({ productId, outfitId }: Props) {
                     className="w-8 h-8 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600">
+                  <div className="w-8 h-8 rounded-full bg-white/6 flex items-center justify-center text-xs font-semibold text-fg-muted">
                     {c.username?.[0]?.toUpperCase()}
                   </div>
                 )}
@@ -174,22 +174,22 @@ export default function CommentSection({ productId, outfitId }: Props) {
                 <div className="flex items-center gap-2">
                   <Link
                     href={`/profile/${c.username}`}
-                    className="flex items-center gap-1 text-sm font-medium hover:text-accent transition-colors"
+                    className="flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
                   >
                     @{c.username}
                     {c.account_type === "brand" && <BrandBadge />}
                   </Link>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-fg-muted">
                     {new Date(c.created_at).toLocaleDateString("tr-TR")}
                   </span>
                 </div>
-                <p className="text-sm text-gray-700 break-words">{c.content}</p>
+                <p className="text-sm text-fg-body break-words">{c.content}</p>
               </div>
 
               {c.user_id === userId ? (
                 <button
                   onClick={() => handleDelete(c.id)}
-                  className="text-gray-500 hover:text-accent shrink-0"
+                  className="text-fg-muted hover:text-primary shrink-0"
                 >
                   <Trash2 size={16} />
                 </button>
@@ -198,7 +198,7 @@ export default function CommentSection({ productId, outfitId }: Props) {
                   onClick={() => setReportCommentId(c.id)}
                   aria-label="Yorumu şikayet et"
                   title="Şikayet Et"
-                  className="text-gray-500 hover:text-accent shrink-0"
+                  className="text-fg-muted hover:text-primary shrink-0"
                 >
                   <Flag size={14} strokeWidth={1.5} />
                 </button>
@@ -228,13 +228,13 @@ export default function CommentSection({ productId, outfitId }: Props) {
           />
           <button
             disabled={submitting || !draft.trim()}
-            className="shrink-0 whitespace-nowrap bg-primary text-dark px-4 py-2 rounded-full text-sm font-medium hover:bg-primary-hover disabled:opacity-50"
+            className="shrink-0 whitespace-nowrap bg-primary text-primary-ink px-4 py-2 rounded-full text-sm font-medium hover:bg-primary-hover disabled:opacity-50"
           >
             Gönder
           </button>
         </form>
       ) : (
-        <Link href="/login" className="text-sm text-gray-500 hover:text-accent transition-colors">
+        <Link href="/login" className="text-sm text-fg-muted hover:text-primary transition-colors">
           Yorum yapmak için giriş yap
         </Link>
       )}

@@ -36,20 +36,20 @@ export default function BrandShowcase() {
   const [products] = useState<BrandProduct[]>(mock);
 
   return (
-    <div className="bg-surface border border-neutral-200 p-4 rounded">
+    <div className="border border-white/6 bg-white/4 p-4 rounded">
       <h3 className="text-sm font-semibold">Brand Partners</h3>
-      <p className="text-xs text-gray-500 mt-1 mb-4">New Arrivals</p>
+      <p className="text-xs text-fg-muted mt-1 mb-4">New Arrivals</p>
 
       <div className="flex flex-col gap-3">
         {products.map((p) => (
-          <div key={p.id} className="flex items-center gap-3 bg-surface p-3 rounded shadow-sm">
+          <div key={p.id} className="flex items-center gap-3 bg-white/4 p-3 rounded shadow-sm">
             <Link href={`/product/${p.id}`} className="relative w-16 h-16 rounded overflow-hidden flex-shrink-0">
               <Image src={p.image_url} alt={p.title} fill className="object-cover" />
             </Link>
 
             <div className="min-w-0">
               <div className="text-sm font-medium truncate">{p.title}</div>
-              <div className="text-xs text-gray-500">{p.price.toLocaleString("tr-TR")} ₺</div>
+              <div className="text-xs text-fg-muted">{p.price.toLocaleString("tr-TR")} ₺</div>
             </div>
 
             <div className="ml-auto">

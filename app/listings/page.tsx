@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { supabase } from "../utils/supabase";
 import ProductCard from "../components/ProductCard";
+import PageHeader from "../components/ui/PageHeader";
 import SkeletonGrid from "../components/SkeletonGrid";
 import { CATEGORIES } from "@/lib/categories";
 import { SLEEVE_OPTIONS, GARMENT_LENGTH_OPTIONS } from "@/lib/modest";
@@ -231,23 +232,21 @@ export default function ListingsPage() {
   const hasMore = visibleCount < filteredAndSorted.length;
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-24 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-24 pt-20 md:px-6 md:pt-24">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-8 border-b border-neutral-200 pb-8">
-          <p className="text-xs uppercase tracking-[0.24em] text-neutral-500 mb-2">Vitrin</p>
-          <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-ink">İlanlar</h1>
-          <p className="mt-3 text-sm text-gray-500">
-            {loading ? "Yükleniyor..." : `${filteredAndSorted.length} ilan listeleniyor`}
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Vitrin"
+          title="İlanlar"
+          description={loading ? "Yükleniyor…" : `${filteredAndSorted.length} ilan listeleniyor`}
+        />
 
-        <div className="flex gap-6 border-b border-neutral-200 mb-6 overflow-x-auto">
+        <div className="flex gap-6 border-b border-white/6 mb-6 overflow-x-auto">
           {TABS.map((t) => (
             <button
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`pb-3 -mb-px border-b-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                tab === t.key ? "border-accent text-ink" : "border-transparent text-gray-500 hover:text-accent"
+                tab === t.key ? "border-primary text-fg" : "border-transparent text-fg-muted hover:text-primary"
               }`}
             >
               {t.label}
@@ -257,11 +256,11 @@ export default function ListingsPage() {
 
         <div className="flex flex-wrap items-end gap-4 mb-10">
           <div>
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Sırala</label>
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Sırala</label>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
-              className="border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+              className="min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
             >
               <option value="newest">En Yeni</option>
               <option value="price_asc">Fiyat: Düşükten Yükseğe</option>
@@ -271,11 +270,11 @@ export default function ListingsPage() {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Kategori</label>
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Kategori</label>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+              className="min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
             >
               <option value="">Tüm Kategoriler</option>
               {CATEGORIES.map((c) => (
@@ -287,31 +286,31 @@ export default function ListingsPage() {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Min Fiyat</label>
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Min Fiyat</label>
             <input
               type="number"
               min="0"
               value={minPrice}
               onChange={(e) => setMinPrice(e.target.value)}
               placeholder="0"
-              className="w-24 border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+              className="w-full min-w-0 min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Max Fiyat</label>
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Max Fiyat</label>
             <input
               type="number"
               min="0"
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
               placeholder="∞"
-              className="w-24 border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+              className="w-full min-w-0 min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm transition-colors duration-150 focus:border-primary focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
               Kalıp
             </label>
             <div className="flex flex-wrap gap-2">
@@ -322,10 +321,10 @@ export default function ListingsPage() {
                     key={option.value}
                     type="button"
                     onClick={() => toggleFit(option.value)}
-                    className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-300 ${
+                    className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                       selected
-                        ? "bg-primary text-dark border-primary"
-                        : "border-neutral-200 text-gray-600 hover:border-primary hover:text-ink"
+                        ? "bg-primary text-primary-ink border-primary"
+                        : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                     }`}
                   >
                     {option.label}
@@ -336,17 +335,17 @@ export default function ListingsPage() {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
               Kumaş
             </label>
             <button
               type="button"
               onClick={() => setStretchOnly((v) => !v)}
               aria-pressed={stretchOnly}
-              className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-300 ${
+              className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                 stretchOnly
-                  ? "bg-primary text-dark border-primary"
-                  : "border-neutral-200 text-gray-600 hover:border-primary hover:text-ink"
+                  ? "bg-primary text-primary-ink border-primary"
+                  : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
               }`}
             >
               Esnek kumaşlar
@@ -354,7 +353,7 @@ export default function ListingsPage() {
           </div>
 
           <div className="w-full basis-full">
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">
+            <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
               Kesim &amp; Güvence
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -362,10 +361,10 @@ export default function ListingsPage() {
                 type="button"
                 onClick={() => setModestOnly((v) => !v)}
                 aria-pressed={modestOnly}
-                className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-300 ${
+                className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                   modestOnly
-                    ? "bg-primary text-dark border-primary"
-                    : "border-neutral-200 text-gray-600 hover:border-primary hover:text-ink"
+                    ? "bg-primary text-primary-ink border-primary"
+                    : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                 }`}
               >
                 Kapalı Giyim Güvencesi
@@ -374,10 +373,10 @@ export default function ListingsPage() {
                 type="button"
                 onClick={() => setOpaqueOnly((v) => !v)}
                 aria-pressed={opaqueOnly}
-                className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-300 ${
+                className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                   opaqueOnly
-                    ? "bg-primary text-dark border-primary"
-                    : "border-neutral-200 text-gray-600 hover:border-primary hover:text-ink"
+                    ? "bg-primary text-primary-ink border-primary"
+                    : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                 }`}
               >
                 İç göstermez (4+)
@@ -386,17 +385,17 @@ export default function ListingsPage() {
                 type="button"
                 onClick={() => setLinedOnly((v) => !v)}
                 aria-pressed={linedOnly}
-                className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-300 ${
+                className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                   linedOnly
-                    ? "bg-primary text-dark border-primary"
-                    : "border-neutral-200 text-gray-600 hover:border-primary hover:text-ink"
+                    ? "bg-primary text-primary-ink border-primary"
+                    : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                 }`}
               >
                 Astarlı
               </button>
             </div>
 
-            <p className="text-[11px] uppercase tracking-wide text-gray-500 mt-3 mb-1.5">
+            <p className="text-[11px] uppercase tracking-wide text-fg-muted mt-3 mb-1.5">
               Kol uzunluğu
             </p>
             <div className="flex flex-wrap gap-2">
@@ -407,10 +406,10 @@ export default function ListingsPage() {
                     key={option.value}
                     type="button"
                     onClick={() => toggleSleeve(option.value)}
-                    className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+                    className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                       selected
-                        ? "bg-primary text-dark border-primary"
-                        : "border-neutral-200 text-gray-600 hover:border-primary hover:text-ink"
+                        ? "bg-primary text-primary-ink border-primary"
+                        : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                     }`}
                   >
                     {option.label}
@@ -419,7 +418,7 @@ export default function ListingsPage() {
               })}
             </div>
 
-            <p className="text-[11px] uppercase tracking-wide text-gray-500 mt-3 mb-1.5">
+            <p className="text-[11px] uppercase tracking-wide text-fg-muted mt-3 mb-1.5">
               Ürün boyu
             </p>
             <div className="flex flex-wrap gap-2">
@@ -427,10 +426,10 @@ export default function ListingsPage() {
                 type="button"
                 onClick={toggleLongLengths}
                 aria-pressed={allLongSelected}
-                className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+                className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                   allLongSelected
-                    ? "bg-primary text-dark border-primary"
-                    : "border-neutral-200 text-gray-600 hover:border-primary hover:text-ink"
+                    ? "bg-primary text-primary-ink border-primary"
+                    : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                 }`}
               >
                 Uzun boylar
@@ -442,10 +441,10 @@ export default function ListingsPage() {
                     key={option.value}
                     type="button"
                     onClick={() => toggleLength(option.value)}
-                    className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+                    className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                       selected
-                        ? "bg-primary text-dark border-primary"
-                        : "border-neutral-200 text-gray-600 hover:border-primary hover:text-ink"
+                        ? "bg-primary text-primary-ink border-primary"
+                        : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                     }`}
                   >
                     {option.label}
@@ -478,7 +477,7 @@ export default function ListingsPage() {
                 setSleeveFilter([]);
                 setLengthFilter([]);
               }}
-              className="text-xs uppercase tracking-wide text-gray-500 underline underline-offset-4 hover:text-accent transition-colors pb-2"
+              className="text-xs uppercase tracking-wide text-fg-muted underline underline-offset-4 hover:text-primary transition-colors pb-2"
             >
               Filtreleri Temizle
             </button>
@@ -489,19 +488,19 @@ export default function ListingsPage() {
           <SkeletonGrid />
         ) : products.length === 0 ? (
           <div className="flex flex-col items-center text-center py-20 gap-3">
-            <ShoppingBag size={28} strokeWidth={1} className="text-neutral-300" />
-            <p className="text-neutral-500 text-sm">Henüz ilan yok.</p>
+            <ShoppingBag size={28} strokeWidth={1} className="text-fg-subtle" />
+            <p className="text-fg-muted text-sm">Henüz ilan yok.</p>
             {currentUserId && (
               <Link
                 href="/sell"
-                className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors"
+                className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors"
               >
                 İlan Ver
               </Link>
             )}
           </div>
         ) : filteredAndSorted.length === 0 ? (
-          <p className="text-sm text-gray-500">Bu filtrelerle eşleşen ilan bulunamadı.</p>
+          <p className="text-sm text-fg-muted">Bu filtrelerle eşleşen ilan bulunamadı.</p>
         ) : (
           <>
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">

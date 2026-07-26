@@ -3,7 +3,7 @@ import LoginForm from "./LoginForm";
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-paper" />}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-canvas" />}>
       <LoginForm />
     </Suspense>
   );

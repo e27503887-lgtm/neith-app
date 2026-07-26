@@ -177,9 +177,9 @@ export default function SuggestedUsers({
     return (
       <div
         key={user.id}
-        className={`flex items-center gap-3 transition-opacity duration-300 ${
+        className={`flex items-center gap-3 transition-opacity duration-200 ease-in-out ${
           fading ? "opacity-0" : "opacity-100"
-        } ${variant === "mobile" ? "shrink-0 w-[70vw] sm:w-56 snap-start bg-surface border border-neutral-200 p-3" : ""}`}
+        } ${variant === "mobile" ? "shrink-0 w-[70vw] sm:w-56 snap-start border border-white/6 bg-white/4 p-3" : ""}`}
       >
         <Link href={`/profile/${user.username}`} className="shrink-0">
           {user.avatar_url ? (
@@ -191,7 +191,7 @@ export default function SuggestedUsers({
               className="w-9 h-9 rounded-full object-cover"
             />
           ) : (
-            <div className="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600">
+            <div className="w-9 h-9 rounded-full bg-white/6 flex items-center justify-center text-xs font-semibold text-fg-muted">
               {user.username?.[0]?.toUpperCase()}
             </div>
           )}
@@ -200,12 +200,12 @@ export default function SuggestedUsers({
         <div className="min-w-0 flex-1">
           <Link
             href={`/profile/${user.username}`}
-            className="flex items-center gap-1 text-sm font-medium hover:text-accent transition-colors truncate"
+            className="flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors truncate"
           >
             <span className="truncate">@{user.username}</span>
             {user.account_type === "brand" && <BrandBadge />}
           </Link>
-          <p className="text-xs text-gray-500">{user.followerCount} takipçi</p>
+          <p className="text-xs text-fg-muted">{user.followerCount} takipçi</p>
         </div>
 
         {currentUserId ? (
@@ -218,7 +218,7 @@ export default function SuggestedUsers({
           <Link
             href="/login"
             title="Takip etmek için giriş yap"
-            className="text-[11px] uppercase tracking-wide font-medium border border-primary text-ink px-3 py-1 hover:bg-primary hover:text-dark transition-colors duration-300 shrink-0"
+            className="text-[11px] uppercase tracking-wide font-medium border border-primary text-fg px-3 py-1 hover:bg-primary hover:text-primary-ink transition-colors duration-150 shrink-0"
           >
             Takip Et
           </Link>
@@ -237,7 +237,7 @@ export default function SuggestedUsers({
             className="mb-4 block rounded-3xl border border-primary/10 bg-black/5 p-4 transition hover:border-primary hover:bg-black/10"
           >
             <p className="text-sm">👯 Stil ikizin @{twinPromoProfile.username} gardırobunu satıyor</p>
-            <p className="mt-2 text-xs text-gray-600">Twins sayfasına gidip daha fazla ikiz adayı gör.</p>
+            <p className="mt-2 text-xs text-fg-muted">Twins sayfasına gidip daha fazla ikiz adayı gör.</p>
           </Link>
         )}
         <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-2">{visible.map(row)}</div>
@@ -246,14 +246,14 @@ export default function SuggestedUsers({
   }
 
   return (
-    <div className="bg-surface border border-neutral-200 p-4">
+    <div className="border border-white/6 bg-white/4 p-4">
       {twinPromoProfile && (
         <Link
           href="/twins"
           className="mb-4 block rounded-3xl border border-primary/10 bg-black/5 p-4 transition hover:border-primary hover:bg-black/10"
         >
           <p className="text-sm">👯 Stil ikizin @{twinPromoProfile.username} gardırobunu satıyor</p>
-          <p className="mt-2 text-xs text-gray-600">Twins sayfasına gidip daha fazla ikiz adayı gör.</p>
+          <p className="mt-2 text-xs text-fg-muted">Twins sayfasına gidip daha fazla ikiz adayı gör.</p>
         </Link>
       )}
       <h3 className="section-label mb-3">Keşfedilecek Stiller</h3>

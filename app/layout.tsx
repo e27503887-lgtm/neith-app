@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
-import { Syne, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import AppShell from "./components/AppShell";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import "./globals.css";
 
-// Başlık fontu: Syne (700–800). Değişken font olduğundan weight belirtmeye
-// gerek yok; --font-syne değişkeni globals.css'te --font-serif'e bağlanır.
-const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
-});
-
+// Tek tipografik ses: Inter Variable. Değişken font olduğu için weight
+// belirtilmez — 400–700 arası tüm ara değerler (UI için 510) kullanılabilir.
+//
+// `opsz` ekseni bilinçli olarak AÇILMADI: ikinci bir varyasyon ekseni woff2
+// dosyasını kayda değer ölçüde büyütüyor ve Lighthouse ölçümünde fontlar
+// sayfanın en ağır kalemi çıktı. Optik boyut düzeltmesinin görsel kazancı
+// bu maliyeti karşılamıyor; hiyerarşi zaten `tracking` ile kuruluyor.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
 });
 
 const SITE_URL = "https://neithapp.com.tr";
@@ -57,18 +58,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#303539",
+  themeColor: "#08090A",
+  colorScheme: "dark",
 };
 
-// Tema cookie'sini ilk boyamadan önce okuyup .dark sınıfını basar — SSR
-// çıktısı statik kalır (cookies() ile dinamikleştirmeden) ama flash olmaz.
-const THEME_INIT_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|; )theme=(dark|light|system)/);var t=m?m[1]:"system";if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");}catch(e){}})();`;
-
+// Sistem dark-mode-only. `.dark` sınıfı sunucuda basılır: tema tespiti için
+// render-blocking inline script yok, tema flash'ı yok, INP'ye maliyet yok.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr" className={`${syne.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="tr" className={`dark ${inter.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <AppShell>{children}</AppShell>
         <ServiceWorkerRegister />
         <Analytics />

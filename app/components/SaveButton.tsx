@@ -91,11 +91,19 @@ export default function SaveButton({
   }
 
   return (
-    <button onClick={handleClick} className={`text-gray-600 transition-colors hover:text-accent ${className ?? ""}`}>
+    // İkon-only buton: ad yalnızca aria-label'dan gelir.
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-pressed={saved}
+      aria-label={saved ? "Kaydedilenlerden çıkar" : "Kaydet"}
+      className={`text-fg-muted transition-colors duration-150 hover:text-fg ${className ?? ""}`}
+    >
       <Bookmark
         size={20}
         strokeWidth={1.5}
-        className={`${saved ? "text-accent" : "text-gray-500"} ${popping ? "animate-pop" : ""}`}
+        aria-hidden
+        className={`${saved ? "text-primary" : "text-fg-subtle"} ${popping ? "motion-safe:animate-pop" : ""}`}
         fill={saved ? "currentColor" : "none"}
       />
     </button>

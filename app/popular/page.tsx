@@ -58,7 +58,7 @@ export default async function PopularPage({ searchParams }: Props) {
 
     content =
       trendingItems.length === 0 ? (
-        <p className="text-gray-500 text-sm">Son 7 günde henüz bir hareketlilik yok.</p>
+        <p className="text-fg-muted text-sm">Son 7 günde henüz bir hareketlilik yok.</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {trendingItems.map((item) => (
@@ -78,7 +78,7 @@ export default async function PopularPage({ searchParams }: Props) {
 
     content =
       popularProducts.length === 0 ? (
-        <p className="text-gray-500 text-sm">Henüz popüler bir ürün yok.</p>
+        <p className="text-fg-muted text-sm">Henüz popüler bir ürün yok.</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {popularProducts.map((product, index) => (
@@ -95,22 +95,22 @@ export default async function PopularPage({ searchParams }: Props) {
       : "Topluluğun en çok ilgi gördüğü parçalar.";
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-16 pt-20 md:px-6 md:pt-24">
       <div className="max-w-6xl mx-auto">
         <div className="mb-6">
-          <h1 className="text-2xl tracking-tight text-ink">{heading}</h1>
-          <p className="text-gray-500 text-sm mt-1">{subheading}</p>
+          <h1 className="text-2xl tracking-tight text-fg">{heading}</h1>
+          <p className="text-fg-muted text-sm mt-1">{subheading}</p>
         </div>
 
-        <div className="flex gap-6 border-b border-neutral-200 mb-8">
+        <div className="flex gap-6 border-b border-white/6 mb-8">
           {TABS.map((t) => (
             <Link
               key={t.value}
               href={t.href}
               className={`pb-3 -mb-px border-b-2 text-sm font-medium whitespace-nowrap ${
                 activeTab === t.value
-                  ? "border-accent text-ink"
-                  : "border-transparent text-gray-500 hover:text-accent transition-colors"
+                  ? "border-primary text-fg"
+                  : "border-transparent text-fg-muted hover:text-primary transition-colors"
               }`}
             >
               {t.label}

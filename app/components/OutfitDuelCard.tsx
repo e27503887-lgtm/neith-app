@@ -165,18 +165,18 @@ export default function OutfitDuelCard({
   const revealed = phase === "reveal";
 
   return (
-    <article className="bg-surface border border-neutral-200 p-4 md:p-6">
+    <article className="border border-white/6 bg-white/4 p-4 md:p-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <p className="section-label">⚔ Hangisi Daha İyi?</p>
         {pair.a.style_tag && (
-          <span className="text-[10px] uppercase tracking-wide text-gray-500 border border-neutral-300 px-2 py-0.5">
+          <span className="text-[10px] uppercase tracking-wide text-fg-muted border border-white/12 px-2 py-0.5">
             {pair.a.style_tag}
           </span>
         )}
       </div>
 
       {rateLimited && (
-        <p className="mb-4 text-sm text-gray-600 border border-neutral-200 bg-paper px-4 py-3">
+        <p className="mb-4 text-sm text-fg-muted border border-white/6 bg-canvas px-4 py-3">
           Biraz mola ver, birazdan devam edebilirsin 🙂
         </p>
       )}
@@ -198,15 +198,15 @@ export default function OutfitDuelCard({
               onClick={() => handlePick(outfit)}
               disabled={phase !== "idle" || !canVote || rateLimited}
               aria-label={`${outfit.title} kombinine oy ver`}
-              className={`group relative overflow-hidden border text-left transition-all duration-300 ${
+              className={`group relative overflow-hidden border text-left transition-colors duration-200 ${
                 isChosen
-                  ? "border-accent ring-1 ring-accent scale-[1.02]"
-                  : "border-neutral-200"
+                  ? "border-primary ring-1 ring-primary scale-[1.02]"
+                  : "border-white/6"
               } ${phase === "reveal" && !isChosen ? "opacity-70" : ""} ${
                 !canVote && phase === "idle" ? "opacity-60 cursor-wait" : ""
               }`}
             >
-              <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
+              <div className="relative aspect-[3/4] overflow-hidden bg-white/4">
                 <Image
                   src={outfit.image_url}
                   alt={outfit.title}
@@ -216,7 +216,7 @@ export default function OutfitDuelCard({
                 />
                 {!canVote && phase === "idle" && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/5">
-                    <span className="h-4 w-4 rounded-full border border-neutral-300 border-t-accent animate-spin" />
+                    <span role="status" className="h-4 w-4 animate-spin rounded-full border border-white/12 border-t-primary"><span className="sr-only">Yükleniyor</span></span>
                   </span>
                 )}
               </div>
@@ -224,16 +224,16 @@ export default function OutfitDuelCard({
               {pct !== null && (
                 <div className="p-2.5">
                   <div className="flex items-baseline justify-between mb-1.5">
-                    <span className="font-semibold text-sm text-ink">%{pct}</span>
+                    <span className="font-semibold text-sm text-fg">%{pct}</span>
                     {isChosen && (
-                      <span className="text-[10px] uppercase tracking-wide text-accent">
+                      <span className="text-[10px] uppercase tracking-wide text-primary">
                         Senin seçimin
                       </span>
                     )}
                   </div>
-                  <div className="h-1 w-full bg-neutral-100 overflow-hidden mb-2">
+                  <div className="h-1 w-full bg-white/4 overflow-hidden mb-2">
                     <div
-                      className="h-full bg-accent transition-[width] duration-500 ease-out"
+                      className="h-full bg-primary motion-safe:transition-[width] motion-safe:duration-200 ease-in-out"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -244,7 +244,7 @@ export default function OutfitDuelCard({
                     <Link
                       href={outfit.username ? `/profile/${outfit.username}` : "#"}
                       onClick={(e) => e.stopPropagation()}
-                      className="flex items-center gap-1.5 pt-1.5 border-t border-neutral-100 animate-fade-in"
+                      className="flex items-center gap-1.5 pt-1.5 border-t border-white/6 animate-fade-in"
                     >
                       {outfit.avatar_url ? (
                         <Image
@@ -255,11 +255,11 @@ export default function OutfitDuelCard({
                           className="w-[18px] h-[18px] rounded-full object-cover"
                         />
                       ) : (
-                        <span className="flex w-[18px] h-[18px] items-center justify-center rounded-full bg-gray-200 text-[9px] font-semibold text-gray-600">
+                        <span className="flex w-[18px] h-[18px] items-center justify-center rounded-full bg-white/6 text-[9px] font-semibold text-fg-muted">
                           {outfit.username?.[0]?.toUpperCase() ?? "?"}
                         </span>
                       )}
-                      <span className="text-[11px] text-gray-600 truncate hover:text-accent transition-colors">
+                      <span className="text-[11px] text-fg-muted truncate hover:text-primary transition-colors">
                         @{outfit.username ?? "bilinmeyen"}
                       </span>
                     </Link>
@@ -272,12 +272,12 @@ export default function OutfitDuelCard({
       </div>
 
       <div className="mt-4 flex items-center justify-between">
-        <p className="font-serif italic text-xs text-gray-500">
+        <p className="italic text-xs text-fg-muted">
           Dokun, tarafını seç — topluluk ne demiş gör.
         </p>
         <Link
           href="/duel"
-          className="text-xs uppercase tracking-wide text-accent hover:text-ink transition-colors"
+          className="text-xs uppercase tracking-wide text-primary hover:text-fg transition-colors"
         >
           Daha fazla düello →
         </Link>

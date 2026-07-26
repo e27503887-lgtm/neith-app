@@ -136,7 +136,7 @@ export default function OutfitFeedCard({
   const showCollage = collagePieces.length >= 2;
 
   return (
-    <article className="card-hover bg-surface border border-neutral-200 overflow-hidden">
+    <article className="group overflow-hidden rounded-2xl border border-white/6 bg-white/4 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6">
       <div className="flex items-center gap-3 p-3">
         <Link href={`/profile/${outfit.username}`} className="shrink-0">
           {outfit.avatar_url ? (
@@ -148,14 +148,14 @@ export default function OutfitFeedCard({
               className="w-8 h-8 rounded-full object-cover"
             />
           ) : (
-            <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600">
+            <div className="w-8 h-8 rounded-full bg-white/6 flex items-center justify-center text-xs font-semibold text-fg-muted">
               {outfit.username?.[0]?.toUpperCase()}
             </div>
           )}
         </Link>
         <Link
           href={`/profile/${outfit.username}`}
-          className="flex min-w-0 items-center gap-1 text-xs uppercase tracking-wide font-medium hover:text-accent transition-colors"
+          className="flex min-w-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 hover:text-fg"
         >
           <span className="truncate">@{outfit.username}</span>
           {outfit.account_type === "brand" && <BrandBadge />}
@@ -164,7 +164,7 @@ export default function OutfitFeedCard({
           <button
             type="button"
             onClick={() => onStyleTagSelect?.(outfit.style_tag!)}
-            className="ml-auto shrink-0 text-[10px] uppercase tracking-wide border border-neutral-300 text-gray-600 px-2 py-0.5 hover:border-accent hover:text-accent transition-colors"
+            className="ml-auto inline-flex min-h-8 shrink-0 items-center rounded-lg border border-white/8 px-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle transition-colors duration-150 ease-in-out hover:border-white/12 hover:text-fg"
           >
             {outfit.style_tag}
           </button>
@@ -179,7 +179,7 @@ export default function OutfitFeedCard({
           showCollage ? "" : "aspect-[3/4]"
         }`}
       >
-        <span className="absolute top-2 left-2 z-10 bg-paper/90 text-accent text-xs uppercase tracking-wide font-medium px-2 py-1">
+        <span className="absolute left-2.5 top-2.5 z-10 rounded-lg border border-white/10 bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-fg backdrop-blur-md">
           Kombin
         </span>
         <EloTierBadge eloRating={outfit.elo_rating} className="absolute top-2 right-2 z-10" />
@@ -191,7 +191,7 @@ export default function OutfitFeedCard({
             alt={outfit.title}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 ease-out md:hover:scale-105"
+            className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out md:hover:brightness-100"
           />
         )}
         {burstKey > 0 && (
@@ -200,7 +200,7 @@ export default function OutfitFeedCard({
             className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
             aria-hidden
           >
-            <Heart size={72} strokeWidth={0} fill="#ffffff" className="animate-heart-burst drop-shadow-md" />
+            <Heart size={72} strokeWidth={0} fill="#ffffff" className="motion-safe:animate-heart-burst drop-shadow-md" />
           </span>
         )}
       </button>
@@ -212,19 +212,19 @@ export default function OutfitFeedCard({
       {shownPieces.length > 0 && (
         <Link
           href={`/outfit/${outfit.id}`}
-          className="mx-3 mt-2 flex items-center gap-2 border-t border-neutral-200 pt-2 group"
+          className="mx-3 mt-2 flex items-center gap-2 border-t border-white/6 pt-3 group"
         >
           <span className="flex -space-x-2">
             {shownPieces.map((piece) => (
               <span
                 key={String(piece.id)}
-                className="relative inline-block h-7 w-7 overflow-hidden rounded-full border-2 border-surface bg-neutral-100"
+                className="relative inline-block h-7 w-7 overflow-hidden rounded-full border-2 border-white/6 bg-white/4"
               >
                 <Image src={piece.image_url} alt="" fill sizes="28px" className="object-cover" />
               </span>
             ))}
           </span>
-          <span className="text-xs text-gray-600 group-hover:text-accent transition-colors">
+          <span className="text-xs text-fg-muted group-hover:text-primary transition-colors">
             {pieces.length} parça satışta
           </span>
         </Link>
@@ -239,12 +239,12 @@ export default function OutfitFeedCard({
             type="button"
             onClick={() => setLike(!liked)}
             aria-label={liked ? "Beğeniyi geri al" : "Beğen"}
-            className="shrink-0 flex items-center gap-1 text-sm text-gray-600 hover:text-accent transition-colors"
+            className="shrink-0 flex items-center gap-1 text-sm text-fg-muted hover:text-primary transition-colors"
           >
             <Heart
               size={18}
               strokeWidth={1.5}
-              className={liked ? "text-accent" : "text-gray-500"}
+              className={liked ? "text-primary" : "text-fg-muted"}
               fill={liked ? "currentColor" : "none"}
             />
             <span>{count}</span>

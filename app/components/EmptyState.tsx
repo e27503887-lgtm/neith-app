@@ -69,17 +69,17 @@ export default function EmptyState({
   return (
     <div className={`flex flex-col items-center text-center py-16 px-6 gap-4 ${className}`}>
       {/* İkon kutusu: dark-2 zemin, turkuaz ikon (stroke currentColor). */}
-      <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-dark-2 text-primary">
+      <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-white/4 text-primary">
         {illustration === "frame" ? <FrameIllustration /> : <HangerIllustration />}
       </div>
-      <h3 className="font-serif text-2xl text-light">{title}</h3>
+      <h3 className="text-2xl text-fg">{title}</h3>
       {description && (
-        <p className="text-sm text-muted leading-6 max-w-sm">{description}</p>
+        <p className="text-sm text-fg-muted leading-6 max-w-sm">{description}</p>
       )}
       {ctaLabel && ctaHref && (
         <Link
           href={ctaHref}
-          className="mt-2 inline-flex items-center justify-center bg-accent-yellow text-dark text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-xl transition-colors duration-300 hover:bg-accent-yellow-hover"
+          className="mt-4 inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-medium text-primary-ink transition-colors duration-150 ease-in-out hover:bg-primary-hover"
         >
           {ctaLabel}
         </Link>

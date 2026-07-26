@@ -12,7 +12,7 @@ export default function TrendingSection({ items }: { items: TrendingItem[] }) {
         <h3 className="section-label">Şu Anda Moda</h3>
         <Link
           href="/popular?tab=trending"
-          className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors"
+          className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 ease-in-out hover:text-fg"
         >
           Tümünü gör →
         </Link>

@@ -65,28 +65,28 @@ export default function FollowStats({
           <button
             type="button"
             onClick={() => openModal("followers")}
-            className="rounded-3xl bg-dark-2 px-4 py-3 shadow-sm hover:shadow-md transition-all duration-300"
+            className="rounded-3xl bg-white/4 px-4 py-3 shadow-sm hover:shadow-md transition-colors duration-200"
           >
-            <p className="text-3xl font-semibold text-ink">{followerCount}</p>
-            <p className="text-xs uppercase tracking-[0.22em] text-gray-500">Takipçi</p>
+            <p className="text-3xl font-semibold text-fg">{followerCount}</p>
+            <p className="text-xs uppercase tracking-[0.22em] text-fg-muted">Takipçi</p>
           </button>
           <button
             type="button"
             onClick={() => openModal("following")}
-            className="rounded-3xl bg-dark-2 px-4 py-3 shadow-sm hover:shadow-md transition-all duration-300"
+            className="rounded-3xl bg-white/4 px-4 py-3 shadow-sm hover:shadow-md transition-colors duration-200"
           >
-            <p className="text-3xl font-semibold text-ink">{followingCount}</p>
-            <p className="text-xs uppercase tracking-[0.22em] text-gray-500">Takip</p>
+            <p className="text-3xl font-semibold text-fg">{followingCount}</p>
+            <p className="text-xs uppercase tracking-[0.22em] text-fg-muted">Takip</p>
           </button>
         </div>
       ) : (
-        <div className="flex items-center gap-1.5 text-sm text-gray-500 mt-1">
-          <button type="button" onClick={() => openModal("followers")} className="hover:text-accent transition-colors">
-            <span className="font-medium text-ink">{followerCount}</span> Takipçi
+        <div className="flex items-center gap-1.5 text-sm text-fg-muted mt-1">
+          <button type="button" onClick={() => openModal("followers")} className="hover:text-primary transition-colors">
+            <span className="font-medium text-fg">{followerCount}</span> Takipçi
           </button>
           <span>·</span>
-          <button type="button" onClick={() => openModal("following")} className="hover:text-accent transition-colors">
-            <span className="font-medium text-ink">{followingCount}</span> Takip
+          <button type="button" onClick={() => openModal("following")} className="hover:text-primary transition-colors">
+            <span className="font-medium text-fg">{followingCount}</span> Takip
           </button>
         </div>
       )}
@@ -97,30 +97,30 @@ export default function FollowStats({
           onClick={closeModal}
         >
           <div
-            className="bg-paper rounded-xl max-w-sm w-full max-h-[70vh] overflow-hidden flex flex-col"
+            className="bg-canvas rounded-xl max-w-sm w-full max-h-[70vh] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-4 border-b border-neutral-200">
+            <div className="flex items-center justify-between p-4 border-b border-white/6">
               <h3 className="text-sm font-semibold">
                 {modal === "followers" ? "Takipçiler" : "Takip Edilenler"}
               </h3>
-              <button type="button" onClick={closeModal} className="text-gray-500 hover:text-gray-600">
+              <button type="button" onClick={closeModal} className="text-fg-muted hover:text-fg-muted">
                 <X size={18} />
               </button>
             </div>
 
-            <div className="overflow-y-auto divide-y divide-neutral-200">
+            <div className="overflow-y-auto divide-y divide-white/6">
               {loading ? (
-                <p className="text-sm text-gray-500 text-center py-8">Yükleniyor...</p>
+                <p className="text-sm text-fg-muted text-center py-8">Yükleniyor...</p>
               ) : people.length === 0 ? (
-                <p className="text-sm text-gray-500 text-center py-8">Kimse yok.</p>
+                <p className="text-sm text-fg-muted text-center py-8">Kimse yok.</p>
               ) : (
                 people.map((p) => (
                   <Link
                     key={p.username}
                     href={`/profile/${p.username}`}
                     onClick={closeModal}
-                    className="flex items-center gap-3 p-4 hover:bg-gray-50"
+                    className="flex items-center gap-3 p-4 hover:bg-white/2"
                   >
                     {p.avatar_url ? (
                       <Image
@@ -131,7 +131,7 @@ export default function FollowStats({
                         className="w-9 h-9 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600">
+                      <div className="w-9 h-9 rounded-full bg-white/6 flex items-center justify-center text-xs font-semibold text-fg-muted">
                         {p.username?.[0]?.toUpperCase()}
                       </div>
                     )}

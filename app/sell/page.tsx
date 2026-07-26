@@ -495,15 +495,15 @@ export default function SellPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 px-6 pb-12">
-      <div className="max-w-md mx-auto bg-surface p-8 border border-neutral-200">
-        <div className="flex gap-6 border-b border-neutral-200 mb-6">
-          <span className="pb-3 -mb-px border-b-2 border-accent text-sm font-medium text-ink">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
+      <div className="max-w-md mx-auto bg-white/4 p-8 border border-white/6">
+        <div className="flex gap-6 border-b border-white/6 mb-6">
+          <span className="pb-3 -mb-px border-b-2 border-primary text-sm font-medium text-fg">
             Ürün
           </span>
           <Link
             href="/outfit/new"
-            className="pb-3 -mb-px border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-accent transition-colors"
+            className="pb-3 -mb-px border-b-2 border-transparent text-sm font-medium text-fg-muted hover:text-primary transition-colors"
           >
             Kombin
           </Link>
@@ -511,8 +511,8 @@ export default function SellPage() {
 
         <h1 className="text-xl font-bold mb-6">Yeni İlan Ekle</h1>
 
-        {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
-        {success && <p className="text-green-600 text-sm mb-4">İlanınız yayınlandı!</p>}
+        {error && <p className="text-danger text-sm mb-4">{error}</p>}
+        {success && <p className="text-success text-sm mb-4">İlanınız yayınlandı!</p>}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -522,7 +522,7 @@ export default function SellPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, title: true }))}
-              className="w-full p-3 border rounded-md"
+              className="w-full min-h-11 rounded-xl border p-3"
               required
             />
             <FieldHint error={touched.title ? titleError : null} valid={touched.title && !titleError} />
@@ -535,7 +535,7 @@ export default function SellPage() {
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, price: true }))}
-              className="w-full p-3 border rounded-md"
+              className="w-full min-h-11 rounded-xl border p-3"
               required
             />
             <FieldHint error={touched.price ? priceError : null} valid={touched.price && !priceError} />
@@ -548,9 +548,9 @@ export default function SellPage() {
               placeholder="Açıklama"
               rows={4}
               maxLength={MAX_DESCRIPTION}
-              className="w-full p-3 border rounded-md resize-none"
+              className="w-full resize-none rounded-xl border p-3"
             />
-            <p className="text-xs text-gray-500 text-right mt-1">
+            <p className="text-xs text-fg-muted text-right mt-1">
               {description.length}/{MAX_DESCRIPTION}
             </p>
           </div>
@@ -573,8 +573,8 @@ export default function SellPage() {
           <FabricPicker value={fabric} onChange={setFabric} />
 
           {fabricSuggestion && (
-            <div className="border border-primary bg-surface p-4">
-              <p className="text-sm text-ink mb-1">
+            <div className="border border-primary bg-white/4 p-4">
+              <p className="text-sm text-fg mb-1">
                 Öneri:{" "}
                 <span className="font-medium">
                   {fabricSuggestion.materials.map((m) => MATERIAL_LABELS[m]).join(", ")}
@@ -583,7 +583,7 @@ export default function SellPage() {
                 </span>{" "}
                 — doğru mu?
               </p>
-              <p className="text-xs text-gray-500 mb-3">
+              <p className="text-xs text-fg-muted mb-3">
                 Fotoğraftan otomatik tahmin. Uygularsan alanları doldururuz, yüzdeleri sen
                 girersin.
               </p>
@@ -591,14 +591,14 @@ export default function SellPage() {
                 <button
                   type="button"
                   onClick={applyFabricSuggestion}
-                  className="text-xs uppercase tracking-wide px-3 py-1.5 bg-primary text-dark border border-primary"
+                  className="text-xs uppercase tracking-wide px-3 py-1.5 bg-primary text-primary-ink border border-primary"
                 >
                   Uygula
                 </button>
                 <button
                   type="button"
                   onClick={() => setFabricSuggestion(null)}
-                  className="text-xs uppercase tracking-wide px-3 py-1.5 border border-neutral-300 text-gray-600 hover:text-ink transition-colors"
+                  className="inline-flex min-h-11 items-center rounded-xl border border-white/8 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 ease-in-out hover:border-white/12 hover:text-fg"
                 >
                   Yoksay
                 </button>
@@ -641,14 +641,14 @@ export default function SellPage() {
               multiple
               onChange={handleFilesChange}
               disabled={media.length >= MAX_FILES}
-              className="w-full p-3 border rounded-md disabled:opacity-50"
+              className="w-full min-h-11 rounded-xl border p-3 disabled:opacity-50"
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               En fazla {MAX_FILES} medya · video başına 25MB.
             </p>
 
             {analyzingPhoto && (
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-fg-muted mt-2">
                 Fotoğraf işleniyor... (ilk kullanımda birkaç saniye sürebilir)
               </p>
             )}
@@ -663,10 +663,10 @@ export default function SellPage() {
                     aria-label="Baskın rengi düzelt"
                   >
                     <span
-                      className="w-4 h-4 rounded-full border border-neutral-300 shrink-0"
+                      className="w-4 h-4 shrink-0 rounded-full border border-white/12"
                       style={{ backgroundColor: dominantColor }}
                     />
-                    <span className="text-xs text-gray-500 group-hover:text-ink transition-colors">
+                    <span className="text-xs text-fg-muted group-hover:text-fg transition-colors">
                       Baskın renk{colorGroup ? ` · ${COLOR_GROUP_LABELS[colorGroup]}` : ""} —
                       dokunarak düzelt
                     </span>
@@ -685,10 +685,10 @@ export default function SellPage() {
                           setColorManual(true);
                           setPaletteOpen(false);
                         }}
-                        className={`w-7 h-7 rounded-full border transition-transform hover:scale-110 ${
+                        className={`w-7 h-7 rounded-full border motion-safe:transition-transform hover:scale-110 ${
                           dominantColor === preset.hex
-                            ? "border-primary ring-1 ring-ink"
-                            : "border-neutral-300"
+                            ? "border-primary ring-1 ring-fg"
+                            : "border-white/8"
                         }`}
                         style={{ backgroundColor: preset.hex }}
                       />
@@ -703,7 +703,7 @@ export default function SellPage() {
                 {media.map((item, index) => (
                   <div
                     key={index}
-                    className="relative aspect-square overflow-hidden border border-neutral-200"
+                    className="relative aspect-square overflow-hidden border border-white/6"
                   >
                     {item.type === "video" ? (
                       <video src={item.previewUrl} className="w-full h-full object-cover" muted />
@@ -719,7 +719,7 @@ export default function SellPage() {
                     <button
                       type="button"
                       onClick={() => removeMedia(index)}
-                      className="absolute top-1 right-1 bg-black/80 text-paper rounded-full w-5 h-5 flex items-center justify-center"
+                      className="absolute top-1 right-1 bg-black/80 text-primary-ink rounded-full w-5 h-5 flex items-center justify-center"
                     >
                       <X size={12} />
                     </button>

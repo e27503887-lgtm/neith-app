@@ -22,15 +22,15 @@ export default function WeatherCard({
 }) {
   if (loading) {
     return (
-      <div className="h-12 w-56 rounded-lg bg-dark-2 border border-dark-3 animate-pulse" />
+      <div className="h-12 w-56 rounded-lg bg-white/4 border border-white/12 motion-safe:animate-pulse" />
     );
   }
   if (!context || context.summary_tr == null) return null;
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-dark-2 px-3 py-2">
+    <div className="inline-flex items-center gap-2 rounded-lg border border-primary/40 bg-white/4 px-3 py-2">
       <CloudSun size={16} className="text-primary shrink-0" />
-      <span className="text-xs text-ink">{context.summary_tr}</span>
+      <span className="text-xs text-fg">{context.summary_tr}</span>
     </div>
   );
 }

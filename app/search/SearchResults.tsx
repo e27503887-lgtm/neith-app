@@ -153,8 +153,8 @@ export default function SearchResults() {
 
   if (!q) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6">
-        <div className="max-w-5xl mx-auto text-center text-gray-500 py-24">
+      <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24">
+        <div className="max-w-5xl mx-auto text-center text-fg-muted py-24">
           Kombin, ürün veya kullanıcı ara
         </div>
       </main>
@@ -163,9 +163,9 @@ export default function SearchResults() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
+      <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
         <div className="max-w-5xl mx-auto">
-          <div className="h-6 w-48 bg-neutral-200 rounded animate-pulse mb-8" />
+          <div className="h-6 w-48 bg-white/6 rounded motion-safe:animate-pulse mb-8" />
           <SkeletonGrid count={6} />
         </div>
       </main>
@@ -181,15 +181,15 @@ export default function SearchResults() {
   const totalCount = products.length + users.length + stores.length;
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
       <div className="max-w-5xl mx-auto">
         <h1 className="text-xl font-bold mb-8">
           &ldquo;{q}&rdquo; için {totalCount} sonuç
         </h1>
 
         {totalCount === 0 ? (
-          <div className="flex flex-col items-center text-center text-gray-500 py-24 gap-3">
-            <SearchX size={28} strokeWidth={1} className="text-neutral-300" />
+          <div className="flex flex-col items-center text-center text-fg-muted py-24 gap-3">
+            <SearchX size={28} strokeWidth={1} className="text-fg-subtle" />
             Aradığın şey bulunamadı.
           </div>
         ) : (
@@ -197,9 +197,9 @@ export default function SearchResults() {
             {users.length > 0 && (
               <section>
                 <h3 className="section-label mb-3">Kullanıcılar</h3>
-                <div className="bg-surface border border-neutral-200 rounded-xl divide-y divide-neutral-200 overflow-hidden">
+                <div className="border border-white/6 bg-white/4 rounded-xl divide-y divide-white/6 overflow-hidden">
                   {users.map((u) => (
-                    <div key={u.id} className="flex items-center gap-3 p-4 hover:bg-gray-50">
+                    <div key={u.id} className="flex items-center gap-3 p-4 hover:bg-white/2">
                       <Link
                         href={`/profile/${u.username}`}
                         className="flex items-center gap-3 flex-1 min-w-0"
@@ -213,7 +213,7 @@ export default function SearchResults() {
                             className="w-10 h-10 rounded-full object-cover shrink-0"
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-sm font-semibold text-gray-600 shrink-0">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/6 text-sm font-semibold text-fg">
                             {u.username?.[0]?.toUpperCase()}
                           </div>
                         )}

@@ -81,11 +81,11 @@ export default function ReportDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-6 animate-fade-in"
       onClick={close}
     >
       <div
-        className="w-full max-w-sm bg-surface border border-neutral-200 p-6"
+        className="w-full max-w-sm rounded-2xl border border-white/10 bg-canvas-raised/95 p-6 md:p-8 backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-label="Şikayet et"
@@ -93,13 +93,13 @@ export default function ReportDialog({
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <p className="section-label mb-1">Topluluk Güvenliği</p>
-            <h2 className="font-serif text-xl text-ink">Şikayet Et</h2>
+            <h2 className="text-xl text-fg">Şikayet Et</h2>
           </div>
           <button
             type="button"
             onClick={close}
             aria-label="Kapat"
-            className="text-gray-500 hover:text-ink transition-colors"
+            className="text-fg-muted hover:text-fg transition-colors"
           >
             <X size={16} />
           </button>
@@ -107,7 +107,7 @@ export default function ReportDialog({
 
         {done ? (
           <div>
-            <p className="text-sm text-gray-600 leading-6">
+            <p className="text-sm text-fg-muted leading-6">
               Şikayetin alındı, inceleyeceğiz. Topluluğu güvenli tuttuğun için teşekkürler.
             </p>
             <button type="button" onClick={close} className="btn-primary mt-4">
@@ -122,10 +122,10 @@ export default function ReportDialog({
                   key={r}
                   type="button"
                   onClick={() => setReason(r)}
-                  className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+                  className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                     reason === r
-                      ? "bg-primary text-dark border-primary"
-                      : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+                      ? "bg-primary text-primary-ink border-primary"
+                      : "border-white/12 text-fg-muted hover:border-primary hover:text-fg"
                   }`}
                 >
                   {r}
@@ -137,9 +137,9 @@ export default function ReportDialog({
               onChange={(e) => setDescription(e.target.value.slice(0, 500))}
               placeholder="Açıklama (opsiyonel)"
               rows={3}
-              className="w-full p-3 border border-neutral-300 bg-surface text-sm resize-none"
+              className="w-full rounded-xl border border-white/8 bg-white/4 p-3 text-sm resize-none"
             />
-            {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+            {error && <p className="text-sm text-danger">{error}</p>}
             <button
               type="button"
               onClick={handleSubmit}

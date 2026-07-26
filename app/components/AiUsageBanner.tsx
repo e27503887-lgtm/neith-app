@@ -29,10 +29,10 @@ export default function AiUsageBanner() {
   return (
     <div
       className={`mb-6 flex items-center gap-3 border px-4 py-3 text-sm ${
-        warn ? "border-accent-yellow bg-accent-yellow/10 text-ink" : "border-neutral-200 text-gray-500"
+        warn ? "border-warning/40 bg-warning/10 text-fg" : "border-white/6 text-fg-muted"
       }`}
     >
-      {warn && <AlertTriangle size={16} className="text-accent-yellow shrink-0" />}
+      {warn && <AlertTriangle size={16} className="shrink-0 text-warning" />}
       <span>
         Groq günlük kullanım: <strong>{count.toLocaleString("tr-TR")}</strong> /{" "}
         {GROQ_DAILY_LIMIT.toLocaleString("tr-TR")} ({Math.round(ratio * 100)}%)

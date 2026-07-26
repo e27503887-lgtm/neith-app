@@ -69,14 +69,14 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
   }, []);
 
   return (
-    <div id="global-trends" className={`bg-surface border border-neutral-200 p-4 ${compact ? "text-sm" : ""}`}>
+    <div id="global-trends" className={`border border-white/6 bg-white/4 p-4 ${compact ? "text-sm" : ""}`}>
       <h3 className="section-label mb-3">Dünyada Şu Anda Moda</h3>
 
       <div className="flex items-center gap-2 mb-3">
         <select
           value={regionFilter}
           onChange={(e) => setRegionFilter(e.target.value)}
-          className="text-xs border border-neutral-200 px-2 py-1 rounded"
+          className="text-xs border border-white/6 px-2 py-1 rounded"
         >
           <option value="all">Tüm Bölgeler</option>
           {[...new Set(trends.map((t) => t.region))].map((r) => (
@@ -87,7 +87,7 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
         <select
           value={sourceFilter}
           onChange={(e) => setSourceFilter(e.target.value)}
-          className="text-xs border border-neutral-200 px-2 py-1 rounded"
+          className="text-xs border border-white/6 px-2 py-1 rounded"
         >
           <option value="all">Tüm Kaynaklar</option>
           {[...new Set(trends.map((t) => t.source))].map((s) => (
@@ -99,11 +99,11 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
       {loading ? (
         <div className="space-y-3">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="animate-pulse flex items-center gap-3">
-              <div className="w-12 h-12 bg-neutral-100 rounded-md" />
+            <div key={i} className="motion-safe:animate-pulse flex items-center gap-3">
+              <div className="w-12 h-12 bg-white/4 rounded-md" />
               <div className="flex-1">
-                <div className="h-3 bg-neutral-100 rounded w-3/4 mb-2" />
-                <div className="h-2 bg-neutral-100 rounded w-1/2" />
+                <div className="h-3 bg-white/4 rounded w-3/4 mb-2" />
+                <div className="h-2 bg-white/4 rounded w-1/2" />
               </div>
             </div>
           ))}
@@ -115,7 +115,7 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
             .filter((t) => (sourceFilter === "all" ? true : t.source === sourceFilter))
             .map((t) => (
               <article key={t.id} className="flex items-center gap-3">
-                <div className="w-12 h-12 flex items-center justify-center bg-surface rounded-md shadow-sm border overflow-hidden">
+                <div className="w-12 h-12 flex items-center justify-center bg-white/4 rounded-md shadow-sm border overflow-hidden">
                   <img
                     src={getFlagAsset(t)}
                     alt={t.region}
@@ -128,15 +128,15 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
                     <a href={t.link} target="_blank" rel="noreferrer" className="font-medium text-sm hover:underline" title={t.title}>
                       {truncate(t.title, 70)}
                     </a>
-                    <div className="text-xs text-gray-500">{t.source}</div>
+                    <div className="text-xs text-fg-muted">{t.source}</div>
                   </div>
-                  <p className="text-xs text-gray-500">{truncate(t.summary, 100)}</p>
+                  <p className="text-xs text-fg-muted">{truncate(t.summary, 100)}</p>
 
                   <div className="mt-2 flex items-center justify-between">
-                    <div className="w-3/4 h-2 bg-neutral-100 rounded-full overflow-hidden mr-3">
-                      <div style={{ width: `${t.score}%` }} className="h-2 bg-accent" />
+                    <div className="w-3/4 h-2 bg-white/4 rounded-full overflow-hidden mr-3">
+                      <div style={{ width: `${t.score}%` }} className="h-2 bg-primary" />
                     </div>
-                    <div className="text-xs text-gray-500">{t.publishedAt ? new Date(t.publishedAt).toLocaleDateString() : ""}</div>
+                    <div className="text-xs text-fg-muted">{t.publishedAt ? new Date(t.publishedAt).toLocaleDateString() : ""}</div>
                   </div>
                 </div>
               </article>
@@ -145,7 +145,7 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
       )}
 
       <div className="mt-4 flex items-center justify-between">
-        <a href="/fashion-week" className="text-xs text-gray-600 underline">Daha Fazla</a>
+        <a href="/fashion-week" className="text-xs text-fg-muted underline">Daha Fazla</a>
         <button
           onClick={() => {
             setLoading(true);
@@ -153,7 +153,7 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
               setTrends((json.items || []).slice(0, 12));
             }).finally(() => setLoading(false));
           }}
-          className="text-xs border border-neutral-300 px-3 py-1 rounded text-gray-700"
+          className="text-xs border border-white/12 px-3 py-1 rounded text-fg-body"
         >
           Yenile
         </button>

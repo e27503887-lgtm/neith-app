@@ -138,11 +138,11 @@ export default function AddPersonalOutfitModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6 py-10 animate-fade-in overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-6 py-10 animate-fade-in overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-surface border border-neutral-200 p-6"
+        className="w-full max-w-lg rounded-2xl border border-white/10 bg-canvas-raised/95 p-6 md:p-8 backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-label="Kombin ekle"
@@ -150,13 +150,13 @@ export default function AddPersonalOutfitModal({
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
             <p className="section-label mb-1">Kombinlerim</p>
-            <h2 className="font-serif text-xl text-ink">Kombin Ekle</h2>
+            <h2 className="text-xl text-fg">Kombin Ekle</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="text-gray-500 hover:text-ink transition-colors"
+            className="text-fg-muted hover:text-fg transition-colors"
           >
             <X size={16} />
           </button>
@@ -164,10 +164,10 @@ export default function AddPersonalOutfitModal({
 
         <div className="space-y-6">
           <div>
-            <p className="text-sm font-medium text-gray-700 mb-2">Ayna Fotoğrafı Yükle</p>
+            <p className="text-sm font-medium text-fg-body mb-2">Ayna Fotoğrafı Yükle</p>
             <div className="flex items-center gap-3">
               {previewUrl && (
-                <div className="relative w-16 h-16 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-50">
+                <div className="relative w-16 h-16 shrink-0 overflow-hidden border border-white/6 bg-white/2">
                   <Image src={previewUrl} alt="Önizleme" fill sizes="64px" className="object-cover" />
                 </div>
               )}
@@ -178,17 +178,17 @@ export default function AddPersonalOutfitModal({
               onChange={(e) => setNote(e.target.value.slice(0, 300))}
               placeholder="Not (opsiyonel)"
               rows={2}
-              className="w-full mt-2 p-3 border border-neutral-300 bg-surface text-sm resize-none"
+              className="w-full mt-2 rounded-xl border border-white/8 bg-white/4 p-3 text-sm resize-none"
             />
           </div>
 
-          <div className="border-t border-neutral-200 pt-4">
-            <p className="text-sm font-medium text-gray-700 mb-2">
+          <div className="border-t border-white/6 pt-4">
+            <p className="text-sm font-medium text-fg-body mb-2">
               Parçalardan Oluştur{" "}
-              <span className="text-xs text-gray-500 font-normal">(opsiyonel — ikisi bir arada olabilir)</span>
+              <span className="text-xs text-fg-muted font-normal">(opsiyonel — ikisi bir arada olabilir)</span>
             </p>
             {wardrobeItems.length === 0 ? (
-              <p className="text-sm text-gray-500">Dolabında henüz parça yok.</p>
+              <p className="text-sm text-fg-muted">Dolabında henüz parça yok.</p>
             ) : (
               <div className="grid grid-cols-4 gap-2 max-h-64 overflow-y-auto">
                 {wardrobeItems.map((item) => {
@@ -209,10 +209,12 @@ export default function AddPersonalOutfitModal({
                         sizes="80px"
                         className="object-cover"
                       />
+                      {/* Seçim göstergesi — bir modal arkaplanı değil, küçük
+                          bir küçükresim örtüsü: hafif karartma yeterli. */}
                       {selected && (
-                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                          <Check size={18} className="text-white" />
-                        </div>
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/50 ring-2 ring-inset ring-primary">
+                          <Check size={18} strokeWidth={2} className="text-primary" aria-hidden />
+                        </span>
                       )}
                     </button>
                   );
@@ -220,13 +222,13 @@ export default function AddPersonalOutfitModal({
               </div>
             )}
             {selectedIds.size === 1 && (
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-fg-muted mt-2">
                 Uyum skoru için en az 2 parça seç — tek parçada skor hesaplanmaz.
               </p>
             )}
           </div>
 
-          {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+          {error && <p className="text-sm text-danger">{error}</p>}
 
           <button type="button" onClick={handleSubmit} disabled={busy} className="btn-primary w-full">
             {preparing ? "Fotoğraf hazırlanıyor..." : busy ? "Kaydediliyor..." : "Kaydet"}

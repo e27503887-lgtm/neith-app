@@ -43,10 +43,10 @@ export default function OutfitBattle() {
   const total = votes[fighters[0].id] + votes[fighters[1].id];
 
   return (
-    <section id="kombin-savasi" className="mb-10 border border-neutral-200 bg-surface scroll-mt-24">
-      <div className="flex items-center justify-center gap-2 border-b border-neutral-200 py-3">
-        <Swords size={16} className="text-ink" strokeWidth={1.5} />
-        <h2 className="text-xs uppercase tracking-[0.24em] font-medium text-ink">
+    <section id="kombin-savasi" className="mb-10 border border-white/6 bg-white/4 scroll-mt-24">
+      <div className="flex items-center justify-center gap-2 border-b border-white/6 py-3">
+        <Swords size={16} className="text-fg" strokeWidth={1.5} />
+        <h2 className="text-xs uppercase tracking-[0.24em] font-medium text-fg">
           Kombin Savaşı
         </h2>
       </div>
@@ -60,34 +60,34 @@ export default function OutfitBattle() {
           return (
             <div
               key={fighter.id}
-              className="relative flex flex-1 flex-col border border-neutral-200"
+              className="relative flex flex-1 flex-col border border-white/6"
             >
-              <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-50">
+              <div className="relative w-full aspect-[3/4] overflow-hidden bg-white/2">
                 <Image
                   src={fighter.image_url}
                   alt={`@${fighter.username} kombini`}
                   fill
                   sizes="(min-width: 768px) 33vw, 50vw"
-                  className={`object-cover transition-opacity duration-300 ${
+                  className={`object-cover transition-opacity duration-200 ease-in-out ${
                     isLosing ? "opacity-50" : "opacity-100"
                   }`}
                 />
               </div>
 
               <div className="p-3 flex flex-col items-center gap-2 text-center">
-                <span className="font-serif text-ink text-base">
+                <span className="text-fg text-base">
                   @{fighter.username}
                 </span>
 
                 <button
                   onClick={() => handleVote(fighter.id)}
                   disabled={!!votedId}
-                  className={`w-full flex items-center justify-center gap-2 border text-[11px] uppercase tracking-[0.2em] font-medium px-4 py-2 transition-colors duration-300 ${
+                  className={`w-full flex items-center justify-center gap-2 border text-[11px] uppercase tracking-[0.2em] font-medium px-4 py-2 transition-colors duration-150 ${
                     hasVoted
-                      ? "border-primary bg-primary text-dark"
+                      ? "border-primary bg-primary text-primary-ink"
                       : votedId
-                      ? "border-neutral-200 text-gray-500"
-                      : "border-primary text-ink hover:bg-primary hover:text-dark"
+                      ? "border-white/6 text-fg-muted"
+                      : "border-primary text-fg hover:bg-primary hover:text-primary-ink"
                   }`}
                 >
                   {hasVoted ? (
@@ -101,9 +101,9 @@ export default function OutfitBattle() {
                 </button>
 
                 {votedId && (
-                  <span className="font-semibold text-ink text-lg leading-none">
+                  <span className="font-semibold text-fg text-lg leading-none">
                     {votes[fighter.id]}
-                    <span className="text-xs text-gray-500 font-sans ml-1">
+                    <span className="text-xs text-fg-muted font-sans ml-1">
                       ({percent}%)
                     </span>
                   </span>

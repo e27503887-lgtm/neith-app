@@ -91,22 +91,22 @@ export default function MessagesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
       <div className="max-w-lg mx-auto">
         <h1 className="text-xl font-bold mb-6">Mesajlar</h1>
 
         {conversations.length === 0 ? (
-          <div className="bg-surface border border-neutral-200 rounded-xl p-10 text-center text-gray-500 flex flex-col items-center gap-3">
-            <Mail size={28} strokeWidth={1} className="text-neutral-300" />
+          <div className="border border-white/6 bg-white/4 rounded-xl p-10 text-center text-fg-muted flex flex-col items-center gap-3">
+            <Mail size={28} strokeWidth={1} className="text-fg-subtle" />
             Henüz mesajın yok.
           </div>
         ) : (
-          <div className="bg-surface border border-neutral-200 rounded-xl divide-y divide-neutral-200 overflow-hidden">
+          <div className="border border-white/6 bg-white/4 rounded-xl divide-y divide-white/6 overflow-hidden">
             {conversations.map((c) => (
               <Link
                 key={c.id}
                 href={`/messages/${c.id}`}
-                className="flex items-center gap-3 p-4 hover:bg-gray-50"
+                className="flex items-center gap-3 p-4 hover:bg-white/2"
               >
                 {c.otherUser?.avatar_url ? (
                   <Image
@@ -117,7 +117,7 @@ export default function MessagesPage() {
                     className="w-10 h-10 rounded-full object-cover shrink-0"
                   />
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-sm font-semibold text-gray-600 shrink-0">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/6 text-sm font-semibold text-fg">
                     {c.otherUser?.username?.[0]?.toUpperCase() ?? "?"}
                   </div>
                 )}
@@ -125,7 +125,7 @@ export default function MessagesPage() {
                   <p className="text-sm font-medium truncate">
                     @{c.otherUser?.username ?? "Bilinmeyen kullanıcı"}
                   </p>
-                  <p className="text-sm text-gray-500 truncate">
+                  <p className="text-sm text-fg-muted truncate">
                     {c.lastMessage?.content ?? "Henüz mesaj yok"}
                   </p>
                 </div>

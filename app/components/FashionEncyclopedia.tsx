@@ -74,23 +74,23 @@ export default function FashionEncyclopedia() {
 
   return (
     <>
-      <div className="bg-surface border border-neutral-200 p-4">
-        <h3 className="font-serif italic text-xl text-ink mb-1">Moda Sözlüğü</h3>
+      <div className="border border-white/6 bg-white/4 p-4">
+        <h3 className="italic text-xl text-fg mb-1">Moda Sözlüğü</h3>
         <p className="section-label mb-4">Moda Terimleri</p>
 
-        <div className="flex flex-col divide-y divide-neutral-200">
+        <div className="flex flex-col divide-y divide-white/6">
           {TERMS.map((t) => (
             <button
               key={t.id}
               onClick={() => setActiveId(t.id)}
               className="flex items-center justify-between py-3 text-left group"
             >
-              <span className="font-serif text-lg text-ink group-hover:text-accent transition-colors">
+              <span className="text-lg text-fg group-hover:text-primary transition-colors">
                 {t.term}
               </span>
               <ChevronRight
                 size={16}
-                className="text-gray-500 group-hover:text-accent transition-colors shrink-0"
+                className="text-fg-muted group-hover:text-primary transition-colors shrink-0"
               />
             </button>
           ))}
@@ -103,33 +103,33 @@ export default function FashionEncyclopedia() {
           onClick={() => setActiveId(null)}
         >
           <div
-            className="bg-paper max-w-md w-full max-h-[80vh] overflow-y-auto border border-neutral-200"
+            className="bg-canvas max-w-md w-full max-h-[80vh] overflow-y-auto border border-white/6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 p-5 border-b border-neutral-200">
+            <div className="flex items-start justify-between gap-4 p-5 border-b border-white/6">
               <div>
                 <p className="section-label mb-1">Moda Sözlüğü</p>
-                <h3 className="font-serif italic text-3xl text-ink">{active.term}</h3>
+                <h3 className="italic text-3xl text-fg">{active.term}</h3>
               </div>
               <button
                 onClick={() => setActiveId(null)}
-                className="text-gray-500 hover:text-ink transition-colors shrink-0"
+                className="text-fg-muted hover:text-fg transition-colors shrink-0"
               >
                 <X size={20} />
               </button>
             </div>
 
             <div className="p-5">
-              <p className="text-sm text-gray-600 leading-6">{active.description}</p>
+              <p className="text-sm text-fg-muted leading-6">{active.description}</p>
 
               <p className="section-label mt-6 mb-3">Popüler Kombinler</p>
               <div className="flex flex-col gap-3">
                 {active.outfits.map((o, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-neutral-50">
+                    <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-white/2">
                       <Image src={o.image_url} alt={o.title} fill className="object-cover" />
                     </div>
-                    <span className="text-sm text-ink">{o.title}</span>
+                    <span className="text-sm text-fg">{o.title}</span>
                   </div>
                 ))}
               </div>

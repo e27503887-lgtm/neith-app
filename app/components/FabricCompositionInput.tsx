@@ -31,7 +31,7 @@ export default function FabricCompositionInput({
 
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-2">Kumaş kompozisyonu</p>
+      <p className="text-sm font-medium text-fg-body mb-2">Kumaş kompozisyonu</p>
 
       <div className="space-y-2">
         {value.map((row, index) => (
@@ -41,7 +41,7 @@ export default function FabricCompositionInput({
               onChange={(e) =>
                 updateRow(index, { material: e.target.value as CompositionMaterial })
               }
-              className="flex-1 p-2 border border-neutral-300 rounded-md bg-surface text-sm"
+              className="flex-1 min-h-11 rounded-xl border border-white/8 bg-white/4 p-2 text-sm"
             >
               {MATERIAL_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -61,10 +61,10 @@ export default function FabricCompositionInput({
                     percent: e.target.value === "" ? NaN : Number(e.target.value),
                   })
                 }
-                className="w-full p-2 pr-6 border border-neutral-300 rounded-md text-sm"
+                className="w-full min-h-11 rounded-xl border border-white/8 p-2 pr-6 text-sm"
                 placeholder="0"
               />
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-500">
+              <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-fg-muted">
                 %
               </span>
             </div>
@@ -72,7 +72,7 @@ export default function FabricCompositionInput({
               type="button"
               onClick={() => removeRow(index)}
               aria-label="Satırı sil"
-              className="shrink-0 w-8 h-8 flex items-center justify-center text-gray-500 hover:text-ink transition-colors"
+              className="shrink-0 w-8 h-8 flex items-center justify-center text-fg-muted hover:text-fg transition-colors"
             >
               <X size={16} />
             </button>
@@ -83,14 +83,14 @@ export default function FabricCompositionInput({
       <button
         type="button"
         onClick={addRow}
-        className="mt-2 flex items-center gap-1.5 text-xs uppercase tracking-wide text-accent hover:text-primary transition-colors"
+        className="mt-2 flex items-center gap-1.5 text-xs uppercase tracking-wide text-primary hover:text-primary transition-colors"
       >
         <Plus size={14} /> Malzeme ekle
       </button>
 
       {value.length > 0 && (
         <p
-          className={`text-xs mt-2 ${overLimit ? "text-red-500" : "text-gray-500"}`}
+          className={`text-xs mt-2 ${overLimit ? "text-danger" : "text-fg-muted"}`}
           role={overLimit ? "alert" : undefined}
         >
           Toplam: %{total}

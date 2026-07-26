@@ -95,7 +95,7 @@ export default function FashionWeekClient({ activeWeek, pastWeeks }: any) {
     <div>
       {activeWeek ? (
         <section className="max-w-6xl mx-auto">
-          <div className="relative bg-paper rounded-lg overflow-hidden mb-8">
+          <div className="relative bg-canvas rounded-lg overflow-hidden mb-8">
             {activeWeek.cover_image_url && (
               <div className="relative h-64 md:h-96">
                 <Image src={activeWeek.cover_image_url} alt={activeWeek.title} fill className="object-cover" />
@@ -104,9 +104,9 @@ export default function FashionWeekClient({ activeWeek, pastWeeks }: any) {
             )}
 
             <div className="p-8 md:p-12">
-              <h1 className="font-serif text-4xl md:text-6xl">{activeWeek.title}</h1>
-              <p className="text-gray-600 mt-3 max-w-2xl">{activeWeek.description}</p>
-              <div className="mt-4 text-sm text-gray-700">Bitimine: {Math.max(0, Math.ceil((new Date(activeWeek.ends_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))} gün</div>
+              <h1 className="text-4xl md:text-6xl">{activeWeek.title}</h1>
+              <p className="text-fg-muted mt-3 max-w-2xl">{activeWeek.description}</p>
+              <div className="mt-4 text-sm text-fg-body">Bitimine: {Math.max(0, Math.ceil((new Date(activeWeek.ends_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))} gün</div>
 
               <div className="mt-6">
                 <button onClick={openJoinModal} className="btn-primary">
@@ -121,13 +121,13 @@ export default function FashionWeekClient({ activeWeek, pastWeeks }: any) {
           {loading ? (
             <p>Yükleniyor...</p>
           ) : sorted.length === 0 ? (
-            <p className="text-gray-500">Henüz kombin yok.</p>
+            <p className="text-fg-muted">Henüz kombin yok.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {sorted.map((o, idx) => (
                 <div key={o.id} className="relative">
                   {idx < 3 && (
-                    <div className="absolute -top-3 -left-3 bg-surface border border-neutral-200 px-3 py-2 font-serif text-xl">
+                    <div className="absolute -top-3 -left-3 border border-white/6 bg-white/4 px-3 py-2 text-xl">
                       {idx + 1}.
                     </div>
                   )}
@@ -135,7 +135,7 @@ export default function FashionWeekClient({ activeWeek, pastWeeks }: any) {
                   <div className="mt-2 flex items-center justify-between px-1">
                     <OutfitLikeButton outfitId={o.id} />
                     {joinedOutfitIds.has(o.id) ? (
-                      <div className="text-sm text-green-700">Katıldın ✓ <button className="ml-2 text-xs underline" onClick={() => withdraw(o.id)}>Geri Çek</button></div>
+                      <div className="text-sm text-success">Katıldın ✓ <button className="ml-2 text-xs underline" onClick={() => withdraw(o.id)}>Geri Çek</button></div>
                     ) : null}
                   </div>
                 </div>
@@ -146,11 +146,11 @@ export default function FashionWeekClient({ activeWeek, pastWeeks }: any) {
           {/* Modal */}
           {showModal && (
             <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-              <div className="bg-paper rounded-lg p-6 w-full max-w-2xl">
+              <div className="bg-canvas rounded-lg p-6 w-full max-w-2xl">
                 <h3 className="text-lg mb-4">Katılmak için kombin seç</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {myOutfits.length === 0 ? (
-                    <p className="text-gray-500">Hiç kombininiz yok.</p>
+                    <p className="text-fg-muted">Hiç kombininiz yok.</p>
                   ) : (
                     myOutfits.map((m) => (
                       <div key={m.id} className="border rounded overflow-hidden">
@@ -176,11 +176,11 @@ export default function FashionWeekClient({ activeWeek, pastWeeks }: any) {
         <section className="max-w-6xl mx-auto">
           <div className="py-12 text-center">
             <h2 className="text-2xl">Şu an aktif moda haftası yok</h2>
-            <p className="text-gray-500 mt-2">Geçmiş etkinlikler</p>
+            <p className="text-fg-muted mt-2">Geçmiş etkinlikler</p>
           </div>
 
           {pastWeeks.map((w: any) => (
-            <div key={w.id} className="bg-surface border border-neutral-200 rounded mb-6 p-4">
+            <div key={w.id} className="border border-white/6 bg-white/4 rounded mb-6 p-4">
               <div className="flex items-center gap-4">
                 {w.cover_image_url && (
                   <div className="w-28 h-20 relative">
@@ -188,8 +188,8 @@ export default function FashionWeekClient({ activeWeek, pastWeeks }: any) {
                   </div>
                 )}
                 <div>
-                  <h3 className="font-serif text-lg">{w.title}</h3>
-                  <p className="text-sm text-gray-600">{w.description}</p>
+                  <h3 className="text-lg">{w.title}</h3>
+                  <p className="text-sm text-fg-muted">{w.description}</p>
                   <Link href={`/fashion-week/${w.id}`} className="text-xs underline mt-2 inline-block">Detaylar</Link>
                 </div>
               </div>

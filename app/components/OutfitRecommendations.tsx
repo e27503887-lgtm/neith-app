@@ -45,7 +45,7 @@ export default function OutfitRecommendations({ featured, community, brand }: Pr
     <section id="recommendations" className="mb-10">
       <h3 className="section-label mb-3">Kombin Önerileri</h3>
 
-      <div className="flex gap-6 border-b border-neutral-200 mb-4 overflow-x-auto">
+      <div className="flex gap-6 border-b border-white/6 mb-4 overflow-x-auto">
         {TABS.map((tab) => (
           <button
             key={tab.value}
@@ -53,8 +53,8 @@ export default function OutfitRecommendations({ featured, community, brand }: Pr
             onClick={() => setActiveTab(tab.value)}
             className={`pb-3 -mb-px border-b-2 text-sm font-medium whitespace-nowrap ${
               activeTab === tab.value
-                ? "border-accent text-ink"
-                : "border-transparent text-gray-500 hover:text-accent"
+                ? "border-primary text-fg"
+                : "border-transparent text-fg-muted hover:text-primary"
             }`}
           >
             {tab.label}
@@ -63,24 +63,24 @@ export default function OutfitRecommendations({ featured, community, brand }: Pr
       </div>
 
       {activeList.length === 0 ? (
-        <p className="text-gray-500 text-sm">Bu bölümde henüz kombin yok.</p>
+        <p className="text-fg-muted text-sm">Bu bölümde henüz kombin yok.</p>
       ) : (
         <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2">
           {activeList.map((outfit, idx) => (
             <Link
               key={outfit.id}
               href={`/outfit/${outfit.id}`}
-              className="relative shrink-0 w-[78vw] sm:w-48 md:w-56 snap-start bg-surface border border-neutral-200 overflow-hidden hover:border-neutral-400 transition-colors"
+              className="relative shrink-0 w-[78vw] sm:w-48 md:w-56 snap-start border border-white/6 bg-white/4 overflow-hidden hover:border-white/12 transition-colors"
             >
               <div className="relative w-full aspect-[3/4] overflow-hidden">
                 {activeTab === "featured" && idx < 3 && (
-                  <div className="absolute -top-3 -left-3 bg-surface border border-neutral-200 px-3 py-2 font-serif text-xl z-10">
+                  <div className="absolute -top-3 -left-3 border border-white/6 bg-white/4 px-3 py-2 text-xl z-10">
                     {idx + 1}
                   </div>
                 )}
                 {activeTab === "featured" && (
-                  <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-paper/90 text-accent text-[11px] font-medium px-2 py-1">
-                    <Star size={12} className="fill-accent text-accent" />
+                  <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-black/50 backdrop-blur-md text-primary text-[11px] font-medium px-2 py-1">
+                    <Star size={12} className="fill-primary text-primary" />
                     Seçki
                   </span>
                 )}
@@ -89,7 +89,7 @@ export default function OutfitRecommendations({ featured, community, brand }: Pr
                   alt={outfit.title}
                   fill
                   sizes="160px"
-                  className="object-cover transition-transform duration-500 ease-out hover:scale-105"
+                  className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out hover:brightness-100"
                 />
               </div>
               <div className="p-2 flex items-center justify-between gap-2">
@@ -105,11 +105,11 @@ export default function OutfitRecommendations({ featured, community, brand }: Pr
                         className="w-4 h-4 rounded-full object-cover shrink-0"
                       />
                     ) : (
-                      <div className="w-4 h-4 rounded-full bg-gray-200 flex items-center justify-center text-[8px] font-semibold text-gray-600 shrink-0">
+                      <div className="w-4 h-4 rounded-full bg-white/6 flex items-center justify-center text-[8px] font-semibold text-fg-muted shrink-0">
                         {outfit.username?.[0]?.toUpperCase()}
                       </div>
                     )}
-                    <span className="flex items-center gap-0.5 text-[11px] text-gray-500 truncate">
+                    <span className="flex items-center gap-0.5 text-[11px] text-fg-muted truncate">
                       @{outfit.username}
                       {outfit.account_type === "brand" && <BrandBadge />}
                     </span>

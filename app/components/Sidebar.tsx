@@ -4,40 +4,64 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Home, Sparkles, Swords, Store, ShoppingBag } from "lucide-react";
 
-const ICON_SIZE = 20;
-const STROKE_WIDTH = 1.5;
+const ICON_SIZE = 19;
+const STROKE_WIDTH = 1.75;
 
-// "Dolabım" (Shirt ikonu, kendi profil/#outfits sekmesine gidiyordu)
-// kaldırıldı — aynı hedefe artık Navbar'daki Keşfet menüsünden "Profilim"
-// ile erişiliyor. Kalan 5 ikonun dikey aralığı buna göre genişletildi.
+const ITEMS = [
+  { href: "/live", label: "Canlı Akış", icon: Home },
+  { href: "/intelligence", label: "Stil Karnesi", icon: Sparkles },
+  { href: "/#kombin-savasi", label: "Kombin Savaşı", icon: Swords },
+  { href: "/listings", label: "İlanlar", icon: ShoppingBag },
+  { href: "/stores", label: "Mağazalar", icon: Store },
+];
+
+/**
+ * Masaüstü sol ray (≥1024px).
+ *
+ * Aktif durum ikon rengiyle değil, sol kenardaki 2px'lik aksan çubuğuyla
+ * bildirilir — renk tek başına durum taşımaz (WCAG 1.4.1). Etiketler
+ * `title` yerine hover'da açılan bir tooltip ile gelir; `title` mobil ve
+ * klavye kullanıcılarına hiçbir şey vermiyordu, `sr-only` metin ekran
+ * okuyucuya adı taşır.
+ */
 export default function Sidebar() {
   const pathname = usePathname();
 
-  const items = [
-    { href: "/live", label: "Ana Sayfa (Canlı Akış)", icon: Home },
-    { href: "/intelligence", label: "Stil Karnesi", icon: Sparkles },
-    { href: "/#kombin-savasi", label: "Kombin Savaşı", icon: Swords },
-    { href: "/listings", label: "İlanlar", icon: ShoppingBag },
-    { href: "/stores", label: "Mağazalar", icon: Store },
-  ];
-
   return (
-    <aside className="hidden lg:flex fixed left-0 top-0 z-30 h-screen w-16 flex-col items-center border-r border-neutral-200 bg-paper pt-24 pb-6">
-      <nav className="flex flex-1 flex-col items-center gap-5 pt-2">
-        {items.map((item) => {
+    <aside className="fixed left-0 top-0 z-30 hidden h-screen w-16 flex-col items-center border-r border-white/6 bg-canvas pb-6 pt-20 lg:flex">
+      <nav aria-label="Kısayollar" className="flex flex-1 flex-col items-center gap-1">
+        {ITEMS.map((item) => {
           const Icon = item.icon;
-          const isActive = pathname === item.href.split("#")[0];
+          // Hash bağlantıları (ör. "/#kombin-savasi") aktiflik hesabına
+          // girmez: `split("#")[0]` bunları "/"ye indirgediği için ana
+          // sayfada "Kombin Savaşı" yanlışlıkla aktif görünüyordu.
+          const isActive = !item.href.includes("#") && pathname === item.href;
 
           return (
             <Link
               key={item.label}
               href={item.href}
-              title={item.label}
-              className={`flex h-10 w-10 items-center justify-center transition-colors duration-200 hover:bg-gray-100 ${
-                isActive ? "text-ink" : "text-gray-500"
+              aria-current={isActive ? "page" : undefined}
+              className={`group relative flex h-11 w-11 items-center justify-center rounded-xl transition-colors duration-150 ease-in-out ${
+                isActive ? "bg-white/6 text-primary" : "text-fg-subtle hover:bg-white/4 hover:text-fg"
               }`}
             >
-              <Icon size={ICON_SIZE} strokeWidth={STROKE_WIDTH} />
+              {isActive && (
+                <span
+                  aria-hidden
+                  className="absolute -left-[13px] h-5 w-0.5 rounded-full bg-primary"
+                />
+              )}
+              <Icon size={ICON_SIZE} strokeWidth={STROKE_WIDTH} aria-hidden />
+              <span className="sr-only">{item.label}</span>
+
+              {/* Hover tooltip — 150ms, opacity geçişi, layout etkisi yok. */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-lg border border-white/8 bg-canvas-raised px-2.5 py-1.5 text-xs text-fg opacity-0 transition-opacity duration-150 ease-in-out group-hover:opacity-100"
+              >
+                {item.label}
+              </span>
             </Link>
           );
         })}
@@ -45,10 +69,9 @@ export default function Sidebar() {
 
       <Link
         href="/"
-        title="Neith"
-        className="flex h-10 w-10 items-center justify-center border-t border-neutral-200 pt-4 font-serif text-xl text-ink hover:text-accent transition-colors"
+        className="flex h-11 w-11 items-center justify-center rounded-xl border-t border-white/6 text-lg font-semibold tracking-tight text-fg-muted transition-colors duration-150 hover:text-primary"
       >
-        N
+        N<span className="sr-only">Neith ana sayfa</span>
       </Link>
     </aside>
   );

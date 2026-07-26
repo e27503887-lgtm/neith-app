@@ -23,7 +23,7 @@ export default function ReportTrigger({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex items-center gap-1 text-xs text-gray-500 hover:text-accent transition-colors ${className}`}
+        className={`inline-flex items-center gap-1 text-xs text-fg-muted hover:text-primary transition-colors ${className}`}
       >
         <Flag size={12} strokeWidth={1.5} />
         Şikayet Et

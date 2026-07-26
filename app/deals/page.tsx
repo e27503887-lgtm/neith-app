@@ -86,14 +86,14 @@ export default function DealsPage() {
   );
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-16 pt-20 md:px-6 md:pt-24">
       <div className="max-w-2xl mx-auto">
-        <div className="mb-6 border-b border-neutral-200 pb-6">
+        <div className="mb-6 border-b border-white/6 pb-6">
           <p className="section-label mb-2">İkinci El</p>
-          <h1 className="font-serif text-3xl text-ink tracking-tight">Anlaşmalarım</h1>
+          <h1 className="text-h2">Anlaşmalarım</h1>
         </div>
 
-        <div className="flex gap-6 border-b border-neutral-200 mb-6">
+        <div className="flex gap-6 border-b border-white/6 mb-6">
           {(
             [
               { value: "purchases", label: "Alışlarım" },
@@ -106,8 +106,8 @@ export default function DealsPage() {
               onClick={() => setTab(t.value)}
               className={`pb-3 -mb-px border-b-2 text-sm font-medium transition-colors ${
                 tab === t.value
-                  ? "border-accent text-ink"
-                  : "border-transparent text-gray-500 hover:text-accent"
+                  ? "border-primary text-fg"
+                  : "border-transparent text-fg-muted transition-colors duration-150 hover:text-fg"
               }`}
             >
               {t.label}
@@ -116,7 +116,7 @@ export default function DealsPage() {
         </div>
 
         {deals === null ? (
-          <p className="text-sm text-gray-500">Yükleniyor...</p>
+          <p className="text-sm text-fg-muted">Yükleniyor...</p>
         ) : visible.length === 0 ? (
           <EmptyState
             illustration="frame"
@@ -135,9 +135,9 @@ export default function DealsPage() {
               <Link
                 key={String(deal.id)}
                 href={`/deals/${deal.id}`}
-                className="flex items-center gap-4 border border-neutral-200 bg-surface p-3 hover:border-primary transition-colors"
+                className="flex items-center gap-4 rounded-2xl border border-white/6 bg-white/4 p-3 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6"
               >
-                <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-neutral-100">
+                <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-white/4">
                   {deal.product?.image_url && (
                     <Image
                       src={deal.product.image_url}
@@ -149,14 +149,14 @@ export default function DealsPage() {
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-ink truncate">
+                  <p className="text-sm text-fg truncate">
                     {deal.product?.title ?? "Ürün bulunamadı"}
                   </p>
-                  <p className="text-xs uppercase tracking-wide text-gray-500 mt-1">
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
                     {tab === "purchases" ? "Satıcı" : "Alıcı"}: @{deal.counterpartName}
                   </p>
                   {typeof deal.price === "number" && (
-                    <p className="font-semibold text-base text-ink mt-1">
+                    <p className="font-semibold text-base text-fg mt-1">
                       {deal.price.toLocaleString("tr-TR")} ₺
                     </p>
                   )}

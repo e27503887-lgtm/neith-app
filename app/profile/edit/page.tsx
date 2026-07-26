@@ -7,7 +7,6 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "../../utils/supabase";
 import { compressImage, UnsupportedImageError } from "../../utils/compressImage";
 import { STYLE_TAGS } from "@/lib/styles";
-import ThemeToggle from "../../components/ThemeToggle";
 import FieldHint from "../../components/FieldHint";
 import DangerZone from "../../components/DangerZone";
 import BlockedUsersList from "../../components/BlockedUsersList";
@@ -271,17 +270,13 @@ export default function EditProfilePage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 px-6">
-      <div className="max-w-md mx-auto bg-paper p-8 rounded-xl shadow-sm border border-neutral-200">
+    <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24">
+      <div className="mx-auto max-w-md rounded-2xl border border-white/6 bg-white/4 p-6 md:p-8">
         <h1 className="text-xl font-bold mb-6">Profili Düzenle</h1>
 
-        <div className="mb-6 pb-6 border-b border-neutral-200">
-          <ThemeToggle />
-        </div>
-
-        {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
+        {error && <p className="text-danger text-sm mb-4">{error}</p>}
         {success && (
-          <p className="text-green-600 text-sm mb-4">Profil güncellendi!</p>
+          <p className="text-success text-sm mb-4">Profil güncellendi!</p>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -292,10 +287,10 @@ export default function EditProfilePage() {
                 alt="Avatar önizleme"
                 width={64}
                 height={64}
-                className="w-16 h-16 rounded-full object-cover border border-neutral-200"
+                className="w-16 h-16 rounded-full object-cover border border-white/6"
               />
             ) : (
-              <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center text-xl font-semibold text-gray-600">
+              <div className="w-16 h-16 rounded-full bg-white/6 flex items-center justify-center text-xl font-semibold text-fg-muted">
                 {username?.[0]?.toUpperCase()}
               </div>
             )}
@@ -309,8 +304,8 @@ export default function EditProfilePage() {
 
           {accountType === "brand" && (
             <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Banner Fotoğrafı</p>
-              <div className="relative w-full aspect-[16/5] bg-neutral-100 border border-neutral-200 overflow-hidden">
+              <p className="text-sm font-medium text-fg-body mb-2">Banner Fotoğrafı</p>
+              <div className="relative w-full aspect-[16/5] bg-white/4 border border-white/6 overflow-hidden">
                 {bannerPreview || bannerUrl ? (
                   <Image
                     src={bannerPreview ?? bannerUrl ?? ""}
@@ -319,7 +314,7 @@ export default function EditProfilePage() {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center text-xs uppercase tracking-wide text-neutral-500">
+                  <div className="absolute inset-0 flex items-center justify-center text-xs uppercase tracking-wide text-fg-muted">
                     Banner yok
                   </div>
                 )}
@@ -330,7 +325,7 @@ export default function EditProfilePage() {
                 onChange={handleBannerChange}
                 className="mt-2 w-full text-sm"
               />
-              <p className="text-xs text-gray-500 mt-1">Önerilen oran: 16:5 (geniş dikdörtgen).</p>
+              <p className="text-xs text-fg-muted mt-1">Önerilen oran: 16:5 (geniş dikdörtgen).</p>
             </div>
           )}
 
@@ -340,7 +335,7 @@ export default function EditProfilePage() {
               onChange={(e) => setUsername(e.target.value)}
               onBlur={() => setUsernameTouched(true)}
               placeholder="Kullanıcı Adı"
-              className="w-full p-3 border rounded-md"
+              className="w-full min-h-11 rounded-xl border p-3"
               required
             />
             <FieldHint
@@ -354,18 +349,18 @@ export default function EditProfilePage() {
             onChange={(e) => setBio(e.target.value)}
             placeholder="Bio"
             rows={4}
-            className="w-full p-3 border rounded-md resize-none"
+            className="w-full resize-none rounded-xl border p-3"
           />
 
-          <div className="pt-4 border-t border-neutral-200">
+          <div className="pt-4 border-t border-white/6">
             <h3 className="section-label mb-2">Beden & Stil</h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="text-sm text-gray-700">Üst Beden</span>
+                <span className="text-sm text-fg-body">Üst Beden</span>
                 <select
                   value={sizeTop ?? ""}
                   onChange={(e) => setSizeTop(e.target.value || null)}
-                  className="mt-2 w-full p-3 border rounded-md"
+                  className="mt-2 w-full min-h-11 rounded-xl border p-3"
                 >
                   <option value="">Seçin</option>
                   {BODY_SIZES.map((size) => (
@@ -377,11 +372,11 @@ export default function EditProfilePage() {
               </label>
 
               <label className="block">
-                <span className="text-sm text-gray-700">Alt Beden</span>
+                <span className="text-sm text-fg-body">Alt Beden</span>
                 <select
                   value={sizeBottom ?? ""}
                   onChange={(e) => setSizeBottom(e.target.value || null)}
-                  className="mt-2 w-full p-3 border rounded-md"
+                  className="mt-2 w-full min-h-11 rounded-xl border p-3"
                 >
                   <option value="">Seçin</option>
                   {BODY_SIZES.map((size) => (
@@ -393,7 +388,7 @@ export default function EditProfilePage() {
               </label>
 
               <label className="block sm:col-span-2">
-                <span className="text-sm text-gray-700">Ayakkabı Numarası</span>
+                <span className="text-sm text-fg-body">Ayakkabı Numarası</span>
                 <input
                   value={sizeShoe ?? ""}
                   onChange={(e) => handleShoeChange(e.target.value)}
@@ -401,13 +396,13 @@ export default function EditProfilePage() {
                   min={30}
                   max={50}
                   placeholder="30 - 50"
-                  className="mt-2 w-full p-3 border rounded-md"
+                  className="mt-2 w-full min-h-11 rounded-xl border p-3"
                 />
               </label>
             </div>
 
             <div className="mt-4">
-              <p className="text-sm font-medium text-gray-700 mb-2">Stil Etiketleri</p>
+              <p className="text-sm font-medium text-fg-body mb-2">Stil Etiketleri</p>
               <div className="flex flex-wrap gap-2">
                 {STYLE_TAGS.map((tag) => {
                   const selected = styleTags.includes(tag);
@@ -416,10 +411,10 @@ export default function EditProfilePage() {
                       key={tag}
                       type="button"
                       onClick={() => toggleStyleTag(tag)}
-                      className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+                      className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                         selected
-                          ? "bg-primary text-dark border-primary"
-                          : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+                          ? "bg-primary text-primary-ink border-primary"
+                          : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                       }`}
                     >
                       {tag}
@@ -427,22 +422,22 @@ export default function EditProfilePage() {
                   );
                 })}
               </div>
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-fg-muted mt-2">
                 En fazla 4 stil etiketi seçebilirsiniz.
               </p>
             </div>
 
-            <div className="mt-4 border border-neutral-200 p-4 space-y-4">
+            <div className="mt-4 border border-white/6 p-4 space-y-4">
               <BodyTypePicker value={bodyType} onChange={setBodyType} />
-              <div className="border-t border-neutral-200 pt-4">
+              <div className="border-t border-white/6 pt-4">
                 <SkinTonePicker value={skinUndertone} onChange={setSkinUndertone} />
               </div>
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm text-ink">Beden ve stil bilgilerini göster</p>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-sm text-fg">Beden ve stil bilgilerini göster</p>
+                <p className="text-xs text-fg-muted mt-0.5">
                   Profilde küçük ve şık şekilde gösterilir.
                 </p>
               </div>
@@ -455,11 +450,12 @@ export default function EditProfilePage() {
               >
                 <span
                   className={`relative block w-11 h-6 rounded-full transition-colors ${
-                    showSizes ? "bg-accent" : "bg-gray-300"
+                    showSizes ? "bg-primary" : "bg-white/12"
                   }`}
                 >
                   <span
-                    className={`absolute top-0.5 left-0.5 w-5 h-5 bg-paper rounded-full transition-transform ${
+                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full motion-safe:transition-transform ${
+                      showSizes ? "bg-primary-ink " : "bg-fg "}${
                       showSizes ? "translate-x-5" : "translate-x-0"
                     }`}
                   />
@@ -468,12 +464,12 @@ export default function EditProfilePage() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-neutral-200">
+          <div className="pt-4 border-t border-white/6">
             <h3 className="section-label mb-2">Gizlilik</h3>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-sm text-ink">Gardırop değerini göster</p>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-sm text-fg">Gardırop değerini göster</p>
+                <p className="text-xs text-fg-muted mt-0.5">
                   Satıştaki ürünlerinin toplam değeri profilinde görünür.
                 </p>
               </div>
@@ -486,11 +482,12 @@ export default function EditProfilePage() {
               >
                 <span
                   className={`relative block w-11 h-6 rounded-full transition-colors ${
-                    showWardrobeValue ? "bg-accent" : "bg-gray-300"
+                    showWardrobeValue ? "bg-primary" : "bg-white/12"
                   }`}
                 >
                   <span
-                    className={`absolute top-0.5 left-0.5 w-5 h-5 bg-paper rounded-full transition-transform ${
+                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full motion-safe:transition-transform ${
+                      showWardrobeValue ? "bg-primary-ink " : "bg-fg "}${
                       showWardrobeValue ? "translate-x-5" : "translate-x-0"
                     }`}
                   />
@@ -499,8 +496,8 @@ export default function EditProfilePage() {
             </div>
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-ink">Kimler bana mesaj gönderebilir?</p>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-sm text-fg">Kimler bana mesaj gönderebilir?</p>
+                <p className="text-xs text-fg-muted mt-0.5">
                   {allowDms ? "Herkes" : "Hiç kimse (mevcut sohbetlerim devam eder)"}
                 </p>
               </div>
@@ -513,11 +510,12 @@ export default function EditProfilePage() {
               >
                 <span
                   className={`relative block w-11 h-6 rounded-full transition-colors ${
-                    allowDms ? "bg-accent" : "bg-gray-300"
+                    allowDms ? "bg-primary" : "bg-white/12"
                   }`}
                 >
                   <span
-                    className={`absolute top-0.5 left-0.5 w-5 h-5 bg-paper rounded-full transition-transform ${
+                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full motion-safe:transition-transform ${
+                      allowDms ? "bg-primary-ink " : "bg-fg "}${
                       allowDms ? "translate-x-5" : "translate-x-0"
                     }`}
                   />

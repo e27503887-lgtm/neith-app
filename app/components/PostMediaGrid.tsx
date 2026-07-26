@@ -15,7 +15,7 @@ function MediaTile({
   priority?: boolean;
 }) {
   return (
-    <div className="relative w-full h-full overflow-hidden bg-neutral-100">
+    <div className="relative w-full h-full overflow-hidden bg-white/4">
       {item.type === "video" ? (
         <>
           <video src={item.url} className="absolute inset-0 w-full h-full object-cover" muted preload="none" />
@@ -36,7 +36,7 @@ function MediaTile({
         />
       )}
       {overlayCount !== undefined && overlayCount > 0 && (
-        <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-white font-serif text-2xl">
+        <span className="absolute inset-0 flex items-center justify-center bg-black/60 text-fg text-2xl font-semibold tracking-[-0.03em] backdrop-blur-sm">
           +{overlayCount}
         </span>
       )}
@@ -58,9 +58,8 @@ export default function PostMediaGrid({
   if (media.length === 0) return null;
 
   const href = `/post/${postId}`;
-  // Tema radius token'ları 2px'e düzleştirildiği için köşeler arbitrary değerle
-  // yuvarlanıyor; çerçevesiz, Threads tarzı medya bloğu.
-  const frame = "block overflow-hidden rounded-[12px]";
+  // Çerçevesiz, Threads tarzı medya bloğu: kenarlık yok, yalnızca radius.
+  const frame = "block overflow-hidden rounded-xl";
 
   if (media.length === 1) {
     return (

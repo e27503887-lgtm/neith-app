@@ -19,8 +19,8 @@ export default async function PostDetailPage({ params }: Props) {
 
   if (!post) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6 flex items-center justify-center">
-        <p className="text-gray-500">Gönderi bulunamadı.</p>
+      <main className="min-h-screen bg-canvas pt-24 px-6 flex items-center justify-center">
+        <p className="text-fg-muted">Gönderi bulunamadı.</p>
       </main>
     );
   }
@@ -46,8 +46,8 @@ export default async function PostDetailPage({ params }: Props) {
   const username = owner?.username ?? "Bilinmeyen kullanıcı";
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-4 md:px-6">
-      <div className="max-w-2xl mx-auto border-b border-neutral-200 pb-4">
+    <main className="min-h-screen bg-canvas pt-24 pb-12 px-4 md:px-6">
+      <div className="max-w-2xl mx-auto border-b border-white/6 pb-4">
         <div className="flex items-start gap-3">
           <Link href={`/profile/${username}`} className="shrink-0">
             {owner?.avatar_url ? (
@@ -56,10 +56,10 @@ export default async function PostDetailPage({ params }: Props) {
                 alt={username}
                 width={40}
                 height={40}
-                className="w-10 h-10 rounded-full object-cover border border-neutral-200"
+                className="w-10 h-10 rounded-full object-cover border border-white/6"
               />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-gray-200 border border-neutral-200 flex items-center justify-center text-sm font-semibold text-gray-600">
+              <div className="w-10 h-10 rounded-full bg-white/6 border border-white/6 flex items-center justify-center text-sm font-semibold text-fg-muted">
                 {username?.[0]?.toUpperCase()}
               </div>
             )}
@@ -68,19 +68,19 @@ export default async function PostDetailPage({ params }: Props) {
           <div className="flex-1 min-w-0">
             <Link
               href={`/profile/${username}`}
-              className="flex items-center gap-1.5 hover:text-accent transition-colors"
+              className="flex items-center gap-1.5 hover:text-primary transition-colors"
             >
-              <span className="truncate text-sm font-medium text-ink">{username}</span>
+              <span className="truncate text-sm font-medium text-fg">{username}</span>
               {owner?.account_type === "brand" && <BrandBadge />}
             </Link>
-            <p className="text-xs text-gray-500">{timeAgo(post.created_at)}</p>
+            <p className="text-xs text-fg-muted">{timeAgo(post.created_at)}</p>
           </div>
 
           <PostMenu postId={post.id} ownerId={post.user_id} redirectAfterDelete="/" />
         </div>
 
         {post.caption && (
-          <p className="mt-3 text-[17px] leading-relaxed text-ink whitespace-pre-wrap">
+          <p className="mt-3 text-[17px] leading-relaxed text-fg whitespace-pre-wrap">
             {post.caption}
           </p>
         )}

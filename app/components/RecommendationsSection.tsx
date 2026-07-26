@@ -54,7 +54,7 @@ function MiniStrip({ items }: { items: WardrobeItem[] }) {
       {items.map((item) => (
         <span
           key={item.id}
-          className="relative w-14 h-14 shrink-0 overflow-hidden border-2 border-surface bg-neutral-50"
+          className="relative w-14 h-14 shrink-0 overflow-hidden border-2 border-white/6 bg-white/2"
         >
           <Image src={item.image_url} alt="" fill sizes="56px" className="object-cover" />
         </span>
@@ -78,7 +78,7 @@ function ScratchTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardro
 
   if (candidates.length === 0) {
     return (
-      <p className="text-sm text-gray-600 border border-neutral-200 bg-paper px-4 py-3">
+      <p className="text-sm text-fg-muted border border-white/6 bg-canvas px-4 py-3">
         Kombin kurmak için dolabına en az bir {missing.join(", ").toLowerCase()} ekle.
       </p>
     );
@@ -99,23 +99,22 @@ function ScratchTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardro
   }
 
   return (
-    <div className="relative border border-neutral-200 bg-paper p-5">
-      <span className="intel-strip intel-strip--suggestions" aria-hidden />
+    <div className="relative border border-white/6 bg-canvas p-5">
       <div className="flex items-center justify-between gap-4 mb-4">
         <MiniStrip items={current.items} />
-        <p className="font-serif text-xl text-ink shrink-0">Uyum: {current.score}/100</p>
+        <p className="text-xl text-fg shrink-0">Uyum: {current.score}/100</p>
       </div>
-      <p className="font-serif italic text-sm text-gray-600 mb-4">{current.explanation}</p>
+      <p className="italic text-sm text-fg-muted mb-4">{current.explanation}</p>
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400 mb-3">{error}</p>}
-      {saved && <p className="text-sm text-green-700 dark:text-green-400 mb-3">Kombinlerim'e eklendi.</p>}
+      {error && <p className="text-sm text-danger mb-3">{error}</p>}
+      {saved && <p className="text-sm text-success dark:text-success mb-3">Kombinlerim'e eklendi.</p>}
 
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={handleSave}
           disabled={busy}
-          className="intel-btn--suggestions btn-primary"
+          className="btn-primary"
         >
           {busy ? "Kaydediliyor..." : "Bu Kombini Kaydet"}
         </button>
@@ -126,7 +125,7 @@ function ScratchTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardro
               setIndex((i) => (i + 1) % candidates.length);
               setSaved(false);
             }}
-            className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors"
+            className="text-xs uppercase tracking-wide text-fg-muted hover:text-primary transition-colors"
           >
             Başka Öner
           </button>
@@ -173,7 +172,7 @@ function CompleteTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardr
 
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-2">Tamamlanacak parçayı seç</p>
+      <p className="text-sm font-medium text-fg-body mb-2">Tamamlanacak parçayı seç</p>
       <div className="flex gap-2 overflow-x-auto pb-2 mb-5">
         {wardrobeItems.map((item) => {
           const selected = item.id === anchorId;
@@ -196,46 +195,45 @@ function CompleteTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardr
       </div>
 
       {!anchor ? (
-        <p className="text-sm text-gray-500">Bir parça seç.</p>
+        <p className="text-sm text-fg-muted">Bir parça seç.</p>
       ) : (
-        <div className="border border-neutral-200 bg-paper p-5">
+        <div className="border border-white/6 bg-canvas p-5">
           {suggestions.length === 0 ? (
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-fg-muted">
               Bu parçayı tamamlamak için dolabına {missing.join(", ").toLowerCase()} ekle.
             </p>
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                 {suggestions.map((s) => (
-                  <div key={s.item.id} className="border border-neutral-200 bg-surface p-3">
-                    <div className="relative aspect-square w-full overflow-hidden bg-neutral-50 mb-2">
+                  <div key={s.item.id} className="border border-white/6 bg-white/4 p-3">
+                    <div className="relative aspect-square w-full overflow-hidden bg-white/2 mb-2">
                       <Image src={s.item.image_url} alt="" fill sizes="200px" className="object-cover" />
-                      <span className="intel-strip intel-strip--suggestions" aria-hidden />
-                      <span className="absolute bottom-1 left-1 bg-paper/90 text-ink text-[9px] uppercase tracking-wide px-1.5 py-0.5">
+                      <span className="absolute bottom-1 left-1 bg-black/50 backdrop-blur-md text-fg text-[9px] uppercase tracking-wide px-1.5 py-0.5">
                         {getCategoryLabel(s.category)}
                       </span>
                     </div>
-                    <p className="font-serif italic text-xs text-gray-600 leading-5">{s.explanation}</p>
+                    <p className="italic text-xs text-fg-muted leading-5">{s.explanation}</p>
                   </div>
                 ))}
               </div>
 
               {missing.length > 0 && (
-                <p className="text-xs text-gray-500 mb-3">
+                <p className="text-xs text-fg-muted mb-3">
                   Ayrıca dolabına {missing.join(", ").toLowerCase()} eklersen daha fazla seçenek görürsün.
                 </p>
               )}
 
-              {error && <p className="text-sm text-red-600 dark:text-red-400 mb-3">{error}</p>}
+              {error && <p className="text-sm text-danger mb-3">{error}</p>}
               {saved && (
-                <p className="text-sm text-green-700 dark:text-green-400 mb-3">Kombinlerim'e eklendi.</p>
+                <p className="text-sm text-success dark:text-success mb-3">Kombinlerim'e eklendi.</p>
               )}
 
               <button
                 type="button"
                 onClick={handleSave}
                 disabled={busy}
-                className="intel-btn--suggestions btn-primary"
+                className="btn-primary"
               >
                 {busy ? "Kaydediliyor..." : "Bu Kombinasyonu Kaydet"}
               </button>
@@ -272,19 +270,19 @@ export default function RecommendationsSection({ user }: { user: User }) {
   if (wardrobeItems === null) return null;
 
   return (
-    <section className="border border-neutral-200 bg-surface p-6 md:p-8">
-      <div className="intel-header intel-header--suggestions mb-6">
+    <section className="border border-white/6 bg-white/4 p-6 md:p-8">
+      <div className="mb-6">
         <p className="section-label mb-2">Kişisel</p>
-        <h2 className="font-serif italic text-3xl text-ink">Öneriler</h2>
+        <h2 className="italic text-3xl text-fg">Öneriler</h2>
       </div>
 
       {wardrobeItems.length === 0 ? (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-fg-muted">
           Öneri görebilmek için önce Dolabım'a birkaç parça ekle.
         </p>
       ) : (
         <>
-          <div className="flex gap-6 border-b border-neutral-200 mb-6">
+          <div className="flex gap-6 border-b border-white/6 mb-6">
             {(
               [
                 { value: "scratch", label: "Sıfırdan Kombin Oluştur" },
@@ -297,8 +295,8 @@ export default function RecommendationsSection({ user }: { user: User }) {
                 onClick={() => setTab(t.value)}
                 className={`pb-3 -mb-px border-b-2 text-sm font-medium transition-colors ${
                   tab === t.value
-                    ? "border-accent text-ink"
-                    : "border-transparent text-gray-500 hover:text-accent"
+                    ? "border-primary text-fg"
+                    : "border-transparent text-fg-muted hover:text-primary"
                 }`}
               >
                 {t.label}

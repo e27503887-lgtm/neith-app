@@ -71,14 +71,14 @@ export default function MyPostsPage() {
   const totalLikes = posts.reduce((sum, p) => sum + p.like_count, 0);
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16">
+    <main className="min-h-screen bg-canvas pt-24 pb-16">
       <div className="max-w-xl mx-auto">
-        <div className="flex items-end justify-between gap-4 border-b border-neutral-200 px-4 pb-6 mb-2">
+        <div className="flex items-end justify-between gap-4 border-b border-white/6 px-4 pb-6 mb-2">
           <div>
             <p className="section-label">Gönderilerim</p>
-            <h1 className="mt-2 font-serif text-3xl tracking-tight text-ink">Paylaşım Arşivin</h1>
+            <h1 className="mt-3 text-h2">Paylaşım Arşivin</h1>
             {!loading && (
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-fg-muted">
                 {posts.length} gönderi · toplam {totalLikes} beğeni
               </p>
             )}
@@ -96,7 +96,7 @@ export default function MyPostsPage() {
           </div>
         ) : posts.length === 0 ? (
           <div className="flex flex-col items-center text-center py-20 gap-4 px-4">
-            <p className="text-gray-500">Henüz gönderi paylaşmadın.</p>
+            <p className="text-fg-muted">Henüz gönderi paylaşmadın.</p>
             <button type="button" onClick={openComposePost} className="btn-primary">
               İlk Gönderini Paylaş
             </button>

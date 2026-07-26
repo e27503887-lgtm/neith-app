@@ -98,8 +98,8 @@ export default function OccasionStep({
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h2 className="font-serif text-2xl text-ink mb-1">Nereye gidiyorsun?</h2>
-        <p className="text-sm text-gray-500">Etkinliği seç, gerisini bana bırak.</p>
+        <h2 className="text-2xl text-fg mb-1">Nereye gidiyorsun?</h2>
+        <p className="text-sm text-fg-muted">Etkinliği seç, gerisini bana bırak.</p>
       </div>
 
       {/* Etkinlik pill grid */}
@@ -111,10 +111,10 @@ export default function OccasionStep({
               key={o.key}
               type="button"
               onClick={() => setOccasionKey(selected ? null : o.key)}
-              className={`px-3 py-3 border text-sm text-center transition-colors duration-300 ${
+              className={`px-3 py-3 border text-sm text-center transition-colors duration-150 ${
                 selected
-                  ? "bg-primary text-dark border-primary"
-                  : "border-dark-3 text-gray-300 hover:border-primary hover:text-ink"
+                  ? "bg-primary text-primary-ink border-primary"
+                  : "border-white/12 text-fg-subtle hover:border-primary hover:text-fg"
               }`}
             >
               {o.label}
@@ -127,18 +127,18 @@ export default function OccasionStep({
         value={freeText}
         onChange={(e) => setFreeText(e.target.value)}
         placeholder="Ya da kendi kelimenle anlat (örn. bahçe partisi)"
-        className="w-full bg-dark-2 border border-dark-3 rounded-md px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-primary transition-colors"
+        className="w-full bg-white/4 border border-white/12 rounded-md px-3 py-2.5 text-sm text-fg focus:outline-none focus:border-primary transition-colors"
       />
 
       {/* Tarih + hava */}
       <div className="flex flex-wrap items-center gap-4">
         <div>
-          <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Tarih</label>
+          <label className="block text-xs uppercase tracking-wide text-fg-muted mb-1.5">Tarih</label>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="bg-dark-2 border border-dark-3 rounded-md px-3 py-2 text-sm text-ink focus:outline-none focus:border-primary transition-colors"
+            className="bg-white/4 border border-white/12 rounded-md px-3 py-2 text-sm text-fg focus:outline-none focus:border-primary transition-colors"
           />
         </div>
         <div className="pt-5">
@@ -150,7 +150,7 @@ export default function OccasionStep({
       {weather?.needs_city && (
         <div className="flex items-end gap-2">
           <div className="flex-1">
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">
+            <label className="block text-xs uppercase tracking-wide text-fg-muted mb-1.5">
               Şehrini gir (hava için)
             </label>
             <input
@@ -158,13 +158,13 @@ export default function OccasionStep({
               value={cityInput}
               onChange={(e) => setCityInput(e.target.value)}
               placeholder="örn. Ankara"
-              className="w-full bg-dark-2 border border-dark-3 rounded-md px-3 py-2 text-sm text-ink focus:outline-none focus:border-primary transition-colors"
+              className="w-full bg-white/4 border border-white/12 rounded-md px-3 py-2 text-sm text-fg focus:outline-none focus:border-primary transition-colors"
             />
           </div>
           <button
             type="button"
             onClick={saveCity}
-            className="border border-primary text-primary text-xs uppercase tracking-wide px-3 py-2 hover:bg-primary hover:text-dark transition-colors"
+            className="border border-primary text-primary text-xs uppercase tracking-wide px-3 py-2 hover:bg-primary hover:text-primary-ink transition-colors"
           >
             Kaydet
           </button>
@@ -174,7 +174,7 @@ export default function OccasionStep({
       {/* Bütçe */}
       <div>
         <div className="flex items-center justify-between mb-1.5">
-          <label className="text-xs uppercase tracking-wide text-gray-500">Bütçe</label>
+          <label className="text-xs uppercase tracking-wide text-fg-muted">Bütçe</label>
           <span className="text-xs text-primary">
             {budget > 0 ? `${budget.toLocaleString("tr-TR")} TL'ye kadar` : "Dolabımdakilerle"}
           </span>
@@ -195,10 +195,10 @@ export default function OccasionStep({
         type="button"
         onClick={() => setModestOnly((v) => !v)}
         aria-pressed={modestOnly}
-        className={`self-start text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-300 ${
+        className={`self-start text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
           modestOnly
-            ? "bg-primary text-dark border-primary"
-            : "border-dark-3 text-gray-400 hover:border-primary hover:text-ink"
+            ? "bg-primary text-primary-ink border-primary"
+            : "border-white/12 text-fg-subtle hover:border-primary hover:text-fg"
         }`}
       >
         Kapalı giyim önceliğim
