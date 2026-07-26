@@ -94,7 +94,7 @@ export default function PostMenu({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-20 mt-1 w-36 bg-surface border border-neutral-200 rounded-lg shadow-lg overflow-hidden">
+        <div className="absolute right-0 top-full z-20 mt-1 w-36 border border-white/6 bg-white/4 rounded-lg shadow-lg overflow-hidden">
           <button
             type="button"
             onClick={handleDelete}

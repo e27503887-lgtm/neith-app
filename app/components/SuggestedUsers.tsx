@@ -177,9 +177,9 @@ export default function SuggestedUsers({
     return (
       <div
         key={user.id}
-        className={`flex items-center gap-3 transition-opacity duration-300 ${
+        className={`flex items-center gap-3 transition-opacity duration-200 ease-in-out ${
           fading ? "opacity-0" : "opacity-100"
-        } ${variant === "mobile" ? "shrink-0 w-[70vw] sm:w-56 snap-start bg-surface border border-neutral-200 p-3" : ""}`}
+        } ${variant === "mobile" ? "shrink-0 w-[70vw] sm:w-56 snap-start border border-white/6 bg-white/4 p-3" : ""}`}
       >
         <Link href={`/profile/${user.username}`} className="shrink-0">
           {user.avatar_url ? (
@@ -218,7 +218,7 @@ export default function SuggestedUsers({
           <Link
             href="/login"
             title="Takip etmek için giriş yap"
-            className="text-[11px] uppercase tracking-wide font-medium border border-primary text-ink px-3 py-1 hover:bg-primary hover:text-dark transition-colors duration-300 shrink-0"
+            className="text-[11px] uppercase tracking-wide font-medium border border-primary text-ink px-3 py-1 hover:bg-primary hover:text-dark transition-colors duration-150 shrink-0"
           >
             Takip Et
           </Link>
@@ -246,7 +246,7 @@ export default function SuggestedUsers({
   }
 
   return (
-    <div className="bg-surface border border-neutral-200 p-4">
+    <div className="border border-white/6 bg-white/4 p-4">
       {twinPromoProfile && (
         <Link
           href="/twins"

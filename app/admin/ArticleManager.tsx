@@ -216,9 +216,9 @@ export default function ArticleManager() {
 
   if (form) {
     return (
-      <div className="border border-neutral-200 p-6">
+      <div className="border border-white/6 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="font-serif text-xl text-ink">
+          <h2 className="text-xl text-ink">
             {form.id === null ? "Yeni Makale" : "Makaleyi Düzenle"}
           </h2>
           <button
@@ -236,27 +236,27 @@ export default function ArticleManager() {
             value={form.title}
             onChange={(e) => handleTitleChange(e.target.value)}
             placeholder="Başlık"
-            className="w-full p-3 border border-neutral-200 text-sm focus:outline-none focus:border-primary transition-colors"
+            className="w-full p-3 border border-white/6 text-sm focus:outline-none focus:border-primary transition-colors"
           />
           <input
             value={form.slug}
             onChange={(e) => handleSlugChange(e.target.value)}
             placeholder="slug"
-            className="w-full p-3 border border-neutral-200 text-sm font-mono focus:outline-none focus:border-primary transition-colors"
+            className="w-full p-3 border border-white/6 text-sm font-mono focus:outline-none focus:border-primary transition-colors"
           />
           <textarea
             value={form.excerpt}
             onChange={(e) => setForm((prev) => (prev ? { ...prev, excerpt: e.target.value } : prev))}
             placeholder="Özet"
             rows={2}
-            className="w-full p-3 border border-neutral-200 text-sm resize-none focus:outline-none focus:border-primary transition-colors"
+            className="w-full p-3 border border-white/6 text-sm resize-none focus:outline-none focus:border-primary transition-colors"
           />
           <textarea
             value={form.content}
             onChange={(e) => setForm((prev) => (prev ? { ...prev, content: e.target.value } : prev))}
             placeholder="İçerik"
             rows={10}
-            className="w-full p-3 border border-neutral-200 text-sm resize-none focus:outline-none focus:border-primary transition-colors"
+            className="w-full p-3 border border-white/6 text-sm resize-none focus:outline-none focus:border-primary transition-colors"
           />
 
           <div>
@@ -264,7 +264,7 @@ export default function ArticleManager() {
             <select
               value={form.category}
               onChange={(e) => setForm((prev) => (prev ? { ...prev, category: e.target.value } : prev))}
-              className="border border-neutral-200 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+              className="border border-white/6 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
             >
               {ARTICLE_CATEGORIES.map((c) => (
                 <option key={c.value} value={c.value}>
@@ -321,7 +321,7 @@ export default function ArticleManager() {
       {loading ? (
         <p className="text-sm text-gray-500">Yükleniyor...</p>
       ) : (
-        <div className="border border-neutral-200 divide-y divide-neutral-200">
+        <div className="border border-white/6 divide-y divide-white/6">
           {articles.length === 0 && <p className="p-6 text-sm text-gray-500">Henüz makale yok.</p>}
           {articles.map((article) => (
             <div key={article.id} className="flex items-center gap-4 p-3">

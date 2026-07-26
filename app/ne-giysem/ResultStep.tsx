@@ -59,7 +59,7 @@ export default function ResultStep({
         </p>
       )}
       <div className="flex items-center justify-between">
-        <h2 className="font-serif text-2xl text-ink">Senin için 3 kombin</h2>
+        <h2 className="text-2xl text-ink">Senin için 3 kombin</h2>
         <button
           type="button"
           onClick={onRegenerate}
@@ -140,7 +140,7 @@ function OutfitCard({
   }
 
   return (
-    <article className="snap-start shrink-0 w-[85vw] max-w-sm bg-surface border border-neutral-200 flex flex-col">
+    <article className="snap-start shrink-0 w-[85vw] max-w-sm border border-white/6 bg-white/4 flex flex-col">
       <div className="p-4 flex flex-col gap-3">
         {outfit.weather_note_tr && (
           <p className="text-xs text-primary">☂ {outfit.weather_note_tr}</p>
@@ -150,7 +150,7 @@ function OutfitCard({
         <div className="flex flex-col gap-3">
           {outfit.items.map((it) => (
             <div key={`${it.source}:${it.id}`} className="flex items-center gap-3">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden border border-neutral-200 bg-dark-2">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden border border-white/6 bg-dark-2">
                 {it.image_url ? (
                   <Image src={it.image_url} alt={it.title} fill sizes="64px" className="object-cover" />
                 ) : null}
@@ -165,7 +165,7 @@ function OutfitCard({
                 ) : (
                   <div className="mt-1 flex items-center gap-2">
                     {it.price != null && (
-                      <span className="text-sm font-semibold text-accent-yellow">
+                      <span className="text-sm font-semibold text-fg">
                         {it.price.toLocaleString("tr-TR")} ₺
                       </span>
                     )}
@@ -192,7 +192,7 @@ function OutfitCard({
         <p className="text-xs text-gray-600 leading-relaxed">{outfit.reasoning_tr}</p>
       </div>
 
-      <div className="mt-auto flex flex-col gap-2 border-t border-neutral-200 p-4">
+      <div className="mt-auto flex flex-col gap-2 border-t border-white/6 p-4">
         {marketItems.length > 0 && (
           <button
             type="button"

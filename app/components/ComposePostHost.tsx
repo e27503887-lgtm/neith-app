@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { COMPOSE_POST_OPEN_EVENT } from "../utils/composeEvents";
 
-// Modal kodu (framer-motion dahil) ilk "Gönderi Paylaş" tetiklenene kadar
+// Modal kodu ilk "Gönderi Paylaş" tetiklenene kadar
 // yüklenmez. İlk olayda chunk çekilir ve modal açık olarak mount edilir;
 // sonraki açılışları modalın kendi dinleyicisi karşılar.
 const ComposePostModal = dynamic(() => import("./ComposePostModal"), { ssr: false });

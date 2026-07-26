@@ -26,7 +26,7 @@ export default function AIStylist({ productName }: { productName: string }) {
   const [tips] = useState(() => buildStyleTips(productName));
 
   return (
-    <div className="mt-2 border border-neutral-200 bg-surface p-3">
+    <div className="mt-2 border border-white/6 bg-surface p-3">
       <button
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gray-600 hover:text-accent transition-colors"
@@ -43,7 +43,7 @@ export default function AIStylist({ productName }: { productName: string }) {
           <ul className="space-y-2">
             {tips.map((tip, i) => (
               <li key={i} className="text-xs text-gray-700 leading-5 flex gap-2">
-                <span className="font-serif text-ink shrink-0">{i + 1}.</span>
+                <span className="text-ink shrink-0">{i + 1}.</span>
                 <span>{tip}</span>
               </li>
             ))}

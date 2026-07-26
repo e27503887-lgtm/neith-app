@@ -25,15 +25,15 @@ export default function SlitInput({
 
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-2">Yırtmaç</p>
+      <p className="text-sm font-medium text-fg-body mb-2">Yırtmaç</p>
       <button
         type="button"
         onClick={toggle}
         aria-pressed={exists}
-        className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+        className={`inline-flex min-h-11 items-center rounded-xl border px-3.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-150 ease-in-out ${
           exists
-            ? "bg-primary text-dark border-primary"
-            : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+            ? "border-primary bg-primary text-primary-ink"
+            : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
         }`}
       >
         Yırtmaç var
@@ -46,7 +46,7 @@ export default function SlitInput({
             onChange={(e) =>
               patch({ position: e.target.value === "" ? null : (e.target.value as SlitPosition) })
             }
-            className="flex-1 p-2 border border-neutral-300 rounded-md bg-surface text-sm"
+            className="flex-1 min-h-11 rounded-xl border border-white/8 bg-white/4 p-2 text-sm"
           >
             <option value="">Konum</option>
             {SLIT_POSITION_OPTIONS.map((option) => (
@@ -65,9 +65,9 @@ export default function SlitInput({
                 patch({ depth_cm: e.target.value === "" ? null : Number(e.target.value) })
               }
               placeholder="Derinlik"
-              className="w-full p-2 pr-8 border border-neutral-300 rounded-md text-sm"
+              className="w-full min-h-11 rounded-xl border border-white/8 p-2 pr-8 text-sm"
             />
-            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-500">
+            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-fg-muted">
               cm
             </span>
           </div>

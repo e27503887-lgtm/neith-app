@@ -58,7 +58,7 @@ export default function ProfileReviews({ userId }: { userId: string }) {
   const average = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length;
 
   return (
-    <section className="border border-neutral-200 bg-surface p-6">
+    <section className="border border-white/6 bg-surface p-6">
       <div className="flex items-baseline justify-between gap-4 mb-4">
         <h2 className="section-label">Değerlendirmeler</h2>
         <p className="text-sm text-ink">
@@ -73,7 +73,7 @@ export default function ProfileReviews({ userId }: { userId: string }) {
         </p>
       </div>
 
-      <ul className="divide-y divide-neutral-200">
+      <ul className="divide-y divide-white/6">
         {reviews.map((review, index) => (
           <li key={index} className="py-3">
             <div className="flex items-center justify-between gap-3">
@@ -96,7 +96,7 @@ export default function ProfileReviews({ userId }: { userId: string }) {
               </span>
             </div>
             {review.comment && (
-              <p className="font-serif italic text-sm text-gray-600 mt-1.5">“{review.comment}”</p>
+              <p className="italic text-sm text-gray-600 mt-1.5">“{review.comment}”</p>
             )}
           </li>
         ))}

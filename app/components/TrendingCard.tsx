@@ -23,10 +23,10 @@ export default function TrendingCard({ item }: { item: TrendingItem }) {
   const href = item.kind === "product" ? `/product/${item.id}` : `/outfit/${item.id}`;
 
   return (
-    <Link href={href} className="card-hover block bg-surface border border-neutral-200 overflow-hidden">
+    <Link href={href} className="block overflow-hidden rounded-2xl border border-white/6 bg-white/4 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6">
       <div className="relative w-full aspect-[3/4] overflow-hidden">
         {item.kind === "outfit" && (
-          <span className="absolute top-2 left-2 z-10 bg-paper/90 text-ink text-xs uppercase tracking-wide font-medium px-2 py-1">
+          <span className="absolute left-2.5 top-2.5 z-10 rounded-lg border border-white/10 bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-fg backdrop-blur-md">
             Kombin
           </span>
         )}
@@ -39,13 +39,13 @@ export default function TrendingCard({ item }: { item: TrendingItem }) {
           alt={item.title}
           fill
           sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 192px"
-          className="object-cover transition-transform duration-500 ease-out hover:scale-105"
+          className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out hover:brightness-100"
         />
       </div>
       <div className="p-3">
         <h2 className="text-sm truncate">{item.title}</h2>
         {item.kind === "product" && (
-          <p className="font-semibold text-lg text-accent-yellow mt-0.5">
+          <p className="mt-0.5 text-lg font-semibold tracking-[-0.02em] text-fg">
             {item.price.toLocaleString("tr-TR")} ₺
           </p>
         )}

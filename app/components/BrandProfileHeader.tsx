@@ -59,7 +59,7 @@ export default function BrandProfileHeader({
       </div>
       <div className="pb-2 md:pb-3 min-w-0">
         <div className="flex items-center gap-2">
-          <h1 className="font-serif text-2xl md:text-4xl text-white tracking-tight truncate drop-shadow-sm">
+          <h1 className="text-2xl md:text-4xl text-white tracking-tight truncate">
             {username}
           </h1>
           <span className="bg-paper rounded-full p-0.5 flex items-center justify-center shrink-0">
@@ -92,7 +92,7 @@ export default function BrandProfileHeader({
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 md:px-10 pt-10 md:pt-12 pb-6 border-b border-neutral-200">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 pt-10 md:pt-12 pb-6 border-b border-white/6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-sm text-gray-600 leading-6">

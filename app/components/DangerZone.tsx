@@ -73,7 +73,7 @@ export default function DangerZone({ username }: { username: string }) {
   }
 
   return (
-    <section className="mt-10 border-t border-neutral-200 pt-6">
+    <section className="mt-10 border-t border-white/6 pt-6">
       <p className="text-xs uppercase tracking-[0.2em] text-accent mb-3">Tehlikeli Bölge</p>
 
       {enabled === false ? (

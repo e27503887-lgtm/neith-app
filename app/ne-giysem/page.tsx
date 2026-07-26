@@ -74,11 +74,11 @@ export default function NeGiysemPage() {
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
           <p className="text-xs uppercase tracking-[0.24em] text-neutral-500 mb-2">Neith Stil</p>
-          <h1 className="font-serif text-4xl tracking-tight text-ink">Ne Giysem?</h1>
+          <h1 className="text-4xl tracking-tight text-ink">Ne Giysem?</h1>
         </div>
 
         {error === "rate_limit" ? (
-          <div className="bg-surface border border-neutral-200 p-8 text-center flex flex-col items-center gap-4">
+          <div className="border border-white/6 bg-white/4 p-8 text-center flex flex-col items-center gap-4">
             <p className="text-ink">Bugünlük stil hakkın doldu, yarın devam ✨</p>
             <Link href="/outfits" className="btn-primary">
               Kombinlere göz at
@@ -122,7 +122,7 @@ function LoadingState() {
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className="shrink-0 w-[85vw] max-w-sm h-96 bg-dark-2 border border-dark-3 animate-pulse"
+            className="shrink-0 w-[85vw] max-w-sm h-96 bg-dark-2 border border-dark-3 motion-safe:animate-pulse"
           />
         ))}
       </div>

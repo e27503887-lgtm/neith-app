@@ -133,20 +133,20 @@ export default function ConversationPage({ params }: Props) {
 
   if (notFound) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6 flex items-center justify-center">
-        <p className="text-gray-500">Sohbet bulunamadı.</p>
+      <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24 flex items-center justify-center">
+        <p className="text-fg-muted">Sohbet bulunamadı.</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-6 px-6 flex flex-col">
-      <div className="max-w-lg mx-auto w-full flex-1 flex flex-col bg-surface border border-neutral-200 rounded-xl overflow-hidden">
-        <div className="border-b border-neutral-200 p-4 flex items-center gap-3">
+    <main className="min-h-screen bg-canvas pt-24 pb-6 px-6 flex flex-col">
+      <div className="max-w-lg mx-auto w-full flex-1 flex flex-col border border-white/6 bg-white/4 rounded-xl overflow-hidden">
+        <div className="border-b border-white/6 p-4 flex items-center gap-3">
           <Link
             href="/messages"
             aria-label="Mesajlara dön"
-            className="text-gray-500 hover:text-ink transition-colors shrink-0"
+            className="text-fg-muted hover:text-fg transition-colors shrink-0"
           >
             <ArrowLeft size={20} strokeWidth={1.5} />
           </Link>
@@ -165,7 +165,7 @@ export default function ConversationPage({ params }: Props) {
               <div
                 key={m.id}
                 className={`max-w-[75%] px-4 py-2 rounded-2xl text-sm ${
-                  isOwn ? "bg-primary text-dark self-end" : "bg-gray-100 text-ink self-start"
+                  isOwn ? "bg-primary text-dark self-end" : "bg-gray-100 text-fg self-start"
                 }`}
               >
                 {m.content}
@@ -175,7 +175,7 @@ export default function ConversationPage({ params }: Props) {
           <div ref={bottomRef} />
         </div>
 
-        <form onSubmit={handleSend} className="border-t border-neutral-200 p-3 flex gap-2">
+        <form onSubmit={handleSend} className="border-t border-white/6 p-3 flex gap-2">
           <input
             value={draft}
             onChange={(e) => setDraft(e.target.value)}

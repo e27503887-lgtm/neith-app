@@ -25,7 +25,7 @@ import {
 type WardrobeItem = { id: string; label: string | null; category: string | null };
 
 const inputCls =
-  "w-full border border-neutral-300 bg-paper px-3 py-2 text-sm text-ink rounded-lg focus:border-primary outline-none";
+  "w-full min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm text-fg transition-colors duration-150 focus:border-primary outline-none";
 const labelCls = "block text-sm font-medium text-gray-700 mb-1";
 
 export default function BodyPassportPage() {
@@ -158,9 +158,9 @@ export default function BodyPassportPage() {
   if (checkingAuth) return null;
 
   return (
-    <main className="min-h-screen bg-paper pt-24 px-6 pb-24">
+    <main className="min-h-screen bg-canvas px-4 pb-24 pt-20 md:px-6 md:pt-24">
       <div className="max-w-lg mx-auto">
-        <h1 className="font-serif text-2xl text-ink mb-1">Beden Pasaportum</h1>
+        <h1 className="text-2xl text-ink mb-1">Beden Pasaportum</h1>
         <p className="text-sm text-gray-500 mb-4">
           Bu bilgiler <b>yalnızca sana beden önerisi</b> yapmak için kullanılır,
           profilinde kimseye gösterilmez. İstediğin adımı atlayabilirsin.
@@ -270,7 +270,7 @@ export default function BodyPassportPage() {
                     className={`px-4 py-2 text-sm rounded-full border transition-colors ${
                       p.fit_preference === opt.value
                         ? "border-primary bg-primary text-dark"
-                        : "border-neutral-300 text-gray-600 hover:border-primary"
+                        : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                     }`}
                   >
                     {opt.label}
@@ -296,7 +296,7 @@ export default function BodyPassportPage() {
                 {refs.map((r, i) => (
                   <li
                     key={i}
-                    className="flex items-center justify-between border border-neutral-200 rounded-lg px-3 py-2 text-sm"
+                    className="flex items-center justify-between border border-white/6 rounded-lg px-3 py-2 text-sm"
                   >
                     <span>
                       <b>{r.brand}</b> · {CATEGORIES.find((c) => c.value === r.category)?.label ?? r.category} · {r.size} ·{" "}
@@ -329,7 +329,7 @@ export default function BodyPassportPage() {
                         onClick={() =>
                           setDraft((d) => ({ ...d, category: w.category as string }))
                         }
-                        className="px-3 py-1 text-xs rounded-full border border-neutral-300 text-gray-600 hover:border-primary"
+                        className="inline-flex min-h-11 items-center rounded-xl border border-white/8 px-3 text-xs text-fg-muted transition-colors duration-150 ease-in-out hover:border-white/12 hover:text-fg"
                       >
                         {w.label || CATEGORIES.find((c) => c.value === w.category)?.label}
                       </button>
@@ -340,7 +340,7 @@ export default function BodyPassportPage() {
 
             {/* Taslak ekleme formu */}
             {canAddRef ? (
-              <div className="border border-dashed border-neutral-300 rounded-xl p-4 space-y-3">
+              <div className="border border-dashed border-white/10 rounded-xl p-4 space-y-3">
                 <div>
                   <label className={labelCls}>Marka</label>
                   <input
@@ -392,7 +392,7 @@ export default function BodyPassportPage() {
                         className={`flex-1 px-3 py-2 text-sm rounded-lg border transition-colors ${
                           draft.verdict === v.value
                             ? "border-primary bg-primary text-dark"
-                            : "border-neutral-300 text-gray-600 hover:border-primary"
+                            : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                         }`}
                       >
                         {v.label}
@@ -449,7 +449,7 @@ export default function BodyPassportPage() {
         </div>
 
         {/* Gizlilik + Verilerimi sil */}
-        <div className="mt-12 pt-6 border-t border-neutral-200">
+        <div className="mt-12 pt-6 border-t border-white/6">
           <button
             type="button"
             onClick={handleDelete}

@@ -33,7 +33,7 @@ export default function PhotoTipCard() {
   if (!visible) return null;
 
   return (
-    <div className="relative border border-neutral-200 bg-neutral-50 px-4 py-3 pr-9">
+    <div className="relative border border-white/6 bg-neutral-50 px-4 py-3 pr-9">
       <p className="text-xs text-gray-600 leading-5">
         <span className="mr-1">📸</span>
         <span className="font-medium text-ink">İpucu:</span> Ayna karşısında, üzerinde çekilen

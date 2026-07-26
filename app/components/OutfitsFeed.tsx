@@ -230,7 +230,7 @@ export default function OutfitsFeed({ outfits }: { outfits: FeedOutfit[] }) {
         <button
           type="button"
           onClick={() => setFilters({ style: null, era: null, buyable: false })}
-          className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+          className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
             !anyFilter
               ? "bg-primary text-dark border-primary"
               : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
@@ -244,7 +244,7 @@ export default function OutfitsFeed({ outfits }: { outfits: FeedOutfit[] }) {
             type="button"
             onClick={chip.onToggle}
             aria-pressed={chip.selected}
-            className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+            className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
               chip.selected
                 ? "bg-primary text-dark border-primary"
                 : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
@@ -267,16 +267,16 @@ export default function OutfitsFeed({ outfits }: { outfits: FeedOutfit[] }) {
           {renderGrid(visible, true)}
           {hasMore && (
             <div ref={sentinelRef} className="flex justify-center py-8" aria-hidden>
-              <span className="h-5 w-5 rounded-full border border-neutral-300 border-t-accent animate-spin" />
+              <span role="status" className="h-5 w-5 animate-spin rounded-full border border-white/12 border-t-primary"><span className="sr-only">Yükleniyor</span></span>
             </div>
           )}
         </>
       )}
 
       {similar.length > 0 && (
-        <section className="mt-12 border-t border-neutral-200 pt-8">
+        <section className="mt-12 border-t border-white/6 pt-8">
           <p className="section-label mb-2">Keşfetmeye Devam Et</p>
-          <h2 className="font-serif italic text-2xl text-ink mb-6">Bu stile benzer kombinler</h2>
+          <h2 className="italic text-2xl text-ink mb-6">Bu stile benzer kombinler</h2>
           {renderGrid(similar)}
         </section>
       )}

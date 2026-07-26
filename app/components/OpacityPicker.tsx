@@ -13,7 +13,7 @@ export default function OpacityPicker({
 }) {
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-2">Opaklık</p>
+      <p className="text-sm font-medium text-fg-body mb-2">Opaklık</p>
       <div className="flex items-center gap-3">
         {SCORES.map((score) => {
           const selected = value === score;
@@ -23,18 +23,18 @@ export default function OpacityPicker({
               type="button"
               aria-label={`Opaklık ${score}/5`}
               onClick={() => onChange(selected ? null : score)}
-              className={`w-7 h-7 rounded-full border transition-colors duration-300 ${
+              className={`w-7 h-7 rounded-full border transition-colors duration-150 ${
                 selected
                   ? "bg-primary border-primary"
-                  : "border-neutral-300 hover:border-primary"
+                  : "border-white/8 hover:border-white/12"
               }`}
             />
           );
         })}
       </div>
       <div className="flex justify-between mt-1.5">
-        <span className="text-[10px] text-gray-500">{OPACITY_MIN_LABEL}</span>
-        <span className="text-[10px] text-gray-500">{OPACITY_MAX_LABEL}</span>
+        <span className="text-[10px] text-fg-muted">{OPACITY_MIN_LABEL}</span>
+        <span className="text-[10px] text-fg-muted">{OPACITY_MAX_LABEL}</span>
       </div>
     </div>
   );

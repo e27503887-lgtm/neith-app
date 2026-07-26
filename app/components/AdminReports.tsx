@@ -117,7 +117,7 @@ export default function AdminReports() {
   );
 
   return (
-    <div className="border border-neutral-200 divide-y divide-neutral-200">
+    <div className="border border-white/6 divide-y divide-white/6">
       {sorted.map((report) => {
         const href = targetHref(report, usernameById);
         return (

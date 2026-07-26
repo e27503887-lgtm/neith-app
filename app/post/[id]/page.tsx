@@ -47,7 +47,7 @@ export default async function PostDetailPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-paper pt-24 pb-12 px-4 md:px-6">
-      <div className="max-w-2xl mx-auto border-b border-neutral-200 pb-4">
+      <div className="max-w-2xl mx-auto border-b border-white/6 pb-4">
         <div className="flex items-start gap-3">
           <Link href={`/profile/${username}`} className="shrink-0">
             {owner?.avatar_url ? (
@@ -56,10 +56,10 @@ export default async function PostDetailPage({ params }: Props) {
                 alt={username}
                 width={40}
                 height={40}
-                className="w-10 h-10 rounded-full object-cover border border-neutral-200"
+                className="w-10 h-10 rounded-full object-cover border border-white/6"
               />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-gray-200 border border-neutral-200 flex items-center justify-center text-sm font-semibold text-gray-600">
+              <div className="w-10 h-10 rounded-full bg-gray-200 border border-white/6 flex items-center justify-center text-sm font-semibold text-gray-600">
                 {username?.[0]?.toUpperCase()}
               </div>
             )}

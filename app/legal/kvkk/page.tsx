@@ -11,7 +11,7 @@ export default function KvkkPage() {
     <main className="min-h-screen bg-paper pt-24 pb-20 px-6">
       <article className="max-w-2xl mx-auto">
         <p className="section-label mb-3">Yasal</p>
-        <h1 className="font-serif italic text-4xl text-ink mb-2">KVKK Aydınlatma Metni</h1>
+        <h1 className="italic text-4xl text-ink mb-2">KVKK Aydınlatma Metni</h1>
         <p className="text-sm text-gray-500 mb-12">
           Bu sayfa 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında bilgilendirme
           amacıyla hazırlanmış bir taslaktır; hukuki danışmanlık yerine geçmez.
@@ -19,7 +19,7 @@ export default function KvkkPage() {
 
         <div className="prose-legal space-y-10 text-[15px] leading-relaxed text-ink/90">
           <section>
-            <h2 className="font-serif text-2xl text-ink mb-3">1. Hangi verileri topluyoruz?</h2>
+            <h2 className="text-2xl text-ink mb-3">1. Hangi verileri topluyoruz?</h2>
             <p className="mb-3">
               Neith&apos;i kullanırken aşağıdaki kişisel verilerini işleriz:
             </p>
@@ -42,7 +42,7 @@ export default function KvkkPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl text-ink mb-3">2. Verilerin nerede saklandığı</h2>
+            <h2 className="text-2xl text-ink mb-3">2. Verilerin nerede saklandığı</h2>
             <p>
               Verilerin, veritabanı ve kimlik doğrulama altyapısı olarak Supabase, barındırma ve
               sunucu altyapısı olarak da Vercel üzerinde saklanır. Her iki sağlayıcı da endüstri
@@ -51,7 +51,7 @@ export default function KvkkPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl text-ink mb-3">3. Verileri hangi amaçla işliyoruz?</h2>
+            <h2 className="text-2xl text-ink mb-3">3. Verileri hangi amaçla işliyoruz?</h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>Hesap oluşturma ve kimlik doğrulama</li>
               <li>Kombin ve ürün paylaşımı, ikinci el satış ilanlarının yayınlanması</li>
@@ -61,7 +61,7 @@ export default function KvkkPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl text-ink mb-3">4. Yapay zekâ kullanımı hakkında</h2>
+            <h2 className="text-2xl text-ink mb-3">4. Yapay zekâ kullanımı hakkında</h2>
             <p>
               Netlik için belirtmek isteriz: Stil Asistanı ve öneri sistemlerimiz, verilerini bir
               büyük dil modeline (örneğin Anthropic Claude API) göndermez. Öneriler, uygulama
@@ -71,7 +71,7 @@ export default function KvkkPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl text-ink mb-3">5. Haklarınız</h2>
+            <h2 className="text-2xl text-ink mb-3">5. Haklarınız</h2>
             <p className="mb-3">KVKK kapsamında şu haklara sahipsin:</p>
             <ul className="list-disc pl-5 space-y-2">
               <li>Verilerinin işlenip işlenmediğini öğrenme ve erişim talep etme</li>
@@ -89,7 +89,7 @@ export default function KvkkPage() {
           </section>
 
           <section>
-            <h2 className="font-serif text-2xl text-ink mb-3">6. İletişim</h2>
+            <h2 className="text-2xl text-ink mb-3">6. İletişim</h2>
             <p>
               Verilerinle ilgili sorular için hesabına bağlı e-posta adresinden bize
               ulaşabilirsin.

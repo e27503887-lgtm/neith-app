@@ -54,10 +54,10 @@ export default function ResetPasswordPage() {
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-paper px-6">
-      <div className="bg-surface p-8 border border-neutral-200 w-full max-w-sm space-y-4">
+      <div className="bg-surface p-8 border border-white/6 w-full max-w-sm space-y-4">
         <div>
           <p className="section-label mb-2">Hesap Güvenliği</p>
-          <h1 className="font-serif text-2xl text-ink">Yeni Şifre Belirle</h1>
+          <h1 className="text-2xl text-ink">Yeni Şifre Belirle</h1>
         </div>
 
         {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}

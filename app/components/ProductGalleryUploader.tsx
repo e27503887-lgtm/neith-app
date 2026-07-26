@@ -16,7 +16,7 @@ export type GalleryItem = {
 // A very light, rounded card style — a deliberate, scoped exception to the
 // rest of Neith's sharp-corner/no-shadow system (see globals.css), matched
 // to what this specific gallery was asked to look like.
-const CARD_STYLE = "rounded-[14px] shadow-[0_2px_10px_rgba(0,0,0,0.06)]";
+const CARD_STYLE = "rounded-2xl border border-white/6";
 
 export default function ProductGalleryUploader({
   items,
@@ -69,7 +69,7 @@ export default function ProductGalleryUploader({
 
       <div
         onClick={handleClick}
-        className={`${disabled ? "cursor-not-allowed opacity-40" : "cursor-pointer hover:text-ink hover:border-primary"} bg-neutral-50 border border-neutral-200 flex items-center justify-center gap-2 py-6 text-gray-500 transition-colors duration-300 ${CARD_STYLE}`}
+        className={`${disabled ? "cursor-not-allowed opacity-40" : "cursor-pointer hover:text-ink hover:border-primary"} bg-neutral-50 border border-white/6 flex items-center justify-center gap-2 py-6 text-gray-500 transition-colors duration-150 ${CARD_STYLE}`}
       >
         <input
           ref={inputRef}
@@ -95,7 +95,7 @@ export default function ProductGalleryUploader({
             return (
               <div key={item.id} className="flex flex-col gap-1">
                 <div
-                  className={`group relative aspect-square overflow-hidden bg-neutral-50 border border-neutral-200 ${CARD_STYLE}`}
+                  className={`group relative aspect-square overflow-hidden bg-neutral-50 border border-white/6 ${CARD_STYLE}`}
                 >
                   {isVideo ? (
                     <video src={item.previewUrl} className="w-full h-full object-cover" muted />

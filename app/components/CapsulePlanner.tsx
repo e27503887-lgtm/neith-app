@@ -53,9 +53,9 @@ export default function CapsulePlanner({ products }: { products: OwnProduct[] })
   }
 
   return (
-    <section className="border border-neutral-200 bg-surface p-6 md:p-8">
+    <section className="border border-white/6 bg-surface p-6 md:p-8">
       <p className="section-label mb-2">Kapsül Dolap</p>
-      <h2 className="font-serif italic text-3xl text-ink mb-4">5 Günlük Kombin Takvimi</h2>
+      <h2 className="italic text-3xl text-ink mb-4">5 Günlük Kombin Takvimi</h2>
 
       {products.length === 0 ? (
         <p className="text-sm text-gray-500">
@@ -91,10 +91,10 @@ export default function CapsulePlanner({ products }: { products: OwnProduct[] })
 
           {plan && (
             <div>
-              <div className="divide-y divide-neutral-200 border-t border-neutral-200">
+              <div className="divide-y divide-white/6 border-t border-white/6">
                 {plan.map((d) => (
                   <div key={d.day} className="flex items-baseline gap-5 py-4">
-                    <span className="font-serif text-2xl text-ink w-28 shrink-0">{d.day}</span>
+                    <span className="text-2xl text-ink w-28 shrink-0">{d.day}</span>
                     <div className="flex-1">
                       <p className="text-[11px] uppercase tracking-[0.2em] text-accent mb-1">
                         {d.tag}

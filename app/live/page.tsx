@@ -133,9 +133,9 @@ export default function LivePage() {
   return (
     <main className="min-h-screen bg-paper pt-24 pb-16">
       <div className="max-w-xl mx-auto px-6">
-        <div className="mb-8 border-b border-neutral-200 pb-6">
+        <div className="mb-8 border-b border-white/6 pb-6">
           <p className="section-label mb-2">Canlı Akış</p>
-          <h1 className="font-serif text-3xl text-ink tracking-tight">Kombin Akışı</h1>
+          <h1 className="text-3xl text-ink tracking-tight">Kombin Akışı</h1>
         </div>
 
         <div className="flex gap-2 overflow-x-auto pb-4 mb-8">
@@ -143,7 +143,7 @@ export default function LivePage() {
             <button
               key={tag}
               onClick={() => setActiveTag(tag)}
-              className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+              className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                 activeTag === tag
                   ? "bg-primary text-dark border-primary"
                   : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
@@ -209,13 +209,13 @@ export default function LivePage() {
 
                   {/* Comment drawer — overlays the image only, never the full page. */}
                   <div
-                    className={`absolute inset-x-0 bottom-0 z-10 bg-paper border-t border-neutral-200 shadow-[0_-4px_24px_rgba(0,0,0,0.14)] transition-transform duration-300 ease-out ${
+                    className={`absolute inset-x-0 bottom-0 z-10 bg-paper border-t border-white/6 motion-safe:transition-transform motion-safe:duration-200 ease-in-out ${
                       openCommentsFor === outfit.id ? "translate-y-0" : "translate-y-full"
                     }`}
                     style={{ height: "72%" }}
                   >
-                    <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200">
-                      <span className="font-serif text-lg text-ink">Yorumlar</span>
+                    <div className="flex items-center justify-between px-4 py-3 border-b border-white/6">
+                      <span className="text-lg text-ink">Yorumlar</span>
                       <button
                         onClick={() => setOpenCommentsFor(null)}
                         className="text-gray-500 hover:text-ink transition-colors"

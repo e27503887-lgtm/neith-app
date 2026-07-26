@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { supabase } from "../utils/supabase";
+import PageHeader from "../components/ui/PageHeader";
 import EditorialHub from "../components/EditorialHub";
 import { getArticleCategoryLabel } from "@/lib/articleCategories";
 
@@ -175,21 +176,19 @@ export default async function EditorialPage() {
   ].sort(byDateDesc);
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
       <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
-        <section className="bg-surface border border-neutral-200 rounded-3xl p-8 shadow-sm">
-          <div className="mb-10">
-            <p className="text-xs uppercase tracking-[0.28em] text-gray-500">Moda Dergisi</p>
-            <h1 className="mt-3 text-4xl font-serif tracking-tight text-ink">Neith Editorial Hub</h1>
-            <p className="mt-4 max-w-2xl text-gray-600 leading-7">
-              Moda Haftası özetlerini ve stil rehberini tek bir editoryal merkezde sunuyoruz.
-            </p>
-          </div>
+        <section className="rounded-2xl border border-white/6 bg-white/4 p-6 md:p-8">
+          <PageHeader
+            eyebrow="Moda Dergisi"
+            title="Editoryal"
+            description="Moda Haftası özetlerini ve stil rehberini tek bir editoryal merkezde sunuyoruz."
+          />
 
-          <div className="mb-12">
-            <h2 className="text-xl font-semibold text-ink mb-5">Moda Haftası Özetleri</h2>
+          <section className="mb-12">
+            <h2 className="mb-5 text-h3">Moda Haftası Özetleri</h2>
             {fashionWeekSection.length === 0 ? (
-              <p className="text-sm text-gray-500">Henüz bir özet yayınlanmadı.</p>
+              <p className="text-sm text-fg-muted">Henüz bir özet yayınlanmadı.</p>
             ) : (
               <div className="grid gap-6 sm:grid-cols-2">
                 {fashionWeekSection.map((card) => (
@@ -197,12 +196,12 @@ export default async function EditorialPage() {
                 ))}
               </div>
             )}
-          </div>
+          </section>
 
-          <div>
-            <h2 className="text-xl font-semibold text-ink mb-5">Trend / Stil Kılavuzu</h2>
+          <section>
+            <h2 className="mb-5 text-h3">Trend / Stil Kılavuzu</h2>
             {trendSection.length === 0 ? (
-              <p className="text-sm text-gray-500">Henüz bir içerik yayınlanmadı.</p>
+              <p className="text-sm text-fg-muted">Henüz bir içerik yayınlanmadı.</p>
             ) : (
               <div className="grid gap-6 sm:grid-cols-2">
                 {trendSection.map((card) => (
@@ -210,7 +209,7 @@ export default async function EditorialPage() {
                 ))}
               </div>
             )}
-          </div>
+          </section>
         </section>
 
         <EditorialHub />
@@ -224,7 +223,7 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
     return (
       <Link
         href={`/editorial/${card.slug}`}
-        className="group block rounded-3xl border border-neutral-200 overflow-hidden bg-black/5 hover:shadow-lg transition-shadow"
+        className="group block overflow-hidden rounded-2xl border border-white/6 bg-white/2 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6"
       >
         <div className="relative w-full aspect-[16/9] overflow-hidden bg-neutral-100">
           {card.cover_image_url && (
@@ -232,7 +231,7 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
               src={card.cover_image_url}
               alt={card.title}
               fill
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
             />
           )}
         </div>
@@ -251,9 +250,9 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
     return (
       <Link
         href="/fashion-week"
-        className="group block rounded-3xl border border-neutral-200 overflow-hidden bg-black/5 hover:shadow-lg transition-shadow"
+        className="group block overflow-hidden rounded-2xl border border-white/6 bg-white/2 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6"
       >
-        <div className="grid grid-cols-3 gap-px bg-neutral-200">
+        <div className="grid grid-cols-3 gap-px bg-white/6">
           {[0, 1, 2].map((i) => {
             const outfit = card.outfits[i];
             return (
@@ -263,7 +262,7 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
                     src={outfit.image_url}
                     alt={outfit.title}
                     fill
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                   />
                 )}
               </div>
@@ -282,9 +281,9 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
   return (
     <Link
       href="/popular"
-      className="group block rounded-3xl border border-neutral-200 overflow-hidden bg-black/5 hover:shadow-lg transition-shadow"
+      className="group block overflow-hidden rounded-2xl border border-white/6 bg-white/2 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6"
     >
-      <div className="grid grid-cols-3 gap-px bg-neutral-200">
+      <div className="grid grid-cols-3 gap-px bg-white/6">
         {[0, 1, 2].map((i) => {
           const item = card.items[i];
           return (
@@ -294,7 +293,7 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
                   src={item.image_url}
                   alt={item.title}
                   fill
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                 />
               )}
             </div>

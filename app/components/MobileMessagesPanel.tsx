@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Mail } from "lucide-react";
 import { supabase } from "../utils/supabase";
 import type { User } from "@supabase/supabase-js";
@@ -29,13 +28,11 @@ type OtherUser = {
   avatar_url: string | null;
 };
 
-const SLIDE_TRANSITION = { duration: 0.25, ease: "easeOut" as const };
-
-const slideVariants = {
-  enter: (direction: number) => ({ x: direction > 0 ? "100%" : "-100%" }),
-  center: { x: 0 },
-  exit: (direction: number) => ({ x: direction > 0 ? "-100%" : "100%" }),
-};
+// Liste ve sohbet panoları HER ZAMAN DOM'da durur; geçiş yalnızca bir
+// translate sınıfıyla yapılır. AnimatePresence'a (ve framer-motion'a) gerek
+// kalmaz, üstelik sohbete girip çıkarken liste yeniden kurulmaz.
+const PANE =
+  "absolute inset-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out";
 
 export default function MobileMessagesPanel({ onClose }: { onClose: () => void }) {
   const [user, setUser] = useState<User | null>(null);
@@ -43,7 +40,6 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
   const [conversations, setConversations] = useState<ConversationRow[]>([]);
 
   const [view, setView] = useState<"list" | "thread">("list");
-  const [direction, setDirection] = useState(1);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
   const [otherUser, setOtherUser] = useState<OtherUser | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -202,12 +198,10 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
     setActiveConversationId(id);
     setMessages([]);
     setOtherUser(null);
-    setDirection(1);
     setView("thread");
   }
 
   function backToList() {
-    setDirection(-1);
     setView("list");
     setActiveConversationId(null);
   }
@@ -237,14 +231,8 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
   }
 
   return (
-    <motion.div
-      className="md:hidden fixed inset-0 z-[80] bg-paper flex flex-col"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-    >
-      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-4 border-b border-neutral-200 shrink-0">
+    <div className="animate-fade-in md:hidden fixed inset-0 z-[80] bg-canvas flex flex-col">
+      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-4 border-b border-white/6 shrink-0">
         <button
           onClick={handleBack}
           aria-label={view === "thread" ? "Listeye dön" : "Kapat"}
@@ -254,7 +242,7 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
         </button>
 
         {view === "list" ? (
-          <h2 className="font-serif text-lg text-center">Mesajlar</h2>
+          <h2 className="text-lg text-center">Mesajlar</h2>
         ) : (
           <Link
             href={`/profile/${otherUser?.username ?? ""}`}
@@ -282,18 +270,12 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
       </div>
 
       <div className="relative flex-1 overflow-hidden">
-        <AnimatePresence initial={false} custom={direction}>
-          {view === "list" ? (
-            <motion.div
-              key="list"
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={SLIDE_TRANSITION}
-              className="absolute inset-0 overflow-y-auto"
-            >
+        <div
+          className={`${PANE} overflow-y-auto ${
+            view === "list" ? "translate-x-0" : "motion-safe:-translate-x-full"
+          }`}
+          aria-hidden={view !== "list"}
+        >
               {loadingList ? null : !user ? (
                 <div className="flex flex-col items-center gap-3 text-gray-500 text-sm py-16 px-6 text-center">
                   <Mail size={28} strokeWidth={1} className="text-neutral-300" />
@@ -345,18 +327,14 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
                   ))}
                 </div>
               )}
-            </motion.div>
-          ) : (
-            <motion.div
-              key="thread"
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={SLIDE_TRANSITION}
-              className="absolute inset-0 flex flex-col"
-            >
+        </div>
+
+        <div
+          className={`${PANE} flex flex-col ${
+            view === "thread" ? "translate-x-0" : "motion-safe:translate-x-full"
+          }`}
+          aria-hidden={view !== "thread"}
+        >
               <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-2">
                 {messages.map((m) => {
                   const isOwn = m.sender_id === user?.id;
@@ -374,7 +352,7 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
                 <div ref={bottomRef} />
               </div>
 
-              <form onSubmit={handleSend} className="border-t border-neutral-200 p-3 flex gap-2 shrink-0">
+              <form onSubmit={handleSend} className="border-t border-white/6 p-3 flex gap-2 shrink-0">
                 <input
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
@@ -388,10 +366,8 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
                   Gönder
                 </button>
               </form>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

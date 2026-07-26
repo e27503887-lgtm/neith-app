@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { usePresence } from "../utils/usePresence";
 import { ImagePlus, X } from "lucide-react";
 import { supabase } from "../utils/supabase";
 import { compressImage, isImageFile, UnsupportedImageError } from "../utils/compressImage";
@@ -50,6 +50,8 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
+  const modal = usePresence(open, 200);
+  const toast = usePresence(toastVisible, 200);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -259,7 +261,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
 
   const composeBody = (
     <>
-      <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-200">
+      <div className="flex items-center justify-between px-5 py-3 border-b border-white/6">
         <button
           type="button"
           onClick={() => setOpen(false)}
@@ -308,7 +310,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
               {photos.map((photo) => (
                 <div
                   key={photo.id}
-                  className="relative aspect-square overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50"
+                  className="relative aspect-square overflow-hidden rounded-lg border border-white/6 bg-neutral-50"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -333,7 +335,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
 
       {error && <p className="px-5 pt-3 text-sm text-red-600">{error}</p>}
 
-      <div className="mt-4 flex items-center justify-between gap-4 border-t border-neutral-200 px-5 py-3">
+      <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/6 px-5 py-3">
         <div className="flex items-center gap-4">
           <button
             type="button"
@@ -371,74 +373,66 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
 
   return (
     <>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 z-[80]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+      {modal.mounted && (
+        <div
+          className={`fixed inset-0 z-[80] motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-in-out ${
+            modal.visible ? "opacity-100" : "motion-safe:opacity-0"
+          }`}
+        >
+          <div
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
+          />
+
+          {/* Masaüstü: ortalanmış kart */}
+          <div
+            className={`absolute left-1/2 top-24 hidden w-full max-w-lg -translate-x-1/2 md:block motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-in-out ${
+              modal.visible ? "translate-y-0 opacity-100" : "motion-safe:-translate-y-2 motion-safe:opacity-0"
+            }`}
           >
-            <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(false)} />
-
-            {/* Desktop: centered card */}
-            <motion.div
-              className="hidden md:block absolute left-1/2 top-24 w-full max-w-lg -translate-x-1/2"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Gönderi paylaş"
+              className="overflow-hidden rounded-2xl border border-white/10 bg-canvas-raised/95 backdrop-blur-xl"
             >
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-label="Gönderi paylaş"
-                className="bg-surface border border-neutral-200 rounded-2xl shadow-xl overflow-hidden"
-              >
-                {composeBody}
-              </div>
-            </motion.div>
+              {composeBody}
+            </div>
+          </div>
 
-            {/* Mobile: bottom sheet */}
-            <motion.div
-              className="md:hidden absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto"
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-            >
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-label="Gönderi paylaş"
-                className="bg-paper border-t border-neutral-200 rounded-t-2xl pb-[env(safe-area-inset-bottom)]"
-              >
-                <div className="flex justify-center pt-2">
-                  <span className="h-1 w-10 rounded-full bg-neutral-300" />
-                </div>
-                {composeBody}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {toastVisible && (
-          <motion.div
-            className="fixed bottom-20 md:bottom-8 left-1/2 z-[90] -translate-x-1/2"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
-            transition={{ duration: 0.2 }}
+          {/* Mobil: alttan açılan sayfa */}
+          <div
+            className={`absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto md:hidden motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out ${
+              modal.visible ? "translate-y-0" : "motion-safe:translate-y-full"
+            }`}
           >
-            <span className="block whitespace-nowrap rounded-full bg-primary text-dark text-sm px-5 py-2.5 shadow-lg">
-              Gönderin paylaşıldı ✓
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Gönderi paylaş"
+              className="rounded-t-2xl border-t border-white/6 bg-canvas-raised pb-[env(safe-area-inset-bottom)]"
+            >
+              <div className="flex justify-center pt-2">
+                <span className="h-1 w-10 rounded-full bg-white/20" />
+              </div>
+              {composeBody}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {toast.mounted && (
+        <div
+          role="status"
+          className={`fixed bottom-20 left-1/2 z-[90] -translate-x-1/2 md:bottom-8 motion-safe:transition-[opacity,transform] motion-safe:duration-200 motion-safe:ease-in-out ${
+            toast.visible ? "translate-y-0 opacity-100" : "motion-safe:translate-y-2 motion-safe:opacity-0"
+          }`}
+        >
+          <span className="block whitespace-nowrap rounded-xl border border-white/10 bg-canvas-raised/95 px-5 py-2.5 text-sm text-fg backdrop-blur-md">
+            Gönderin paylaşıldı ✓
+          </span>
+        </div>
+      )}
     </>
   );
 }

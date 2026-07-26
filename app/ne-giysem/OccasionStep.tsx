@@ -98,7 +98,7 @@ export default function OccasionStep({
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h2 className="font-serif text-2xl text-ink mb-1">Nereye gidiyorsun?</h2>
+        <h2 className="text-2xl text-ink mb-1">Nereye gidiyorsun?</h2>
         <p className="text-sm text-gray-500">Etkinliği seç, gerisini bana bırak.</p>
       </div>
 
@@ -111,7 +111,7 @@ export default function OccasionStep({
               key={o.key}
               type="button"
               onClick={() => setOccasionKey(selected ? null : o.key)}
-              className={`px-3 py-3 border text-sm text-center transition-colors duration-300 ${
+              className={`px-3 py-3 border text-sm text-center transition-colors duration-150 ${
                 selected
                   ? "bg-primary text-dark border-primary"
                   : "border-dark-3 text-gray-300 hover:border-primary hover:text-ink"
@@ -195,7 +195,7 @@ export default function OccasionStep({
         type="button"
         onClick={() => setModestOnly((v) => !v)}
         aria-pressed={modestOnly}
-        className={`self-start text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-300 ${
+        className={`self-start text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
           modestOnly
             ? "bg-primary text-dark border-primary"
             : "border-dark-3 text-gray-400 hover:border-primary hover:text-ink"

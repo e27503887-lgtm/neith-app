@@ -33,7 +33,7 @@ export default function ScrollTopButton() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Yukarı dön"
-      className="fixed bottom-24 md:bottom-8 right-4 md:right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-surface/95 text-ink shadow-sm backdrop-blur-sm hover:text-accent hover:border-accent transition-colors animate-fade-in"
+      className="fixed bottom-24 md:bottom-8 right-4 md:right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/6 bg-surface/95 text-ink shadow-sm backdrop-blur-sm hover:text-accent hover:border-accent transition-colors animate-fade-in"
     >
       <ArrowUp size={17} strokeWidth={1.5} />
     </button>

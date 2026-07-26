@@ -1,247 +1,723 @@
 @import "tailwindcss";
 
-/* Sınıf tabanlı karanlık mod: <html class="dark"> ile açılır. */
+/* Sınıf tabanlı karanlık mod korunur, fakat sistem artık DARK-ONLY:
+   :root ve .dark aynı paleti taşır. Açık tema yoktur. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================================
-   Neith görsel kimliği: koyu tema + turkuaz/sarı.
-   Tek bir koyu palet — açık/koyu ayrımı kaldırıldı, .dark ile :root aynı.
-   Krem zemin ve bordo tamamen çıkarıldı.
+   NEITH DESIGN SYSTEM — "Cinematic Technical Minimalism"
+   ----------------------------------------------------------------------------
+   Felsefe: Bu bir pazarlama sitesi değil, devasa veriyi işleyen ciddi bir
+   yapay zeka mühendislik aracıdır. Tüm estetik üç şeyden doğar:
+     1. LUMINANCE STACKING — derinlik gölgeyle değil, ışıkla kurulur.
+        Yüzeyler zeminden yukarı çıktıkça beyazın opaklığı artar.
+        box-shadow KULLANILMAZ. (--shadow-* token'ları none'a sabitlenmiştir.)
+     2. HAIRLINE SEPARATION — modüller 1px şeffaf beyaz kenarla ayrılır.
+        Durgun: white/6 · Hover: white/12 · Aktif/odak: white/16
+     3. MATHEMATICAL SPACING — güzellik boşluk ve tipografik hiyerarşidedir,
+        süslemede değil.
 
-   Ham palet (referans):
-     dark   #303539  ana zemin
-     dark-2 #3A4046  kart / input zeminleri
-     dark-3 #454C53  border
-     primary #00BCF0 (hover #33CBF4)  aktif sekme, link, birincil buton
-     accent  #FFE556 (hover #FFEC85)  CTA, rozet, fiyat, + butonu, streak
-     light  #F7F8F9  ana metin
-     muted  #9AA3AB  ikincil metin
-   Kural: sarı/turkuaz zeminde metin DAİMA #303539 — asla beyaz.
-   ============================================================================ */
+   Renk kuralı: TEK aksan. Elektrik Cyan (--primary) yalnızca dönüşüm
+   hedeflerinde kullanılır — birincil CTA, linkler, focus ring, aktif nav.
+   Dekoratif amaçla asla kullanılmaz. Eski sarı (accent-yellow) sistemden
+   kaldırılmıştır; geriye dönük uyum için primary'ye eşlenir.
+
+   Kontrast (WCAG AA, zemin #08090A üzerinde):
+     --fg        #EDEDED  → 16.5:1   ana metin (tam beyaz değil, göz yormaz)
+     --fg-body   #C8CDD2  → 11.4:1   gövde metni
+     --fg-muted  #9BA1A6  →  7.5:1   ikincil metin (AA gövde eşiği 4.5:1)
+     --fg-subtle #6E7479  →  4.6:1   dekoratif / meta
+     --primary   #00BCF0  →  8.4:1   link ve aksiyon
+   ========================================================================= */
+
 :root {
-  --background: #303539; /* dark */
-  --foreground: #f7f8f9; /* light — ana metin */
-  --surface: #3a4046; /* dark-2 — kart/input zeminleri */
-  --line: #454c53; /* dark-3 — border */
-  --line-strong: #545c64; /* dark-3'ten bir ton açık, güçlü kenar */
-  --wash: #3a4046; /* dark-2 — hafif katman zeminleri */
-  --wash-strong: #454c53; /* dark-3 — daha belirgin katman */
-  --faint: #6b747c; /* dekoratif gri */
-  --muted: #9aa3ab; /* ikincil metin */
-  --muted-strong: #b6bdc4; /* muted'tan bir ton açık */
-  --body-text: #d5dae0; /* gövde metni */
-  --accent-color: #00bcf0; /* primary turkuaz — link/vurgu için varsayılan */
+  /* --- Canvas: neredeyse mutlak siyah --- */
+  --canvas: #08090a;
+  --canvas-raised: #0e0f11; /* opak gerekliliklerde (modal, popover kökü) */
 
-  /* Yeni adlandırılmış token'lar (semantik). Bunlar sonraki adımlarda
-     buton/rozet/fiyat gibi öğelere elle uygulanır. */
-  --dark: #303539;
-  --dark-2: #3a4046;
-  --dark-3: #454c53;
+  /* --- Luminance stack: yüzeyler zemine ışık ekleyerek yükselir --- */
+  --surface-1: rgba(255, 255, 255, 0.024); /* pasif kart */
+  --surface-2: rgba(255, 255, 255, 0.04); /* standart Bento kartı */
+  --surface-3: rgba(255, 255, 255, 0.06); /* hover / yükseltilmiş */
+  --surface-4: rgba(255, 255, 255, 0.09); /* input, basılı durum */
+
+  /* --- Hairline kenarlıklar --- */
+  --line: rgba(255, 255, 255, 0.06);
+  --line-hover: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* --- Tipografik renk merdiveni --- */
+  --fg: #ededed;
+  --fg-body: #c8cdd2;
+  --fg-muted: #9ba1a6;
+  /* Kontrast, ZEMİNE göre değil en kötü duruma göre hesaplanmalı: bu ton
+     çoğunlukla bir kart yüzeyinin (canvas + white/4 = #121314) üzerinde
+     kullanılıyor ve orada eşik daha zor tutturuluyor.
+     Önceki değer (#6E7479) kart üzerinde 3.93:1 ile AA'nın altında kalıyordu.
+     #7C8288 → kartta 4.83:1, düz zeminde 5.13:1. */
+  --fg-subtle: #7c8288;
+
+  /* --- Tek aksan: Elektrik Cyan --- */
   --primary: #00bcf0;
-  --primary-hover: #33cbf4;
-  --accent-yellow: #ffe556;
-  --accent-yellow-hover: #ffec85;
-  --light: #f7f8f9;
-  --muted-text: #9aa3ab;
+  --primary-hover: #38d2fa;
+  --primary-ink: #04141a; /* cyan dolgu üzerindeki metin — asla beyaz */
+  --primary-glow: rgba(0, 188, 240, 0.35);
+  --primary-wash: rgba(0, 188, 240, 0.1);
+
+  /* --- Semantik durum renkleri (dark-tuned, düşük doygunluk) --- */
+  --danger: #f2555a;
+  --success: #3ecf8e;
+  --warning: #e8b339;
+
+  /* ---------------------------------------------------------------------
+     GERİYE DÖNÜK UYUM KATMANI
+     Mevcut ~150 component eski token adlarını kullanıyor. Adları koruyup
+     değerleri yeni sisteme bağlıyoruz: tüm uygulama tek dosyada yeni
+     kimliğe geçer. Yeni kod bu adları KULLANMAMALI.
+     --------------------------------------------------------------------- */
+  --background: var(--canvas);
+  --foreground: var(--fg);
+  --surface: var(--surface-2);
+  --wash: var(--surface-1);
+  --wash-strong: var(--surface-3);
+  --faint: var(--fg-subtle);
+  --muted: var(--fg-muted);
+  --muted-strong: var(--fg-body);
+  --body-text: var(--fg-body);
+  --accent-color: var(--primary);
+  --dark: var(--canvas);
+  --dark-2: var(--surface-2);
+  --dark-3: var(--line-hover);
+  --light: var(--fg);
+  --muted-text: var(--fg-muted);
+  /* Sarı kimlik kaldırıldı — tek aksan kuralı. */
+  --accent-yellow: var(--primary);
+  --accent-yellow-hover: var(--primary-hover);
 }
 
-/* Tema toggle koşulunu bozmamak için .dark aynı paleti taşır (uygulama
-   tek koyu kimlikte kalır). */
+/* Tema toggle'ı bozmamak için .dark aynı paleti miras alır. */
 .dark {
-  --background: #303539;
-  --foreground: #f7f8f9;
-  --surface: #3a4046;
-  --line: #454c53;
-  --line-strong: #545c64;
-  --wash: #3a4046;
-  --wash-strong: #454c53;
-  --faint: #6b747c;
-  --muted: #9aa3ab;
-  --muted-strong: #b6bdc4;
-  --body-text: #d5dae0;
-  --accent-color: #00bcf0;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-paper: var(--background);
-  --color-ink: var(--foreground);
-  --color-surface: var(--surface);
-  --color-accent: var(--accent-color); /* turkuaz — link/vurgu varsayılanı */
+  /* ---- Renk token'ları ---- */
+  --color-canvas: var(--canvas);
+  --color-canvas-raised: var(--canvas-raised);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-line: var(--line);
+  --color-line-hover: var(--line-hover);
+  --color-line-strong: var(--line-strong);
 
-  /* Yeni semantik renkler — bg-primary, text-primary, bg-accent-yellow vb.
-     olarak kullanılır. Kural: sarı/turkuaz zeminde metin daima dark. */
+  --color-fg: var(--fg);
+  --color-fg-body: var(--fg-body);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
-  --color-accent-yellow: var(--accent-yellow);
-  --color-accent-yellow-hover: var(--accent-yellow-hover);
-  --color-dark: var(--dark);
-  --color-dark-2: var(--dark-2);
-  --color-dark-3: var(--dark-3);
-  --color-light: var(--light);
-  --color-muted: var(--muted-text);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-wash: var(--primary-wash);
 
-  /* Rozet/badge dolgusu artık turkuaz (üzerine dark metin). */
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* ---- Uyum katmanı: eski sınıf adları yeni değerlere düşer ---- */
+  --color-background: var(--canvas);
+  --color-foreground: var(--fg);
+  --color-paper: var(--canvas);
+  --color-ink: var(--fg);
+  --color-surface: var(--surface-2);
+  --color-accent: var(--primary);
   --color-accent-solid: var(--primary);
+  --color-accent-yellow: var(--primary);
+  --color-accent-yellow-hover: var(--primary-hover);
+  --color-dark: var(--canvas);
+  --color-dark-2: var(--surface-2);
+  --color-dark-3: var(--line-hover);
+  --color-light: var(--fg);
+  --color-muted: var(--fg-muted);
 
-  /* Nötr/gri skalaları semantik değişkenlere bağlanır: aynı sınıflar iki
-     modda da doğru tona düşer, sayfa sayfa dark: varyantı gerekmez. */
-  --color-neutral-50: var(--wash);
-  --color-neutral-100: var(--wash-strong);
+  /* Nötr/gri skalaları semantik değişkenlere bağlanır: `bg-neutral-100`
+     gibi eski sınıflar da luminance stack'e düşer, opak gri asla çıkmaz. */
+  --color-neutral-50: var(--surface-1);
+  --color-neutral-100: var(--surface-2);
   --color-neutral-200: var(--line);
-  --color-neutral-300: var(--line-strong);
-  --color-neutral-400: var(--faint);
-  --color-neutral-500: var(--muted);
-  --color-neutral-700: var(--body-text);
-  --color-gray-50: var(--wash);
-  --color-gray-100: var(--wash-strong);
+  --color-neutral-300: var(--line-hover);
+  --color-neutral-400: var(--fg-subtle);
+  --color-neutral-500: var(--fg-muted);
+  --color-neutral-600: var(--fg-muted);
+  --color-neutral-700: var(--fg-body);
+  --color-neutral-800: var(--fg-body);
+  --color-neutral-900: var(--fg);
+  --color-gray-50: var(--surface-1);
+  --color-gray-100: var(--surface-2);
   --color-gray-200: var(--line);
-  --color-gray-400: var(--faint);
-  --color-gray-500: var(--muted);
-  --color-gray-600: var(--muted-strong);
-  --color-gray-700: var(--body-text);
+  --color-gray-300: var(--line-hover);
+  --color-gray-400: var(--fg-subtle);
+  --color-gray-500: var(--fg-muted);
+  --color-gray-600: var(--fg-muted);
+  --color-gray-700: var(--fg-body);
+  --color-gray-800: var(--fg-body);
+  --color-gray-900: var(--fg);
 
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-syne);
+  /* Tailwind'in varsayılan durum tonları siyah zeminde çok koyu kalıyor:
+     red-600 (#DC2626) yalnızca ~4.0:1 verir ve AA'yı geçemez. Tüm skala
+     dark-tuned semantik değerlere bağlanır (danger 6.3:1, success 11:1),
+     50/100/200 kademeleri ise dolgu/kenar için düşük opaklıklı yıkamalara. */
+  --color-red-50: rgba(242, 85, 90, 0.1);
+  --color-red-100: rgba(242, 85, 90, 0.16);
+  --color-red-200: rgba(242, 85, 90, 0.24);
+  --color-red-400: var(--danger);
+  --color-red-500: var(--danger);
+  --color-red-600: var(--danger);
+  --color-red-700: var(--danger);
+  --color-green-50: rgba(62, 207, 142, 0.1);
+  --color-green-100: rgba(62, 207, 142, 0.16);
+  --color-green-200: rgba(62, 207, 142, 0.24);
+  --color-green-400: var(--success);
+  --color-green-500: var(--success);
+  --color-green-600: var(--success);
+  --color-green-700: var(--success);
+  --color-emerald-500: var(--success);
+  --color-emerald-600: var(--success);
+  --color-amber-50: rgba(232, 179, 57, 0.1);
+  --color-amber-100: rgba(232, 179, 57, 0.16);
+  --color-amber-200: rgba(232, 179, 57, 0.24);
+  --color-amber-500: var(--warning);
+  --color-amber-600: var(--warning);
+  --color-amber-700: var(--warning);
+  --color-amber-800: var(--warning);
+  --color-yellow-500: var(--warning);
+  --color-yellow-600: var(--warning);
 
-  /* Yeni kimlik: yumuşak, modern köşeler (eski editoryal sivri köşeler
-     kaldırıldı). Form elemanları ~11–13px'e denk gelir. */
-  --radius-md: 0.625rem; /* 10px */
-  --radius-lg: 0.75rem; /* 12px */
-  --radius-xl: 0.875rem; /* 14px */
-  --radius-2xl: 1rem; /* 16px */
+  /* ---- Tipografi ---- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Veri / metrik / eyebrow etiketleri. Ayrı bir web fontu (Berkeley Mono
+     lisanslı, JetBrains Mono ~40–70KB) indirmek yerine sistem mono yığını
+     kullanılır: sıfır byte, sıfır FOUT, her platformda teknik karakter. */
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono",
+    "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  /* `font-serif` eski başlıklarda yaygın; artık Inter'a düşer (tek ses). */
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* Drop drop-shadows in favor of hairline borders. */
+  /* Akışkan tipografi — clamp() ile breakpoint'siz ölçekleme.
+     Ara kırılma noktalarında sıçrama ve yatay taşma oluşmaz. */
+  --text-display: clamp(2.75rem, 1.9rem + 4.2vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 620;
+
+  --text-h1: clamp(2rem, 1.45rem + 2.7vw, 3.5rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h1--font-weight: 600;
+
+  --text-h2: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.028em;
+  --text-h2--font-weight: 590;
+
+  --text-h3: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 560;
+
+  --text-lead: clamp(1rem, 0.95rem + 0.4vw, 1.1875rem);
+  --text-lead--line-height: 1.55;
+  --text-lead--letter-spacing: -0.011em;
+
+  /* UI ağırlığı 510 — Inter Variable'da 500 ile 600 arasındaki optik denge. */
+  --font-weight-ui: 510;
+
+  /* ---- Radius: tutarlı modern kıvrım ---- */
+  --radius-sm: 0.5rem; /* 8px  — chip, badge */
+  --radius-md: 0.625rem; /* 10px — küçük kontrol */
+  --radius-lg: 0.75rem; /* 12px — input, buton */
+  --radius-xl: 1rem; /* 16px — kart */
+  --radius-2xl: 1rem; /* 16px — Bento kartı */
+  --radius-3xl: 1.5rem; /* 24px — Bento hero kartı */
+
+  /* ---- Gölge YOK. Derinlik ışıkla kurulur. ---- */
+  --shadow-2xs: none;
+  --shadow-xs: none;
   --shadow-sm: none;
+  --shadow-md: none;
   --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+  --shadow-inner: none;
+
+  /* ---- Hareket: linear / ease-in-out. Yaylanma YASAK. ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-}
-
-/* Başlıklar: Syne. H1 ekstra kalın (800), açık renk; H2 kalın (700). */
-h1,
-h2 {
-  font-family: var(--font-serif), Georgia, serif;
-  color: var(--light);
-}
-
-h1 {
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-h2 {
-  font-weight: 700;
-}
-
-/* Klavye kullanıcıları için görünür odak: outline'ı kendisi yöneten
-   öğeler (ör. focus:border-ink inputları) sınıf özgüllüğüyle bunu ezer. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* Form elemanları — koyu tema varsayılanı. @layer base kullanıldığı için
-   Tailwind utility'leri (bg-transparent, border-b vb.) bu kuralları ezebilir;
-   böylece underline arama inputları kendi görünümünü korur. */
+/* ============================================================================
+   BASE
+   ========================================================================= */
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Yatay taşma her kırılma noktasında yasak. */
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--fg-body);
+    font-family: var(--font-sans);
+    /* Geometrik OpenType alternatifleri: cv01 (tek katlı a),
+       ss03 (düz-kuyruklu l/t) — teknik/araç hissiyatı. */
+    font-feature-settings: "cv01", "ss03", "cv11", "calt", "ss01";
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--fg);
+    font-family: var(--font-sans);
+    text-wrap: balance;
+    font-feature-settings: "cv01", "ss03", "cv11", "ss01";
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.15;
+    letter-spacing: -0.028em;
+    font-weight: 590;
+  }
+
+  h3 {
+    letter-spacing: -0.02em;
+    font-weight: 560;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Odak halkası: tek aksan rengi, her yerde tutarlı. */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Form elemanları — luminance stack üzerinde. */
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]),
   textarea,
   select {
-    background-color: var(--dark-2); /* #3A4046 */
-    color: var(--light);
-    border-color: var(--dark-3); /* #454C53 */
-    border-radius: var(--radius-lg); /* 12px — rounded-* utility'si varsa o ezer */
+    background-color: var(--surface-2);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    transition: border-color 150ms var(--ease-standard),
+      background-color 200ms var(--ease-standard);
+  }
+
+  input:hover:not(:focus),
+  textarea:hover:not(:focus),
+  select:hover:not(:focus) {
+    border-color: var(--line-hover);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--primary);
   }
 
   input::placeholder,
   textarea::placeholder {
-    color: var(--muted-text); /* #9AA3AB */
+    color: var(--fg-subtle);
     opacity: 1;
   }
 
-  /* Select: native oku gizle, turkuaz chevron çiz. */
   select {
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300BCF0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300BCF0' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
     background-size: 1rem;
     padding-right: 2.25rem;
   }
+
+  /* Sayısal/veri gösterimi: tabular rakamlar hizalı akar. */
+  [data-numeric],
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "cv01";
+  }
+
+  /* İnce, araç-benzeri scrollbar. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--line-strong);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::selection {
+    background-color: var(--primary-wash);
+    color: var(--fg);
+  }
 }
 
+/* ============================================================================
+   COMPONENT KATMANI — atomik, tekrar kullanılabilir sınıflar
+   ========================================================================= */
 @layer components {
-  /* Eyebrow / kicker etiketi: turkuaz + geniş harf aralığı. */
-  .section-label {
-    @apply text-xs uppercase tracking-[0.25em] text-primary font-semibold;
+  /* --- Yüzeyler (Bento kartları) ------------------------------------- */
+  .surface {
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2xl);
+    transition: border-color 150ms var(--ease-standard),
+      background-color 200ms var(--ease-standard);
   }
 
-  /* Brand signature: a short maroon dash ahead of every section kicker label. */
-  .section-label::before {
-    content: "";
-    display: inline-block;
-    width: 12px;
-    height: 1px;
-    margin-right: 8px;
-    vertical-align: middle;
-    background-color: var(--color-accent);
+  /* Glassmorphism: arkadan geçen ambient ışığı bulanıklaştırır. */
+  .surface-glass {
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2xl);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    transition: border-color 150ms var(--ease-standard),
+      background-color 200ms var(--ease-standard);
   }
 
-  /* Birincil buton: turkuaz dolgu + koyu yazı (kural 1). CTA vurgusu için. */
+  /* Etkileşimli kart: gölge/translate yok — yalnızca ışık ve kenar artar. */
+  .surface-interactive {
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2xl);
+    transition: border-color 150ms var(--ease-standard),
+      background-color 200ms var(--ease-standard);
+  }
+  .surface-interactive:hover {
+    background-color: var(--surface-3);
+    border-color: var(--line-hover);
+  }
+  .surface-interactive:active {
+    background-color: var(--surface-4);
+  }
+
+  /* Eski `.card-hover` — gölge/zıplama kaldırıldı, ışığa çevrildi. */
+  .card-hover {
+    transition: border-color 150ms var(--ease-standard),
+      background-color 200ms var(--ease-standard);
+  }
+  .card-hover:hover {
+    border-color: var(--line-hover);
+    background-color: var(--surface-3);
+  }
+
+  /* --- Butonlar ------------------------------------------------------- */
+  /* Tüm interaktif öğeler min. 44x44px dokunma alanı taşır. */
   .btn-primary {
-    @apply inline-flex items-center justify-center bg-primary text-dark text-xs uppercase tracking-widest font-semibold px-6 py-3 rounded-xl transition-all duration-[250ms] ease-in-out hover:bg-primary-hover active:scale-95 active:duration-100 disabled:opacity-50 disabled:pointer-events-none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6875rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--primary);
+    color: var(--primary-ink);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-ui);
+    letter-spacing: -0.011em;
+    text-transform: none;
+    transition: background-color 150ms var(--ease-standard),
+      opacity 150ms var(--ease-standard);
+  }
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+  }
+  .btn-primary:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6875rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-ui);
+    letter-spacing: -0.011em;
+    text-transform: none;
+    transition: border-color 150ms var(--ease-standard),
+      background-color 200ms var(--ease-standard);
+  }
+  .btn-outline:hover {
+    background-color: var(--surface-3);
+    border-color: var(--line-hover);
+  }
+  .btn-outline:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-lg);
+    color: var(--fg-muted);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-ui);
+    transition: color 150ms var(--ease-standard),
+      background-color 200ms var(--ease-standard);
+  }
+  .btn-ghost:hover {
+    color: var(--fg);
+    background-color: var(--surface-2);
   }
 
   .btn-secondary {
-    @apply text-sm underline underline-offset-4 decoration-neutral-400 hover:text-accent transition-colors;
+    color: var(--fg-muted);
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+    transition: color 150ms var(--ease-standard);
+  }
+  .btn-secondary:hover {
+    color: var(--primary);
   }
 
-  /* İkincil/outline buton: şeffaf zemin, dark-3 kenar, hover'da turkuaz. */
-  .btn-outline {
-    @apply inline-flex items-center justify-center bg-transparent border border-dark-3 text-light text-xs uppercase tracking-widest font-medium px-6 py-3 rounded-xl transition-all duration-[250ms] ease-in-out hover:border-primary hover:text-primary active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  /* --- Glowing border: dönen conic-gradient, mask ile 1px'e indirgenir --
+     GPU'da tek bir açı değişkeni animasyonu; layout/paint tetiklemez.     */
+  .btn-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .btn-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--glow-angle),
+      transparent 0deg,
+      var(--primary) 40deg,
+      transparent 130deg,
+      transparent 360deg
+    );
+    /* mask ile yalnızca kenar şeridi görünür kalır */
+    -webkit-mask: linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
   }
 
-  /* Segment/pill tab çifti. Aktif = turkuaz dolgu + koyu yazı; pasif =
-     şeffaf + dark-3 kenar + gri yazı (kural 1: turkuaz zeminde koyu metin). */
+  /* --- Ambient ışık kaynağı (Hero arka planı) ------------------------- */
+  .ambient-glow {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 9999px;
+    filter: blur(120px);
+    opacity: 0.28;
+    will-change: transform;
+    contain: strict;
+  }
+
+  /* --- Eyebrow / kicker ----------------------------------------------- */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--fg-muted);
+  }
+  .section-label::before {
+    content: "";
+    width: 14px;
+    height: 1px;
+    background-color: var(--primary);
+  }
+
+  /* --- Segment / pill tab --------------------------------------------- */
   .tab-pill {
-    @apply inline-flex items-center justify-center px-4 py-1.5 rounded-full text-sm font-medium transition-colors;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-ui);
+    transition: color 150ms var(--ease-standard),
+      background-color 200ms var(--ease-standard);
   }
   .tab-pill-active {
-    @apply bg-primary text-dark;
+    background-color: var(--surface-3);
+    color: var(--fg);
   }
   .tab-pill-inactive {
-    @apply bg-transparent border border-dark-3 text-muted hover:text-light;
+    background-color: transparent;
+    color: var(--fg-muted);
+  }
+  .tab-pill-inactive:hover {
+    color: var(--fg);
+    background-color: var(--surface-1);
   }
 
-  /* Shared premium hover-lift for card components (ProductCard, OutfitCard,
-     and their siblings) — a hint of elevation on an otherwise flat, hairline-
-     bordered system. Desktop-only: transform/shadow transitions cause jank on
-     mobile scroll. */
-  .card-hover {
-    @apply md:transition-all md:duration-300 md:ease-out md:hover:-translate-y-0.5 md:hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)];
+  /* --- Klavye kısayolu rozeti (⌘K) ------------------------------------ */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.3125rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background-color: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--fg-muted);
+  }
+
+  /* --- Bento Grid ------------------------------------------------------
+     Mobil-first: tek sütun. 768px'te 2, 1024px'te 4 sütuna açılır.
+     Kart span'ları yalnızca 4 sütunlu düzende devreye girer (restacking).  */
+  .bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .bento {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: minmax(11rem, auto);
+      gap: 1.5rem;
+    }
+    .bento-hero {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .bento-wide {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+    .bento-tall {
+      grid-column: span 1;
+      grid-row: span 2;
+    }
+    .bento-square {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    .bento-full {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    /* Ara kırılmada hero ve wide iki sütunu kaplar — asimetri korunur. */
+    .bento-hero,
+    .bento-wide,
+    .bento-full {
+      grid-column: span 2;
+    }
   }
 }
 
-@keyframes page-in {
+/* ============================================================================
+   HAREKET — @property ile GPU dostu açı animasyonu
+   ========================================================================= */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes glow-rotate {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(-6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.animate-page-in {
-  animation: page-in 400ms cubic-bezier(0.4, 0, 0.2, 1);
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
 }
 
 @keyframes pop {
@@ -249,26 +725,20 @@ h2 {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.3);
+    transform: scale(1.18);
   }
   100% {
     transform: scale(1);
   }
 }
 
-.animate-pop {
-  animation: pop 200ms ease-out;
-}
-
-/* Çift dokunuş beğenisi: fotoğrafın ortasında beliren ve sönen kalp.
-   transform/opacity dışında özellik animasyonu yok (performans kuralı). */
 @keyframes heart-burst {
   0% {
     transform: scale(0.4);
     opacity: 0;
   }
   25% {
-    transform: scale(1.08);
+    transform: scale(1.06);
     opacity: 0.95;
   }
   45% {
@@ -281,158 +751,95 @@ h2 {
   }
 }
 
-.animate-heart-burst {
-  animation: heart-burst 700ms ease-out forwards;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
+@keyframes shimmer {
   to {
-    opacity: 1;
+    transform: translate3d(100%, 0, 0);
   }
 }
 
-.animate-fade-in {
-  animation: fade-in 200ms ease-out;
-}
-
-@keyframes bell-shake {
-  0%,
-  100% {
-    transform: rotate(0deg);
+/* Yalnızca hareketi kısıtlamayan kullanıcılar için animasyon çalışır. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-glow::before {
+    animation: glow-rotate 4s linear infinite;
   }
-  20% {
-    transform: rotate(-15deg);
+  .animate-fade-in {
+    animation: fade-in 200ms var(--ease-standard);
   }
-  40% {
-    transform: rotate(12deg);
+  .animate-page-in,
+  .animate-rise-in {
+    animation: rise-in 300ms var(--ease-standard);
   }
-  60% {
-    transform: rotate(-8deg);
+  .animate-pop {
+    animation: pop 200ms var(--ease-standard);
   }
-  80% {
-    transform: rotate(5deg);
+  .animate-heart-burst {
+    animation: heart-burst 700ms var(--ease-standard) forwards;
   }
-}
-
-.animate-bell-shake {
-  animation: bell-shake 500ms ease-in-out;
-  transform-origin: top center;
-}
-
-@keyframes splash-line {
-  from {
-    transform: scaleX(0);
+  .ambient-drift {
+    animation: drift 24s var(--ease-standard) infinite alternate;
   }
-  to {
-    transform: scaleX(1);
+  .skeleton::after {
+    animation: shimmer 1.4s linear infinite;
   }
 }
 
-.animate-splash-line {
-  transform-origin: left;
-  animation: splash-line 800ms ease-in-out forwards;
+/* Hareket kısıtlıysa: statik, tam görünür, geçişsiz.
+   Bu blok, Tailwind'in `motion-safe:` prefix'lerinin YANINDA bir güvenlik
+   ağıdır: prefix eklenmesi atlanmış ya da üçüncü taraf bir stilden gelen
+   her animasyonu da yakalar. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* İSTİSNA: yükleme göstergeleri. Bunları dondurmak kullanıcıyı işlemin
+     sürüp sürmediğine dair tek görsel ipucundan mahrum bırakır — hareketi
+     azaltmak, geri bildirimi yok etmek anlamına gelmemeli. Dönüş yavaşlatılır,
+     yanına her zaman `sr-only` bir "Yükleniyor" metni eşlik eder. */
+  .animate-spin {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .btn-glow::before {
+    background: none;
+    border: 1px solid var(--line-hover);
+    -webkit-mask: none;
+    mask: none;
+    padding: 0;
+  }
 }
 
-/* Mobile-only (<768px) fixes — never applies at the md breakpoint and up,
-   so desktop layout/sizing stays untouched. */
+/* Yükleme iskeleti: opak gri blok değil, ışık geçişi. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-2);
+  border-radius: var(--radius-xl);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+}
+
+/* ============================================================================
+   MOBİL (<768px)
+   ========================================================================= */
 @media (max-width: 767px) {
-  /* Clears the fixed bottom tab bar so page content is never hidden behind it. */
+  /* Yüzen kapsül nav çubuğunun altında içerik kalmasın. */
   body {
-    padding-bottom: 4.5rem;
-  }
-
-  /* Bumps tap targets on the shared button class to a 44px-ish minimum height. */
-  .btn-primary {
-    padding-top: 0.875rem;
-    padding-bottom: 0.875rem;
-  }
-
-  /* Stil Asistanı (/intelligence) — pastel bölüm temaları. Yalnızca mobilde;
-     bu kural bloğu md breakpoint'inde hiç uygulanmadığından masaüstü
-     (siyah-beyaz-bordo editoryal hal) dokunulmamış kalır. Unlayered kurallar
-     olduğundan Tailwind utility sınıflarını (bg-ink, text-ink vb.) ezer. */
-  .intel-header {
-    background-size: 100% 100%;
-    border-radius: 1rem;
-    margin: -0.5rem -0.5rem 1.25rem;
-    padding: 1rem 1.25rem;
-    transition: background-color 400ms ease, background-image 400ms ease;
-  }
-  .intel-header--wardrobe {
-    background-image: linear-gradient(135deg, #e8d9f5 0%, #f3e8ff 100%);
-  }
-  .intel-header--outfits {
-    background-image: linear-gradient(135deg, #ffe0d6 0%, #fff0e8 100%);
-  }
-  .intel-header--suggestions {
-    background-image: linear-gradient(135deg, #d9f5e8 0%, #e8fff3 100%);
-  }
-  .intel-header h1,
-  .intel-header h2,
-  .intel-header .section-label {
-    color: #2a2320 !important;
-  }
-  .intel-header .section-label::before {
-    background-color: #6b4f5f;
-  }
-
-  .intel-btn--wardrobe,
-  .intel-btn--outfits,
-  .intel-btn--suggestions {
-    border: none !important;
-    color: #2a2320 !important;
-  }
-  .intel-btn--wardrobe {
-    background-image: linear-gradient(135deg, #c9a6ea 0%, #e0c7f2 100%) !important;
-  }
-  .intel-btn--outfits {
-    background-image: linear-gradient(135deg, #ffaf92 0%, #ffd3c0 100%) !important;
-  }
-  .intel-btn--suggestions {
-    background-image: linear-gradient(135deg, #7fdba8 0%, #bdefd3 100%) !important;
-  }
-  .intel-btn--wardrobe:hover,
-  .intel-btn--outfits:hover,
-  .intel-btn--suggestions:hover {
-    filter: brightness(0.96);
-  }
-
-  /* İnce üst kenar şeridi: kart konteynerine `relative` ile birlikte
-     eklenir, kendi padding'ini yok sayarak kenardan kenara uzanır. */
-  .intel-strip {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    z-index: 10;
-    pointer-events: none;
-  }
-  .intel-strip--wardrobe {
-    background-image: linear-gradient(90deg, #c9a6ea, #e8d9f5);
-  }
-  .intel-strip--outfits {
-    background-image: linear-gradient(90deg, #ffb59e, #ffe0d6);
-  }
-  .intel-strip--suggestions {
-    background-image: linear-gradient(90deg, #8fe0b8, #d9f5e8);
-  }
-
-  /* Bölümler arası yumuşak geçiş: iki komşu paletin harmanlandığı, hafifçe
-     bulanıklaştırılmış bir bağlayıcı şerit. */
-  .intel-fade {
-    height: 1.75rem;
-    margin: -0.5rem 0;
-    filter: blur(8px);
-    opacity: 0.8;
-  }
-  .intel-fade--wardrobe-outfits {
-    background-image: linear-gradient(180deg, #f3e8ff 0%, #ffe0d6 100%);
-  }
-  .intel-fade--outfits-suggestions {
-    background-image: linear-gradient(180deg, #fff0e8 0%, #d9f5e8 100%);
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }

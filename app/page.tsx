@@ -11,6 +11,9 @@ import FeedLoadMore from "./components/FeedLoadMore";
 import EmptyState from "./components/EmptyState";
 import OutfitOfTheDayCard from "./components/OutfitOfTheDayCard";
 import LazyVisible from "./components/LazyVisible";
+import HomeHero from "./components/HomeHero";
+import { BentoGrid, BentoCard } from "./components/ui/Bento";
+import { Wand2, Ruler, Swords, Sparkles, Store, Newspaper } from "lucide-react";
 import { supabase } from "./utils/supabase";
 import { enrichPostsWithMedia } from "@/lib/posts";
 import { FRESH_WINDOW_MS, applyFreshQuota, isFreshLowEngagement } from "@/lib/feed-mixer";
@@ -263,33 +266,39 @@ export default async function Home({ searchParams }: Props) {
     (activeFilter === "brand" && brandProducts.length === 0);
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
-      {activeWeek && (
-        <div className="fixed top-16 left-0 right-0 bg-amber-50 border-b border-amber-100 text-sm text-amber-800 z-40">
-          <div className="max-w-6xl mx-auto py-2 px-6 flex items-center justify-center">
-            <Link href="/fashion-week" className="underline">
-              🎪 {activeWeek.title} başladı — Katıl →
-            </Link>
-          </div>
-        </div>
-      )}
-      {activeTournament && (
-        <div
-          className={`fixed left-0 right-0 bg-paper border-b border-neutral-200 text-sm text-ink z-40 ${
-            activeWeek ? "top-[6.25rem]" : "top-16"
-          }`}
-        >
-          <div className="max-w-6xl mx-auto py-2 px-6 flex items-center justify-center">
-            <Link href="/tournament" className="underline hover:text-accent transition-colors">
-              ⚔ Haftalık Turnuva başladı, oy ver →
-            </Link>
+    <main className="min-h-screen bg-canvas pb-16 pt-14">
+      {/* Duyuru şeridi: eski sabit (fixed) katmanlar kaldırıldı — navbar'ın
+          altına akışta oturur, böylece içerik kaymasına (CLS) yol açmaz. */}
+      {(activeWeek || activeTournament) && (
+        <div className="border-b border-white/6 bg-white/3">
+          <div className="mx-auto flex max-w-[100rem] flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 py-2 md:px-6">
+            {activeWeek && (
+              <Link
+                href="/fashion-week"
+                className="inline-flex min-h-8 items-center gap-2 text-sm text-fg-muted transition-colors duration-150 hover:text-fg"
+              >
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
+                {activeWeek.title} başladı
+                <span className="text-primary">→</span>
+              </Link>
+            )}
+            {activeTournament && (
+              <Link
+                href="/tournament"
+                className="inline-flex min-h-8 items-center gap-2 text-sm text-fg-muted transition-colors duration-150 hover:text-fg"
+              >
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
+                Haftalık turnuva açık, oy ver
+                <span className="text-primary">→</span>
+              </Link>
+            )}
           </div>
         </div>
       )}
 
       {/* Mobil ana sayfa: posts ağırlıklı tek sütun akış + araya giren şeritler.
           Masaüstü düzeni aşağıda, dokunulmadan (hidden md:*). */}
-      <div className="md:hidden max-w-xl mx-auto">
+      <div className="md:hidden mx-auto max-w-xl px-4 pt-4">
         {mobileFeed.length === 0 ? (
           <EmptyState
             title="Henüz paylaşım yok"
@@ -331,29 +340,76 @@ export default async function Home({ searchParams }: Props) {
         <FeedLoadMore initialCursor={mobileCursor} variant="list" />
       </div>
 
-      <section className="hidden md:block max-w-6xl mx-auto pt-6 pb-10 md:pb-14 border-b border-neutral-200 mb-12">
-        <div className="max-w-xl">
-          <h1 className="font-serif text-3xl md:text-4xl tracking-tight text-ink leading-tight">
-            Stilini paylaş, gardırobunu sat.
-          </h1>
-          <p className="text-gray-500 text-sm mt-3">
-            Kombinlerini keşfettir, sevmediğin parçalara yeni bir sahip bul — hepsi tek bir yerde.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href="#feed" className="btn-primary">
-              Keşfet
-            </a>
-            <Link
-              href="/listings?modest=1"
-              className="inline-flex items-center gap-1.5 border border-primary text-ink text-xs uppercase tracking-wide px-3 py-2 hover:bg-primary hover:text-dark transition-colors"
-            >
-              Kapalı Giyim
-            </Link>
-          </div>
-        </div>
-      </section>
+      <div className="hidden md:block">
+        <HomeHero />
 
-      <div className="hidden md:block max-w-6xl mx-auto">
+        {/* Yetenek vitrini: Bento mimarisi. Kartlar hiyerarşiye göre farklı
+            span'lar alır — ≥1024px'te 4 sütun, altında otomatik restacking. */}
+        <div className="mx-auto max-w-6xl px-4 pb-16 md:px-6">
+          <BentoGrid aria-label="Neith yetenekleri">
+            <BentoCard
+              span="hero"
+              href="/intelligence"
+              icon={Sparkles}
+              eyebrow="Yapay Zeka"
+              title="Stil Asistanı"
+              description="Gardırobunu tara, eksik parçaları ve senin ten tonuna, beden ölçülerine göre çalışan kombin önerilerini gör."
+              glow
+            >
+              <p className="mt-auto pt-8 font-mono text-xs text-fg-subtle">
+                gardırop analizi · kombin sentezi · kumaş uyumu
+              </p>
+            </BentoCard>
+
+            <BentoCard
+              span="wide"
+              href="/ne-giysem"
+              icon={Wand2}
+              eyebrow="Günlük"
+              title="Ne Giysem?"
+              description="Hava durumu ve etkinliğe göre bugünün kombini."
+            />
+
+            <BentoCard
+              span="square"
+              href="/profile/beden-pasaportu"
+              icon={Ruler}
+              eyebrow="Ölçü"
+              title="Beden Pasaportu"
+              description="Markadan bağımsız doğru beden."
+            />
+
+            <BentoCard
+              span="square"
+              href="/duel"
+              icon={Swords}
+              eyebrow="Topluluk"
+              title="Kombin Düellosu"
+              description="Oy ver, sıralamada yüksel."
+            />
+
+            <BentoCard
+              span="wide"
+              href="/stores"
+              icon={Store}
+              eyebrow="Pazar"
+              title="Mağazalar & İlanlar"
+              description="İkinci el gardıroplar ve marka vitrinleri tek akışta."
+            />
+
+            <BentoCard
+              span="wide"
+              href="/editorial"
+              icon={Newspaper}
+              eyebrow="Editoryal"
+              title="Moda Dergisi"
+              description="Pist analizleri, dönem arşivleri ve kumaş rehberleri."
+            />
+          </BentoGrid>
+        </div>
+      </div>
+
+      <div className="hidden md:block max-w-6xl mx-auto px-4 md:px-6">
         <OutfitRecommendations
           featured={featuredOutfits}
           community={communityOutfits}
@@ -371,7 +427,7 @@ export default async function Home({ searchParams }: Props) {
         </LazyVisible>
       </div>
 
-      <div id="feed" className="hidden max-w-6xl mx-auto md:flex flex-col lg:flex-row items-start gap-8 pt-16 scroll-mt-24">
+      <div id="feed" className="hidden max-w-6xl mx-auto px-4 md:px-6 md:flex flex-col lg:flex-row items-start gap-8 pt-16 scroll-mt-20">
         <div className="w-full lg:w-[65%] min-w-0">
           <RecommendedItems products={recommendedProducts} />
 
@@ -384,25 +440,32 @@ export default async function Home({ searchParams }: Props) {
           </LazyVisible>
 
           <div className="mb-6">
-            <h2 className="text-2xl tracking-tight text-ink">Sizin İçin Seçilenler</h2>
-            <p className="text-gray-500 text-sm mt-1">En yeni kombinleri ve parçaları keşfedin.</p>
+            <p className="section-label">Akış</p>
+            <h2 className="mt-3">Sizin İçin Seçilenler</h2>
+            <p className="mt-2 text-sm text-fg-muted">
+              En yeni kombinleri ve parçaları keşfedin.
+            </p>
           </div>
 
-          <div className="flex gap-6 border-b border-neutral-200 mb-8 overflow-x-auto">
+          {/* Segment kontrolü: alt-çizgili sekme yerine kapsül grubu.
+              Taşan sekmeler yatay kaydırılır — sayfa gövdesi asla kaymaz. */}
+          <nav
+            aria-label="Akış filtresi"
+            className="mb-8 -mx-1 flex gap-1 overflow-x-auto rounded-xl border border-white/6 bg-white/3 p-1"
+          >
             {tabs.map((tab) => (
               <Link
                 key={tab.value}
                 href={tab.href}
-                className={`pb-3 -mb-px border-b-2 text-sm font-medium whitespace-nowrap ${
-                  activeFilter === tab.value
-                    ? "border-accent text-ink"
-                    : "border-transparent text-gray-500 hover:text-accent"
+                aria-current={activeFilter === tab.value ? "page" : undefined}
+                className={`tab-pill whitespace-nowrap ${
+                  activeFilter === tab.value ? "tab-pill-active" : "tab-pill-inactive"
                 }`}
               >
                 {tab.label}
               </Link>
             ))}
-          </div>
+          </nav>
 
           {activeFilter === "following" ? (
             <FollowingFeed />

@@ -26,7 +26,7 @@ function RowList({ rows, user }: { rows: LeaderboardRow[]; user: User }) {
   }
 
   return (
-    <ol className="divide-y divide-neutral-200">
+    <ol className="divide-y divide-white/6">
       {rows.map((row, index) => {
         const isMe = row.id === user.id;
         return (
@@ -128,10 +128,10 @@ export default function DuelLeaderboard({ user }: { user: User }) {
   const rows = tab === "following" ? following : newDuelists;
 
   return (
-    <section className="border border-neutral-200 bg-surface p-5">
+    <section className="border border-white/6 bg-surface p-5">
       <p className="section-label mb-4">Seri Yarışı</p>
 
-      <div className="flex gap-5 border-b border-neutral-200 mb-3">
+      <div className="flex gap-5 border-b border-white/6 mb-3">
         {(
           [
             { value: "following", label: "Takip Ettiklerim Arasında" },

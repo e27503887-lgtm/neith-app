@@ -137,19 +137,19 @@ export default function CartPage() {
   }
 
   if (loading) {
-    return <div className="min-h-screen bg-paper pt-24 px-6" />;
+    return <div className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24" />;
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-24 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-24 pt-20 md:px-6 md:pt-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <div className="border-b border-neutral-200 pb-6">
+        <div className="border-b border-white/6 pb-6">
           <p className="text-xs uppercase tracking-[0.24em] text-neutral-500">Sepet</p>
-          <h1 className="mt-2 font-serif text-4xl text-ink">Sepetiniz</h1>
+          <h1 className="mt-2 text-4xl text-fg">Sepetiniz</h1>
         </div>
 
         {items.length === 0 ? (
-          <div className="rounded border border-neutral-200 bg-surface">
+          <div className="rounded-2xl border border-white/6 bg-white/4">
             <EmptyState
               illustration="frame"
               title="Sepetin boş"
@@ -164,17 +164,17 @@ export default function CartPage() {
               {items.map((item) => {
                 if (!item.product) return null;
                 return (
-                  <div key={item.id} className="flex flex-col gap-4 border border-neutral-200 bg-surface p-4 sm:flex-row sm:items-center">
-                    <Link href={`/product/${item.product.id}`} className="relative h-24 w-full shrink-0 overflow-hidden rounded border border-neutral-200 sm:w-24">
+                  <div key={item.id} className="flex flex-col gap-4 rounded-2xl border border-white/6 bg-white/4 p-4 sm:flex-row sm:items-center">
+                    <Link href={`/product/${item.product.id}`} className="relative h-24 w-full shrink-0 overflow-hidden rounded border border-white/6 sm:w-24">
                       <Image src={item.product.image_url} alt={item.product.title} fill className="object-cover" />
                     </Link>
 
                     <div className="flex-1">
-                      <Link href={`/product/${item.product.id}`} className="text-sm font-medium text-ink hover:text-accent">
+                      <Link href={`/product/${item.product.id}`} className="text-sm font-medium text-fg transition-colors duration-150 hover:text-primary">
                         {item.product.title}
                       </Link>
-                      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gray-500">{item.product.username}</p>
-                      <p className="mt-2 font-semibold text-lg text-accent-yellow">{item.product.price.toLocaleString("tr-TR")} ₺</p>
+                      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-fg-muted">{item.product.username}</p>
+                      <p className="mt-2 text-lg font-semibold tracking-[-0.02em] text-fg">{item.product.price.toLocaleString("tr-TR")} ₺</p>
                     </div>
 
                     <div className="flex items-center justify-between gap-3 sm:ml-auto sm:flex-col sm:items-end">
@@ -183,27 +183,27 @@ export default function CartPage() {
                           type="button"
                           aria-label="Azalt"
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-surface transition-colors hover:border-accent"
+                          className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/6 bg-white/4 transition-colors duration-150 ease-in-out hover:border-white/12 hover:bg-white/6"
                         >
                           <Minus size={14} strokeWidth={1.5} />
                         </button>
-                        <span className="min-w-8 text-center text-sm text-ink">{item.quantity}</span>
+                        <span className="min-w-8 text-center text-sm text-fg">{item.quantity}</span>
                         <button
                           type="button"
                           aria-label="Arttır"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                          className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-surface transition-colors hover:border-accent"
+                          className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/6 bg-white/4 transition-colors duration-150 ease-in-out hover:border-white/12 hover:bg-white/6"
                         >
                           <Plus size={14} strokeWidth={1.5} />
                         </button>
                       </div>
                       <div className="flex items-center gap-3">
-                        <p className="font-semibold text-lg text-accent-yellow">{(item.product.price * item.quantity).toLocaleString("tr-TR")} ₺</p>
+                        <p className="text-lg font-semibold tracking-[-0.02em] text-fg">{(item.product.price * item.quantity).toLocaleString("tr-TR")} ₺</p>
                         <button
                           type="button"
                           aria-label="Kaldır"
                           onClick={() => removeItem(item.id)}
-                          className="text-gray-500 transition-colors hover:text-accent"
+                          className="text-fg-muted transition-colors duration-150 hover:text-primary"
                         >
                           <Trash2 size={16} strokeWidth={1.5} />
                         </button>
@@ -214,11 +214,11 @@ export default function CartPage() {
               })}
             </div>
 
-            <aside className="rounded border border-neutral-200 bg-surface p-6">
-              <h2 className="font-serif text-2xl text-ink">Özet</h2>
-              <div className="mt-4 flex items-center justify-between border-b border-neutral-200 pb-4 text-sm text-gray-600">
+            <aside className="rounded-2xl border border-white/6 bg-white/4 p-6 md:p-8">
+              <h2 className="text-2xl text-fg">Özet</h2>
+              <div className="mt-4 flex items-center justify-between border-b border-white/6 pb-4 text-sm text-fg-muted">
                 <span>Ara Toplam</span>
-                <span className="font-semibold text-lg text-accent-yellow">{subtotal.toLocaleString("tr-TR")} ₺</span>
+                <span className="text-lg font-semibold tracking-[-0.02em] text-fg">{subtotal.toLocaleString("tr-TR")} ₺</span>
               </div>
               <button
                 type="button"
@@ -227,10 +227,10 @@ export default function CartPage() {
               >
                 Ödemeye Geç
               </button>
-              <p className="mt-3 text-center text-xs uppercase tracking-[0.2em] text-gray-500">
+              <p className="mt-3 text-center text-xs uppercase tracking-[0.2em] text-fg-muted">
                 Ödeme sistemi yakında aktif olacak.
               </p>
-              <p className="mt-4 border-t border-neutral-200 pt-4 text-xs text-gray-500 leading-5">
+              <p className="mt-4 border-t border-white/6 pt-4 text-xs text-fg-muted leading-5">
                 Satıcılar genellikle 3 iş günü içinde kargolar. Gecikme olursa mesajla iletişime
                 geçebilirsin.
               </p>

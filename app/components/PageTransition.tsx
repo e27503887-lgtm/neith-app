@@ -8,7 +8,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
   const pathname = usePathname();
 
   return (
-    <div key={pathname} className="animate-page-in pb-40 md:pb-0">
+    <div key={pathname} className="motion-safe:animate-page-in pb-40 md:pb-0">
       {children}
     </div>
   );

@@ -24,7 +24,7 @@ export default async function FashionWeekPage() {
   const activeWeek = (activeWeeks && activeWeeks[0]) || null;
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
       <FashionWeekClient activeWeek={activeWeek} pastWeeks={pastWeeks ?? []} />
     </main>
   );

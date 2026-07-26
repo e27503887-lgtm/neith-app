@@ -90,15 +90,15 @@ export default function CompleteTheLook({ anchor }: { anchor: EngineProduct }) {
   if (!suggestions || suggestions.length === 0) return null;
 
   return (
-    <section className="bg-surface border border-neutral-200 p-6 md:p-10">
+    <section className="border border-white/6 bg-white/4 p-6 md:p-10">
       <div className="mb-6">
         <p className="section-label mb-2">Stilist Önerisi</p>
-        <h2 className="font-serif italic text-3xl text-ink">Bu Parçayla Kombin Kur</h2>
+        <h2 className="italic text-3xl text-ink">Bu Parçayla Kombin Kur</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {suggestions.map((suggestion, index) => (
-          <div key={index} className="border border-neutral-200 p-4 flex flex-col">
+          <div key={index} className="border border-white/6 p-4 flex flex-col">
             <div className="flex gap-2">
               <div className="relative flex-1 aspect-[3/4] overflow-hidden bg-neutral-50">
                 {anchor.image_url && (
@@ -124,7 +124,7 @@ export default function CompleteTheLook({ anchor }: { anchor: EngineProduct }) {
                         alt={item.product.title}
                         fill
                         sizes="(min-width: 768px) 10vw, 20vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                       />
                     )}
                   </Link>
@@ -132,11 +132,11 @@ export default function CompleteTheLook({ anchor }: { anchor: EngineProduct }) {
               </div>
             </div>
 
-            <p className="font-serif italic text-sm text-gray-600 leading-6 mt-4 flex-1">
+            <p className="italic text-sm text-gray-600 leading-6 mt-4 flex-1">
               {suggestion.explanation}
             </p>
 
-            <p className="text-xs uppercase tracking-wide text-ink mt-3 pt-3 border-t border-neutral-200">
+            <p className="text-xs uppercase tracking-wide text-ink mt-3 pt-3 border-t border-white/6">
               Bu görünüm:{" "}
               <span className="font-semibold normal-case text-base">
                 {suggestion.totalPrice.toLocaleString("tr-TR")} ₺

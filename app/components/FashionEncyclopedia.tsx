@@ -74,18 +74,18 @@ export default function FashionEncyclopedia() {
 
   return (
     <>
-      <div className="bg-surface border border-neutral-200 p-4">
-        <h3 className="font-serif italic text-xl text-ink mb-1">Moda Sözlüğü</h3>
+      <div className="border border-white/6 bg-white/4 p-4">
+        <h3 className="italic text-xl text-ink mb-1">Moda Sözlüğü</h3>
         <p className="section-label mb-4">Moda Terimleri</p>
 
-        <div className="flex flex-col divide-y divide-neutral-200">
+        <div className="flex flex-col divide-y divide-white/6">
           {TERMS.map((t) => (
             <button
               key={t.id}
               onClick={() => setActiveId(t.id)}
               className="flex items-center justify-between py-3 text-left group"
             >
-              <span className="font-serif text-lg text-ink group-hover:text-accent transition-colors">
+              <span className="text-lg text-ink group-hover:text-accent transition-colors">
                 {t.term}
               </span>
               <ChevronRight
@@ -103,13 +103,13 @@ export default function FashionEncyclopedia() {
           onClick={() => setActiveId(null)}
         >
           <div
-            className="bg-paper max-w-md w-full max-h-[80vh] overflow-y-auto border border-neutral-200"
+            className="bg-paper max-w-md w-full max-h-[80vh] overflow-y-auto border border-white/6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 p-5 border-b border-neutral-200">
+            <div className="flex items-start justify-between gap-4 p-5 border-b border-white/6">
               <div>
                 <p className="section-label mb-1">Moda Sözlüğü</p>
-                <h3 className="font-serif italic text-3xl text-ink">{active.term}</h3>
+                <h3 className="italic text-3xl text-ink">{active.term}</h3>
               </div>
               <button
                 onClick={() => setActiveId(null)}

@@ -165,7 +165,7 @@ export default function OutfitDuelCard({
   const revealed = phase === "reveal";
 
   return (
-    <article className="bg-surface border border-neutral-200 p-4 md:p-6">
+    <article className="border border-white/6 bg-white/4 p-4 md:p-6">
       <div className="flex items-center justify-between gap-3 mb-4">
         <p className="section-label">⚔ Hangisi Daha İyi?</p>
         {pair.a.style_tag && (
@@ -176,7 +176,7 @@ export default function OutfitDuelCard({
       </div>
 
       {rateLimited && (
-        <p className="mb-4 text-sm text-gray-600 border border-neutral-200 bg-paper px-4 py-3">
+        <p className="mb-4 text-sm text-gray-600 border border-white/6 bg-paper px-4 py-3">
           Biraz mola ver, birazdan devam edebilirsin 🙂
         </p>
       )}
@@ -198,10 +198,10 @@ export default function OutfitDuelCard({
               onClick={() => handlePick(outfit)}
               disabled={phase !== "idle" || !canVote || rateLimited}
               aria-label={`${outfit.title} kombinine oy ver`}
-              className={`group relative overflow-hidden border text-left transition-all duration-300 ${
+              className={`group relative overflow-hidden border text-left transition-colors duration-200 ${
                 isChosen
                   ? "border-accent ring-1 ring-accent scale-[1.02]"
-                  : "border-neutral-200"
+                  : "border-white/6"
               } ${phase === "reveal" && !isChosen ? "opacity-70" : ""} ${
                 !canVote && phase === "idle" ? "opacity-60 cursor-wait" : ""
               }`}
@@ -216,7 +216,7 @@ export default function OutfitDuelCard({
                 />
                 {!canVote && phase === "idle" && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/5">
-                    <span className="h-4 w-4 rounded-full border border-neutral-300 border-t-accent animate-spin" />
+                    <span role="status" className="h-4 w-4 animate-spin rounded-full border border-white/12 border-t-primary"><span className="sr-only">Yükleniyor</span></span>
                   </span>
                 )}
               </div>
@@ -233,7 +233,7 @@ export default function OutfitDuelCard({
                   </div>
                   <div className="h-1 w-full bg-neutral-100 overflow-hidden mb-2">
                     <div
-                      className="h-full bg-accent transition-[width] duration-500 ease-out"
+                      className="h-full bg-primary motion-safe:transition-[width] motion-safe:duration-200 ease-in-out"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -272,7 +272,7 @@ export default function OutfitDuelCard({
       </div>
 
       <div className="mt-4 flex items-center justify-between">
-        <p className="font-serif italic text-xs text-gray-500">
+        <p className="italic text-xs text-gray-500">
           Dokun, tarafını seç — topluluk ne demiş gör.
         </p>
         <Link

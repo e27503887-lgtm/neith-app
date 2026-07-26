@@ -125,7 +125,7 @@ export default function PostActionBar({
         <Heart
           size={18}
           strokeWidth={1.5}
-          className={popping ? "animate-pop" : ""}
+          className={popping ? "motion-safe:animate-pop" : ""}
           fill={liked ? "currentColor" : "none"}
         />
         {count > 0 && <span>{count}</span>}

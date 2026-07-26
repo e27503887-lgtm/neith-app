@@ -136,7 +136,7 @@ export default function SizeAdvisorCard({ product }: { product: SizeAdvisorProdu
   ) : null;
 
   return (
-    <div className="bg-surface border border-neutral-200 p-6 md:p-8">
+    <div className="border border-white/6 bg-white/4 p-6 md:p-8">
       <h2 className="text-lg font-bold tracking-tight mb-4">Senin Bedenin</h2>
 
       {rec.status === "ok" && (

@@ -182,9 +182,9 @@ export default async function OutfitsPage() {
       <div className="max-w-6xl mx-auto">
         <OutfitRecommendations featured={featured} community={community} brand={brand} />
 
-        <div className="mb-8 border-b border-neutral-200 pb-6">
+        <div className="mb-8 border-b border-white/6 pb-6">
           <p className="section-label mb-2">Topluluk</p>
-          <h1 className="font-serif text-3xl text-ink tracking-tight">Kombin Akışı</h1>
+          <h1 className="text-3xl text-ink tracking-tight">Kombin Akışı</h1>
         </div>
 
         {outfitOfTheDay && <OutfitOfTheDayCard outfit={outfitOfTheDay} />}

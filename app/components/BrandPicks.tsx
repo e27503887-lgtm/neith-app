@@ -20,7 +20,7 @@ export default function BrandPicks({ products }: { products: Product[] }) {
         <h3 className="section-label">Markalardan Seçkiler</h3>
         <Link
           href="/stores"
-          className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors"
+          className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 ease-in-out hover:text-fg"
         >
           Tüm Mağazalar →
         </Link>

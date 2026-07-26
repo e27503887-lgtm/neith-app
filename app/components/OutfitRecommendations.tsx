@@ -45,7 +45,7 @@ export default function OutfitRecommendations({ featured, community, brand }: Pr
     <section id="recommendations" className="mb-10">
       <h3 className="section-label mb-3">Kombin Önerileri</h3>
 
-      <div className="flex gap-6 border-b border-neutral-200 mb-4 overflow-x-auto">
+      <div className="flex gap-6 border-b border-white/6 mb-4 overflow-x-auto">
         {TABS.map((tab) => (
           <button
             key={tab.value}
@@ -70,16 +70,16 @@ export default function OutfitRecommendations({ featured, community, brand }: Pr
             <Link
               key={outfit.id}
               href={`/outfit/${outfit.id}`}
-              className="relative shrink-0 w-[78vw] sm:w-48 md:w-56 snap-start bg-surface border border-neutral-200 overflow-hidden hover:border-neutral-400 transition-colors"
+              className="relative shrink-0 w-[78vw] sm:w-48 md:w-56 snap-start border border-white/6 bg-white/4 overflow-hidden hover:border-neutral-400 transition-colors"
             >
               <div className="relative w-full aspect-[3/4] overflow-hidden">
                 {activeTab === "featured" && idx < 3 && (
-                  <div className="absolute -top-3 -left-3 bg-surface border border-neutral-200 px-3 py-2 font-serif text-xl z-10">
+                  <div className="absolute -top-3 -left-3 border border-white/6 bg-white/4 px-3 py-2 text-xl z-10">
                     {idx + 1}
                   </div>
                 )}
                 {activeTab === "featured" && (
-                  <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-paper/90 text-accent text-[11px] font-medium px-2 py-1">
+                  <span className="absolute top-2 left-2 z-10 flex items-center gap-1 bg-black/50 backdrop-blur-md text-accent text-[11px] font-medium px-2 py-1">
                     <Star size={12} className="fill-accent text-accent" />
                     Seçki
                   </span>
@@ -89,7 +89,7 @@ export default function OutfitRecommendations({ featured, community, brand }: Pr
                   alt={outfit.title}
                   fill
                   sizes="160px"
-                  className="object-cover transition-transform duration-500 ease-out hover:scale-105"
+                  className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out hover:brightness-100"
                 />
               </div>
               <div className="p-2 flex items-center justify-between gap-2">

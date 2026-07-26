@@ -106,7 +106,7 @@ export default function FollowButton({
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       disabled={busy}
-      className={`${sizeClasses} uppercase tracking-wide font-medium border transition-colors duration-300 disabled:opacity-50 ${
+      className={`${sizeClasses} uppercase tracking-wide font-medium border transition-colors duration-150 disabled:opacity-50 ${
         following
           ? "border-neutral-300 text-gray-600 hover:border-accent hover:text-accent"
           : "border-primary text-ink hover:bg-primary hover:text-dark"

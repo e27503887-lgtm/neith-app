@@ -126,16 +126,16 @@ export default function DuelPage() {
   const progressPct = todayCount !== null ? Math.min(100, Math.round((todayCount / DAILY_GOAL) * 100)) : 0;
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-16 pt-20 md:px-6 md:pt-24">
       <div className="max-w-xl mx-auto">
-        <div className="mb-8 border-b border-neutral-200 pb-6">
+        <div className="mb-8 border-b border-white/6 pb-6">
           <div className="flex items-end justify-between gap-4 flex-wrap">
             <div>
               <p className="section-label mb-2">Topluluk Anketi</p>
-              <h1 className="font-serif text-3xl text-ink tracking-tight">Kombin Düellosu</h1>
+              <h1 className="text-h2">Kombin Düellosu</h1>
             </div>
             {streak && streak.duel_streak > 0 && (
-              <p className="font-serif italic text-sm text-gray-600 whitespace-nowrap">
+              <p className="italic text-sm text-fg-muted whitespace-nowrap">
                 🔥 {streak.duel_streak} günlük seri
               </p>
             )}
@@ -143,14 +143,14 @@ export default function DuelPage() {
 
           {todayCount !== null && (
             <div className="mt-4">
-              <div className="flex items-center justify-between text-xs text-gray-500 mb-1.5">
+              <div className="flex items-center justify-between text-xs text-fg-muted mb-1.5">
                 <span>
                   Bugün {todayCount}/{DAILY_GOAL} oy
                 </span>
               </div>
               <div className="h-1 w-full bg-neutral-100 overflow-hidden">
                 <div
-                  className="h-full bg-accent transition-[width] duration-500 ease-out"
+                  className="h-full bg-primary motion-safe:transition-[width] motion-safe:duration-200 ease-in-out"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -159,13 +159,13 @@ export default function DuelPage() {
         </div>
 
         {milestoneToast && (
-          <p className="mb-6 text-sm text-ink border border-accent/40 bg-paper px-4 py-3 animate-fade-in">
+          <p className="mb-6 text-sm text-fg border border-accent/40 bg-canvas px-4 py-3 animate-fade-in">
             {milestoneToast}
           </p>
         )}
 
         {pool === null ? (
-          <p className="text-sm text-gray-500">Yükleniyor...</p>
+          <p className="text-sm text-fg-muted">Yükleniyor...</p>
         ) : pool.length < 2 ? (
           <EmptyState
             title="Düello için yeterli kombin yok"
@@ -182,7 +182,7 @@ export default function DuelPage() {
             <p className="text-center">
               <Link
                 href="/outfits"
-                className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors"
+                className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 ease-in-out hover:text-fg"
               >
                 ← Kombin Akışına Dön
               </Link>

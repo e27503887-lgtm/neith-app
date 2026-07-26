@@ -352,9 +352,9 @@ export default function NewOutfitPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 px-6 pb-12">
-      <div className="max-w-md mx-auto bg-paper p-8 rounded-xl shadow-sm border border-neutral-200">
-        <div className="flex gap-6 border-b border-neutral-200 mb-6">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
+      <div className="mx-auto max-w-md rounded-2xl border border-white/6 bg-white/4 p-6 md:p-8">
+        <div className="flex gap-6 border-b border-white/6 mb-6">
           <Link href="/sell" className="pb-3 -mb-px border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-accent transition-colors">
             Ürün
           </Link>
@@ -371,12 +371,12 @@ export default function NewOutfitPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input name="title" placeholder="Kombin Başlığı" className="w-full p-3 border rounded-md" required />
+          <input name="title" placeholder="Kombin Başlığı" className="w-full min-h-11 rounded-xl border p-3" required />
           <textarea
             name="description"
             placeholder="Açıklama"
             rows={3}
-            className="w-full p-3 border rounded-md resize-none"
+            className="w-full resize-none rounded-xl border p-3"
           />
 
           <EraPicker value={era} onChange={setEra} />
@@ -412,10 +412,10 @@ export default function NewOutfitPage() {
             </div>
 
             {showCustomForm && (
-              <div className="border border-neutral-200 p-3 mb-3 space-y-2">
+              <div className="border border-white/6 p-3 mb-3 space-y-2">
                 <div className="flex items-center gap-3">
                   {customPreview && (
-                    <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-neutral-50 border border-neutral-200">
+                    <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-neutral-50 border border-white/6">
                       <Image src={customPreview} alt="Önizleme" fill sizes="56px" className="object-cover" />
                     </div>
                   )}
@@ -430,7 +430,7 @@ export default function NewOutfitPage() {
                   value={customLabel}
                   onChange={(e) => setCustomLabel(e.target.value.slice(0, MAX_LABEL_LENGTH))}
                   placeholder="Kısa etiket (ör. Annemden kalan kolye)"
-                  className="w-full p-2 border border-neutral-200 text-sm focus:outline-none focus:border-primary transition-colors"
+                  className="w-full p-2 border border-white/6 text-sm focus:outline-none focus:border-primary transition-colors"
                 />
                 <p className="text-xs text-gray-500 text-right">
                   {customLabel.length}/{MAX_LABEL_LENGTH}
@@ -462,7 +462,7 @@ export default function NewOutfitPage() {
                       type="button"
                       key={p.id}
                       onClick={() => toggleProduct(p.id)}
-                      className={`relative aspect-square rounded-md overflow-hidden border-2 ${
+                      className={`relative aspect-square overflow-hidden rounded-xl border-2 ${
                         selected ? "border-primary" : "border-transparent"
                       }`}
                     >
@@ -485,7 +485,7 @@ export default function NewOutfitPage() {
                 {customPieces.map((c) => (
                   <div
                     key={c.id}
-                    className="relative aspect-square overflow-hidden rounded-md border-2 border-dashed border-neutral-300"
+                    className="relative aspect-square overflow-hidden rounded-xl border-2 border-dashed border-white/10"
                   >
                     <Image src={c.previewUrl} alt={c.label} fill sizes="80px" className="object-cover" />
                     <span className="absolute top-0.5 left-0.5 bg-black/80 text-paper text-[8px] uppercase tracking-wide px-1 py-0.5">

@@ -132,8 +132,8 @@ export default function LoginForm() {
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-paper">
-      <div className="bg-paper p-8 rounded-xl shadow-sm border border-neutral-200 w-96 space-y-4">
-        <h1 className="text-xl font-serif font-bold">Neith&apos;e Hoş Geldin</h1>
+      <div className="bg-paper p-8 rounded-xl shadow-sm border border-white/6 w-96 space-y-4">
+        <h1 className="text-xl font-bold">Neith&apos;e Hoş Geldin</h1>
 
         {oauthError && (
           <p className="text-sm text-red-600 bg-red-50 p-3 rounded border border-red-200">
@@ -239,7 +239,7 @@ export default function LoginForm() {
         <button
           onClick={handleGoogleSignIn}
           disabled={loading}
-          className="w-full p-3 bg-white border border-neutral-300 rounded-md flex items-center justify-center gap-2 hover:bg-neutral-50 transition-colors disabled:opacity-50"
+          className="w-full p-3 bg-white/6 border border-white/10 rounded-xl flex items-center justify-center gap-2 hover:bg-white/10 transition-colors duration-150 disabled:opacity-40"
         >
           {/* Google G Logo */}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

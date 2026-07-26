@@ -84,7 +84,7 @@ export default function UserProfileCard({
       </div>
       <div>
         <div className="flex items-center gap-2">
-          <h2 className="text-3xl font-serif tracking-tight text-ink">{username}</h2>
+          <h2 className="text-3xl tracking-tight text-ink">{username}</h2>
           {account_type === "brand" && <BrandBadge />}
         </div>
         {sizeSummary && (
@@ -100,7 +100,7 @@ export default function UserProfileCard({
   );
 
   return (
-    <section className="bg-surface border border-neutral-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+    <section className="border border-white/6 bg-white/4 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-colors duration-200">
       <div className="relative overflow-hidden bg-black/5 p-7">
         <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white to-amber-100 opacity-60 pointer-events-none" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -125,7 +125,7 @@ export default function UserProfileCard({
         {isOwner && (
           <Link
             href="/profile/beden-pasaportu"
-            className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-black/5 px-5 py-4 transition-colors hover:border-primary"
+            className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-white/6 bg-black/5 px-5 py-4 transition-colors hover:border-primary"
           >
             <div>
               <p className="text-sm font-semibold text-ink">Beden Pasaportum</p>
@@ -155,10 +155,10 @@ export default function UserProfileCard({
             <Link
               key={outfit.id}
               href={`/outfit/${outfit.id}`}
-              className="group block overflow-hidden rounded-3xl border border-neutral-200 bg-black/5 transition-shadow hover:shadow-lg"
+              className="group block overflow-hidden rounded-3xl border border-white/6 bg-black/5 transition-shadow hover:shadow-lg"
             >
               <div className="relative h-56 overflow-hidden bg-gray-100">
-                <Image src={outfit.image_url} alt={outfit.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Image src={outfit.image_url} alt={outfit.title} fill className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100" />
               </div>
               <div className="p-4">
                 <p className="text-sm font-semibold text-ink">{outfit.title}</p>

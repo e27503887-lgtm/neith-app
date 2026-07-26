@@ -69,14 +69,14 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
   }, []);
 
   return (
-    <div id="global-trends" className={`bg-surface border border-neutral-200 p-4 ${compact ? "text-sm" : ""}`}>
+    <div id="global-trends" className={`border border-white/6 bg-white/4 p-4 ${compact ? "text-sm" : ""}`}>
       <h3 className="section-label mb-3">Dünyada Şu Anda Moda</h3>
 
       <div className="flex items-center gap-2 mb-3">
         <select
           value={regionFilter}
           onChange={(e) => setRegionFilter(e.target.value)}
-          className="text-xs border border-neutral-200 px-2 py-1 rounded"
+          className="text-xs border border-white/6 px-2 py-1 rounded"
         >
           <option value="all">Tüm Bölgeler</option>
           {[...new Set(trends.map((t) => t.region))].map((r) => (
@@ -87,7 +87,7 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
         <select
           value={sourceFilter}
           onChange={(e) => setSourceFilter(e.target.value)}
-          className="text-xs border border-neutral-200 px-2 py-1 rounded"
+          className="text-xs border border-white/6 px-2 py-1 rounded"
         >
           <option value="all">Tüm Kaynaklar</option>
           {[...new Set(trends.map((t) => t.source))].map((s) => (
@@ -99,7 +99,7 @@ export default function GlobalTrends({ compact = false }: { compact?: boolean })
       {loading ? (
         <div className="space-y-3">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="animate-pulse flex items-center gap-3">
+            <div key={i} className="motion-safe:animate-pulse flex items-center gap-3">
               <div className="w-12 h-12 bg-neutral-100 rounded-md" />
               <div className="flex-1">
                 <div className="h-3 bg-neutral-100 rounded w-3/4 mb-2" />

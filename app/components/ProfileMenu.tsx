@@ -78,14 +78,14 @@ export default function ProfileMenu({ targetUserId }: { targetUserId: string }) 
         onClick={() => setOpen((o) => !o)}
         aria-label="Profil seçenekleri"
         aria-expanded={open}
-        className="flex h-8 w-8 items-center justify-center border border-neutral-200 text-gray-500 hover:text-ink hover:border-primary transition-colors"
+        className="flex h-8 w-8 items-center justify-center border border-white/6 text-gray-500 hover:text-ink hover:border-primary transition-colors"
       >
         <MoreHorizontal size={16} />
       </button>
 
       {open && (
         <div
-          className="absolute right-0 mt-2 w-44 bg-surface border border-neutral-200 shadow-lg z-40"
+          className="absolute right-0 mt-2 w-44 border border-white/6 bg-white/4 shadow-lg z-40"
           role="menu"
         >
           <button

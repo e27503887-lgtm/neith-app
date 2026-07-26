@@ -17,7 +17,7 @@ export default function EloTierBadge({
   return (
     <span
       className={`text-[10px] uppercase tracking-wide font-medium px-2 py-1 ${
-        accentTier ? "bg-accent text-paper" : "bg-paper/90 text-ink"
+        accentTier ? "bg-accent text-paper" : "bg-black/50 backdrop-blur-md text-ink"
       } ${className}`}
     >
       {tier.label}

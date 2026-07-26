@@ -170,9 +170,9 @@ export default function TwinsPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6">
-        <div className="max-w-3xl mx-auto bg-surface border border-neutral-200 rounded-3xl p-8 shadow-sm">
-          <p className="text-gray-500">Yükleniyor...</p>
+      <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24">
+        <div className="max-w-3xl mx-auto border border-white/6 bg-white/4 rounded-3xl p-8 shadow-sm">
+          <p className="text-fg-muted">Yükleniyor...</p>
         </div>
       </main>
     );
@@ -180,10 +180,10 @@ export default function TwinsPage() {
 
   if (!userId) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6">
-        <div className="max-w-3xl mx-auto bg-surface border border-neutral-200 rounded-3xl p-8 shadow-sm">
-          <h1 className="text-2xl font-semibold text-ink">Stil İkizlerin</h1>
-          <p className="mt-4 text-gray-500">Bu sayfayı görmek için giriş yapmalısın.</p>
+      <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24">
+        <div className="max-w-3xl mx-auto border border-white/6 bg-white/4 rounded-3xl p-8 shadow-sm">
+          <h1 className="text-h3">Stil İkizlerin</h1>
+          <p className="mt-4 text-fg-muted">Bu sayfayı görmek için giriş yapmalısın.</p>
           <Link href="/login" className="btn-primary mt-6 inline-block">
             Giriş Yap
           </Link>
@@ -194,10 +194,10 @@ export default function TwinsPage() {
 
   if (!currentProfile) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6">
-        <div className="max-w-3xl mx-auto bg-surface border border-neutral-200 rounded-3xl p-8 shadow-sm">
-          <h1 className="text-2xl font-semibold text-ink">Stil İkizlerin</h1>
-          <p className="mt-4 text-gray-500">
+      <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24">
+        <div className="max-w-3xl mx-auto border border-white/6 bg-white/4 rounded-3xl p-8 shadow-sm">
+          <h1 className="text-h3">Stil İkizlerin</h1>
+          <p className="mt-4 text-fg-muted">
             Stil ikizlerini bulmak için beden ve stil bilgini tamamla.
           </p>
           <Link href="/profile/edit" className="btn-primary mt-6 inline-block">
@@ -209,19 +209,19 @@ export default function TwinsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 px-6 pb-12">
+    <main className="min-h-screen bg-canvas px-4 pt-20 md:px-6 md:pt-24 pb-12">
       <div className="max-w-6xl mx-auto">
-        <div className="bg-surface border border-neutral-200 rounded-3xl p-8 shadow-sm mb-8">
-          <h1 className="text-3xl font-serif tracking-tight text-ink">Stil İkizlerin</h1>
-          <p className="mt-3 text-gray-500">
+        <div className="border border-white/6 bg-white/4 rounded-3xl p-8 shadow-sm mb-8">
+          <h1 className="text-3xl tracking-tight text-fg">Stil İkizlerin</h1>
+          <p className="mt-3 text-fg-muted">
             Beden, ayakkabı ve stil etiketlerine göre en uygun ikiz adaylarını sana getiriyoruz.
           </p>
         </div>
 
         {candidates.length === 0 ? (
-          <div className="bg-surface border border-neutral-200 rounded-3xl p-8 shadow-sm text-center">
-            <p className="text-2xl font-semibold text-ink">Henüz stil ikizin katılmamış</p>
-            <p className="mt-4 text-gray-500">
+          <div className="border border-white/6 bg-white/4 rounded-3xl p-8 shadow-sm text-center">
+            <p className="text-h3">Henüz stil ikizin katılmamış</p>
+            <p className="mt-4 text-fg-muted">
               Henüz stil ikizin platforma katılmamış — arkadaşlarını davet et!
             </p>
             <Link href="/invite" className="btn-primary mt-6 inline-block">
@@ -233,7 +233,7 @@ export default function TwinsPage() {
             {candidates.map(({ candidate, score }) => (
               <div
                 key={candidate.id}
-                className="bg-surface border border-neutral-200 rounded-3xl p-6 shadow-sm"
+                className="border border-white/6 bg-white/4 rounded-3xl p-6 shadow-sm"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-4">
@@ -247,7 +247,7 @@ export default function TwinsPage() {
                           className="w-18 h-18 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="w-18 h-18 rounded-full bg-gray-200 flex items-center justify-center text-xl font-semibold text-gray-600">
+                        <div className="w-18 h-18 flex items-center justify-center rounded-full border border-white/10 bg-white/6 text-xl font-semibold text-fg">
                           {candidate.username?.[0]?.toUpperCase()}
                         </div>
                       )}
@@ -255,11 +255,11 @@ export default function TwinsPage() {
                     <div>
                       <Link
                         href={`/profile/${candidate.username}`}
-                        className="text-lg font-semibold text-ink hover:text-accent transition-colors"
+                        className="text-lg font-semibold text-fg transition-colors duration-150 hover:text-primary"
                       >
                         @{candidate.username}
                       </Link>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-fg-muted mt-1">
                         {formatMatchSummary(candidate, currentProfile)}
                       </p>
                     </div>
@@ -274,20 +274,20 @@ export default function TwinsPage() {
                       <Link
                         key={product.id}
                         href={`/product/${product.id}`}
-                        className="group block h-40 overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100"
+                        className="group block h-40 overflow-hidden rounded-3xl border border-white/6 bg-neutral-100"
                       >
                         <div className="relative h-full overflow-hidden bg-gray-100">
                           <Image
                             src={product.image_url}
                             alt={product.title}
                             fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                           />
                         </div>
                       </Link>
                     ))
                   ) : (
-                    <div className="col-span-full h-40 rounded-3xl border border-neutral-200 bg-neutral-100 flex items-center justify-center text-sm text-gray-500">
+                    <div className="col-span-full h-40 rounded-3xl border border-white/6 bg-neutral-100 flex items-center justify-center text-sm text-fg-muted">
                       Satışta ürün bulunamadı.
                     </div>
                   )}

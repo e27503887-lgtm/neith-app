@@ -132,18 +132,18 @@ export default function AdminTournamentPanel() {
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       {!active ? (
-        <div className="border border-neutral-200 p-6 text-center">
+        <div className="border border-white/6 p-6 text-center">
           <p className="text-sm text-gray-600 mb-4">Şu anda aktif bir turnuva yok.</p>
           <button type="button" onClick={handleStart} disabled={busy} className="btn-primary">
             {busy ? "Başlatılıyor..." : "Bu Haftanın Turnuvasını Başlat"}
           </button>
         </div>
       ) : (
-        <div className="border border-neutral-200 p-6">
+        <div className="border border-white/6 p-6">
           <div className="flex items-center justify-between gap-4 mb-6">
             <div>
               <p className="section-label mb-1">Aktif Turnuva</p>
-              <h3 className="font-serif text-xl text-ink">
+              <h3 className="text-xl text-ink">
                 {active.current_round ? ROUND_LABELS[active.current_round] : "—"}
               </h3>
             </div>
@@ -166,7 +166,7 @@ export default function AdminTournamentPanel() {
                     return (
                       <div
                         key={match.id}
-                        className="flex items-center gap-3 border border-neutral-200 px-3 py-2 text-sm"
+                        className="flex items-center gap-3 border border-white/6 px-3 py-2 text-sm"
                       >
                         <MiniOutfit outfit={a} />
                         <span className="text-xs text-gray-500 w-16 text-center shrink-0">
@@ -193,7 +193,7 @@ export default function AdminTournamentPanel() {
         {history.length === 0 ? (
           <p className="text-sm text-gray-500">Henüz tamamlanmış turnuva yok.</p>
         ) : (
-          <div className="divide-y divide-neutral-200 border border-neutral-200">
+          <div className="divide-y divide-white/6 border border-white/6">
             {history.map((t) => {
               const champion = t.champion_outfit_id
                 ? outfitsById.get(String(t.champion_outfit_id))

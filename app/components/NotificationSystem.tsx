@@ -45,7 +45,7 @@ function ToastItem({
 
   return (
     <div
-      className={`flex items-start gap-3 bg-surface border border-neutral-200 px-4 py-3 shadow-[0_2px_14px_rgba(0,0,0,0.08)] transition-all duration-300 ${
+      className={`flex items-start gap-3 border border-white/6 bg-white/4 px-4 py-3 transition-colors duration-200 ${
         visible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
       }`}
     >

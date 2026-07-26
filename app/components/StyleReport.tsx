@@ -63,9 +63,9 @@ export default function StyleReport({ outfits }: { outfits: { style_tag: string 
   }
 
   return (
-    <section className="border border-neutral-200 bg-surface p-6 md:p-8">
+    <section className="border border-white/6 bg-surface p-6 md:p-8">
       <p className="section-label mb-2">Stil Karnesi</p>
-      <h2 className="font-serif italic text-3xl text-ink mb-6">Tarzını Analiz Ettik</h2>
+      <h2 className="italic text-3xl text-ink mb-6">Tarzını Analiz Ettik</h2>
 
       {breakdown.length === 0 ? (
         <p className="text-sm text-gray-500">
@@ -92,7 +92,7 @@ export default function StyleReport({ outfits }: { outfits: { style_tag: string 
             ))}
           </div>
 
-          <div className="mt-6 divide-y divide-neutral-200">
+          <div className="mt-6 divide-y divide-white/6">
             {breakdown.map((b, i) => (
               <div
                 key={b.tag}

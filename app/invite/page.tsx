@@ -84,19 +84,19 @@ export default function InvitePage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-16 pt-20 md:px-6 md:pt-24">
       <div className="max-w-lg mx-auto text-center">
         <p className="section-label inline-flex">Arkadaşını Davet Et</p>
-        <h1 className="mt-3 font-serif text-3xl text-ink tracking-tight">
+        <h1 className="mt-3 text-h2">
           Neith&apos;i sevdiklerinle paylaş
         </h1>
-        <p className="mt-3 text-sm text-gray-600 font-serif italic">
+        <p className="mt-3 text-sm text-fg-muted italic">
           Davet ettiğin her arkadaşınla ikiniz de Davetçi rozetini kazanın.
         </p>
 
-        <div className="border border-neutral-200 p-6 mt-8 text-left">
-          <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">Davet Linkin</p>
-          <p className="font-medium text-sm text-ink break-all">{inviteUrl}</p>
+        <div className="border border-white/6 p-6 mt-8 text-left">
+          <p className="text-xs uppercase tracking-wide text-fg-muted mb-2">Davet Linkin</p>
+          <p className="font-medium text-sm text-fg break-all">{inviteUrl}</p>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-5">
             <button
@@ -117,7 +117,7 @@ export default function InvitePage() {
             <button
               type="button"
               onClick={handleShare}
-              className="flex-1 inline-flex items-center justify-center gap-2 border border-neutral-300 text-ink text-xs uppercase tracking-widest font-medium px-6 py-3 transition-colors hover:border-primary"
+              className="flex-1 inline-flex items-center justify-center gap-2 border border-neutral-300 text-fg text-xs uppercase tracking-widest font-medium px-6 py-3 transition-colors hover:border-primary"
             >
               <Share2 size={14} strokeWidth={1.5} /> Paylaş
             </button>
@@ -125,8 +125,8 @@ export default function InvitePage() {
         </div>
 
         <div className="mt-10">
-          <p className="text-sm text-gray-600">
-            <span className="font-medium text-ink">{invitedUsers.length}</span> kişi senin davetinle katıldı
+          <p className="text-sm text-fg-muted">
+            <span className="font-medium text-fg">{invitedUsers.length}</span> kişi senin davetinle katıldı
           </p>
 
           {invitedUsers.length > 0 ? (
@@ -146,18 +146,18 @@ export default function InvitePage() {
                       className="w-11 h-11 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-11 h-11 rounded-full bg-gray-200 flex items-center justify-center text-sm font-semibold text-gray-600">
+                    <div className="w-11 h-11 rounded-full bg-gray-200 flex items-center justify-center text-sm font-semibold text-fg-muted">
                       {u.username?.[0]?.toUpperCase()}
                     </div>
                   )}
-                  <span className="text-[11px] text-gray-500 truncate w-full text-center">
+                  <span className="text-[11px] text-fg-muted truncate w-full text-center">
                     @{u.username}
                   </span>
                 </Link>
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-2 mt-6 text-gray-500">
+            <div className="flex flex-col items-center gap-2 mt-6 text-fg-muted">
               <Users size={24} strokeWidth={1} />
               <p className="text-sm">Henüz kimseyi davet etmedin.</p>
             </div>

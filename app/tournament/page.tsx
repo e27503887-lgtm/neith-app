@@ -138,34 +138,34 @@ export default function TournamentPage() {
   const selectedMatch = matches.find((m) => String(m.id) === String(selectedMatchId)) ?? null;
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-16 pt-20 md:px-6 md:pt-24">
       <div className="max-w-3xl mx-auto">
-        <div className="mb-10 border-b border-neutral-200 pb-8">
+        <div className="mb-10 border-b border-white/6 pb-8">
           <p className="section-label mb-2">Haftalık Turnuva</p>
-          <h1 className="font-serif text-4xl text-ink tracking-tight">Kombin Turnuvası</h1>
-          <p className="text-gray-500 text-sm mt-3 max-w-xl">
+          <h1 className="text-4xl text-fg tracking-tight">Kombin Turnuvası</h1>
+          <p className="text-fg-muted text-sm mt-3 max-w-xl">
             Çeyrek final, yarı final ve finalle haftanın en beğenilen kombinini topluluk seçer.
           </p>
         </div>
 
         {tournament === undefined ? (
-          <p className="text-sm text-gray-500">Yükleniyor...</p>
+          <p className="text-sm text-fg-muted">Yükleniyor...</p>
         ) : tournament ? (
           <div className="space-y-10">
             {champion && (
-              <section className="border border-accent/40 bg-surface p-6 md:p-10 text-center">
+              <section className="rounded-2xl border border-primary/25 bg-primary-wash p-6 text-center md:p-10">
                 <p className="section-label mb-4 justify-center">🏆 Haftanın İkonu</p>
                 <Link href={`/outfit/${champion.id}`} className="inline-block group">
-                  <div className="relative w-48 aspect-[3/4] mx-auto overflow-hidden border border-neutral-200">
+                  <div className="relative w-48 aspect-[3/4] mx-auto overflow-hidden border border-white/6">
                     <Image
                       src={champion.image_url}
                       alt={champion.title}
                       fill
                       sizes="192px"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                     />
                   </div>
-                  <p className="font-serif text-xl text-ink mt-4 group-hover:text-accent transition-colors">
+                  <p className="text-xl text-fg mt-4 transition-colors duration-150 group-hover:text-primary">
                     @{champion.username ?? "bilinmeyen"}
                   </p>
                 </Link>
@@ -173,7 +173,7 @@ export default function TournamentPage() {
             )}
 
             <div>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-4">
+              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-fg-subtle">
                 Şu an: {tournament.current_round ? ROUND_LABELS[tournament.current_round] : "—"}
               </p>
 
@@ -181,9 +181,9 @@ export default function TournamentPage() {
                 {ROUND_ORDER.map((round, roundIndex) => (
                   <div
                     key={round}
-                    className={roundIndex > 0 ? "sm:border-l sm:border-neutral-200 sm:pl-6" : ""}
+                    className={roundIndex > 0 ? "sm:border-l sm:border-white/6 sm:pl-6" : ""}
                   >
-                    <p className="font-serif italic text-lg text-ink mb-3">{ROUND_LABELS[round]}</p>
+                    <p className="italic text-lg text-fg mb-3">{ROUND_LABELS[round]}</p>
                     <div className="space-y-4">
                       {matches
                         .filter((m) => m.round === round)
@@ -217,19 +217,19 @@ export default function TournamentPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {history.map((h) => (
                     <Link key={String(h.tournamentId)} href={`/outfit/${h.outfit.id}`} className="group block">
-                      <div className="relative aspect-[3/4] overflow-hidden border border-neutral-200 bg-neutral-50">
+                      <div className="relative aspect-[3/4] overflow-hidden border border-white/6 bg-neutral-50">
                         <Image
                           src={h.outfit.image_url}
                           alt={h.outfit.title}
                           fill
                           sizes="(min-width: 640px) 25vw, 50vw"
-                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                         />
                       </div>
-                      <p className="text-xs text-gray-500 mt-1.5">
+                      <p className="text-xs text-fg-muted mt-1.5">
                         {h.completedAt ? new Date(h.completedAt).toLocaleDateString("tr-TR") : ""}
                       </p>
-                      <p className="text-sm text-ink group-hover:text-accent transition-colors">
+                      <p className="text-sm text-fg transition-colors duration-150 group-hover:text-primary">
                         @{h.outfit.username ?? "bilinmeyen"}
                       </p>
                     </Link>
@@ -280,7 +280,7 @@ function BracketMatchCard({
 
   if (!a || !b) {
     return (
-      <div className="border border-dashed border-neutral-200 px-3 py-4 text-center text-xs text-gray-400">
+      <div className="border border-dashed border-white/6 px-3 py-4 text-center text-xs text-gray-400">
         Belirlenecek
       </div>
     );
@@ -293,7 +293,7 @@ function BracketMatchCard({
     <button
       type="button"
       onClick={onOpen}
-      className="w-full border border-neutral-200 hover:border-primary transition-colors p-2.5 text-left"
+      className="w-full border border-white/6 hover:border-primary transition-colors p-2.5 text-left"
     >
       <div className="flex items-center gap-2">
         <span className="relative w-9 h-9 shrink-0 overflow-hidden bg-neutral-100">
@@ -309,7 +309,7 @@ function BracketMatchCard({
           <div className="h-full bg-accent" style={{ width: `${pct.a}%` }} />
         </div>
       ) : (
-        <p className="text-[10px] uppercase tracking-wide text-gray-500 mt-2">Oy ver</p>
+        <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Oy ver</p>
       )}
     </button>
   );

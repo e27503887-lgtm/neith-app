@@ -50,7 +50,7 @@ function EmptyCollageCell({
       className="flex aspect-square items-center justify-center bg-dark-2"
       aria-hidden
     >
-      <span className="font-serif text-2xl text-neutral-300 select-none">N</span>
+      <span className="text-2xl text-neutral-300 select-none">N</span>
     </div>
   );
 }

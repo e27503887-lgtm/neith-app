@@ -80,7 +80,7 @@ export default async function JoinPage({ params }: Props) {
         </div>
 
         <div>
-          <h1 className="font-serif text-2xl text-ink">
+          <h1 className="text-2xl text-ink">
             @{inviter.username} seni Neith&apos;e davet etti
           </h1>
           <p className="text-gray-500 text-sm mt-3">

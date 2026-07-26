@@ -34,9 +34,9 @@ export default function BrandSplash() {
         fading ? "opacity-0" : "opacity-100"
       }`}
     >
-      <span className="font-serif text-4xl tracking-wide text-ink">Neith</span>
+      <span className="text-4xl tracking-wide text-ink">Neith</span>
       <span className="mt-4 block w-24 h-px bg-neutral-200 overflow-hidden">
-        <span className="block h-full w-full bg-accent animate-splash-line" />
+        <span className="block h-full w-full bg-accent motion-safe:animate-splash-line" />
       </span>
     </div>
   );

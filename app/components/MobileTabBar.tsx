@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { Home, Store, ShoppingBag, Plus, Tag, Shirt, Camera } from "lucide-react";
 import { openComposePost } from "../utils/composeEvents";
 
@@ -23,11 +22,17 @@ const MENU_OPTIONS = [
   { key: "story", label: "Gönderi Paylaş", icon: Camera, href: null },
 ] as const;
 
-// Measured: the "+" button's visual center sits ~44px above the viewport bottom.
-const PLUS_BUTTON_CENTER_OFFSET = 44;
-const OPTION_STACK_GAP = 56;
-
-// CSS geçişli menü — framer-motion'sız (mobil JS bütçesi).
+/**
+ * Yüzen kapsül navigasyon (yalnızca <md).
+ *
+ * Eski devasa sarı butonlu, kenardan kenara uzanan opak çubuk kaldırıldı.
+ * Yerine: ekranın altında yüzen, cam efektli (backdrop-blur), hairline
+ * kenarlı ince bir kapsül. Aktif sekme gösterimi renk + arka plan ışığıyla
+ * yapılır; hiçbir yerde box-shadow veya yaylanma yoktur.
+ *
+ * Bilinçli olarak framer-motion kullanılmaz — mobil JS bütçesi ve INP.
+ * Tüm geçişler GPU hızlandırmalı CSS (opacity/transform).
+ */
 export default function MobileTabBar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -49,88 +54,93 @@ export default function MobileTabBar() {
       <Link
         key={item.href}
         href={item.href}
-        className={`flex flex-1 flex-col items-center justify-center gap-1 ${
-          active ? "text-primary" : "text-muted"
+        aria-current={active ? "page" : undefined}
+        // min-h-11 → 44px dokunma alanı garantisi
+        className={`flex h-11 flex-1 items-center justify-center rounded-xl transition-colors duration-150 ${
+          active
+            ? "bg-white/6 text-primary"
+            : "text-fg-muted hover:text-fg"
         }`}
       >
-        <Icon
-          size={20}
-          strokeWidth={2}
-          fill={active ? "rgba(0,188,240,0.25)" : "none"}
-        />
-        <span className="text-[10px] uppercase tracking-wide">{item.label}</span>
-        {/* Aktif sekme göstergesi: ikon/etiket altında 4px turkuaz nokta. */}
-        <span
-          className={`h-1 w-1 rounded-full bg-primary ${active ? "opacity-100" : "opacity-0"}`}
-          aria-hidden
-        />
+        <Icon size={20} strokeWidth={1.75} aria-hidden />
+        <span className="sr-only">{item.label}</span>
       </Link>
     );
   }
 
   return (
     <>
-      <div
-        className={`md:hidden fixed inset-0 z-40 bg-black/60 transition-opacity duration-200 ${
-          menuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
+      {/* Menü açıkken arkaplanı karartan katman — tıklanınca kapanır. */}
+      <button
+        type="button"
+        aria-label="Menüyü kapat"
+        tabIndex={menuOpen ? 0 : -1}
         onClick={() => setMenuOpen(false)}
+        className={`md:hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm transition-opacity duration-200 ease-in-out ${
+          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
       />
 
-      <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-50 flex items-stretch bg-paper border-t border-neutral-200"
-        style={{ height: "4rem", paddingBottom: "env(safe-area-inset-bottom)" }}
+      {/* Açılır aksiyonlar: kapsülün üstünde dikey yığın. */}
+      <div
+        className="md:hidden fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4"
+        style={{ bottom: "calc(5.25rem + env(safe-area-inset-bottom))" }}
       >
-        {LEFT_ITEMS.map(renderItem)}
-
-        <div className="relative flex flex-1 flex-col items-center justify-center">
-          {MENU_OPTIONS.map((option, index) => {
-            const Icon = option.icon;
-            return (
-              <div
-                key={option.key}
-                className={`absolute left-1/2 -translate-x-1/2 transition-all duration-200 ease-out ${
-                  menuOpen ? "opacity-100 scale-100" : "opacity-0 scale-50 pointer-events-none"
-                }`}
-                style={{
-                  bottom: PLUS_BUTTON_CENTER_OFFSET + (index + 1) * OPTION_STACK_GAP,
-                  transitionDelay: menuOpen ? `${index * 50}ms` : "0ms",
-                }}
-              >
-                <span className="absolute right-full mr-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-dark-3 text-light text-[11px] px-2.5 py-1 shadow">
-                  {option.label}
-                </span>
-                <button
-                  type="button"
-                  aria-label={option.label}
-                  tabIndex={menuOpen ? 0 : -1}
-                  onClick={() => handleOptionClick(option)}
-                  className="relative flex items-center justify-center w-11 h-11 rounded-full shadow-md bg-dark-3 text-primary transition-colors"
-                >
-                  <Icon size={18} strokeWidth={2} />
-                </button>
-              </div>
-            );
-          })}
-
-          <button
-            type="button"
-            aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-            className="flex items-center justify-center w-12 h-12 -mt-6 rounded-full bg-accent-yellow text-dark shadow-[0_4px_16px_rgba(255,229,86,0.45)]"
-          >
-            <span
-              className={`flex items-center justify-center transition-transform duration-200 ease-out ${
-                menuOpen ? "rotate-45" : "rotate-0"
+        {MENU_OPTIONS.map((option, index) => {
+          const Icon = option.icon;
+          return (
+            <button
+              key={option.key}
+              type="button"
+              tabIndex={menuOpen ? 0 : -1}
+              aria-hidden={!menuOpen}
+              onClick={() => handleOptionClick(option)}
+              style={{
+                transitionDelay: menuOpen
+                  ? `${(MENU_OPTIONS.length - 1 - index) * 40}ms`
+                  : "0ms",
+              }}
+              className={`flex h-11 w-full max-w-64 items-center gap-3 rounded-2xl border border-white/8 bg-white/6 px-4 text-sm font-medium text-fg backdrop-blur-xl transition-all duration-150 ease-in-out active:bg-white/10 ${
+                menuOpen
+                  ? "translate-y-0 opacity-100"
+                  : "pointer-events-none translate-y-1 opacity-0"
               }`}
             >
-              <Plus size={22} strokeWidth={2.5} />
-            </span>
-          </button>
-        </div>
+              <Icon size={17} strokeWidth={1.75} className="text-primary" aria-hidden />
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
 
-        {RIGHT_ITEMS.map(renderItem)}
+      <nav
+        aria-label="Ana navigasyon"
+        className="md:hidden fixed inset-x-0 z-50 flex justify-center px-4"
+        style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+      >
+        <div className="flex w-full max-w-sm items-center gap-1 rounded-2xl border border-white/8 bg-black/70 p-1.5 backdrop-blur-xl">
+          {LEFT_ITEMS.map(renderItem)}
+
+          {/* Birincil aksiyon: tek aksan rengi, dönen ışıklı kenarlık. */}
+          <button
+            type="button"
+            aria-label={menuOpen ? "Menüyü kapat" : "Paylaş menüsünü aç"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="btn-glow mx-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-ink transition-colors duration-150 hover:bg-primary-hover"
+          >
+            <Plus
+              size={20}
+              strokeWidth={2.25}
+              aria-hidden
+              className={`motion-safe:transition-transform duration-200 ease-in-out ${
+                menuOpen ? "rotate-45" : "rotate-0"
+              }`}
+            />
+          </button>
+
+          {RIGHT_ITEMS.map(renderItem)}
+        </div>
       </nav>
     </>
   );

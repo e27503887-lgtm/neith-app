@@ -259,7 +259,7 @@ export default function AdminPage() {
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
           <p className="section-label">Yönetici</p>
-          <h1 className="font-serif text-3xl text-ink mt-2">Kontrol Paneli</h1>
+          <h1 className="text-3xl text-ink mt-2">Kontrol Paneli</h1>
           <p className="text-sm text-gray-500 mt-2">
             {loadingData
               ? "Yükleniyor..."
@@ -269,7 +269,7 @@ export default function AdminPage() {
 
         <AiUsageBanner />
 
-        <div className="flex gap-6 border-b border-neutral-200 mb-6">
+        <div className="flex gap-6 border-b border-white/6 mb-6">
           {tabs.map((t) => (
             <button
               key={t.key}
@@ -289,7 +289,7 @@ export default function AdminPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Başlığa göre ara..."
-            className="w-full max-w-sm mb-6 p-2.5 border border-neutral-200 text-sm focus:outline-none focus:border-primary transition-colors"
+            className="w-full max-w-sm mb-6 p-2.5 border border-white/6 text-sm focus:outline-none focus:border-primary transition-colors"
           />
         )}
 
@@ -304,7 +304,7 @@ export default function AdminPage() {
         ) : (
           <>
             {tab === "products" && (
-              <div className="border border-neutral-200 divide-y divide-neutral-200">
+              <div className="border border-white/6 divide-y divide-white/6">
                 {filteredProducts.length === 0 && <p className="p-6 text-sm text-gray-500">İlan bulunamadı.</p>}
                 {filteredProducts.map((product) => (
                   <div key={product.id} className="flex items-center gap-4 p-3">
@@ -333,7 +333,7 @@ export default function AdminPage() {
             )}
 
             {tab === "outfits" && (
-              <div className="border border-neutral-200 divide-y divide-neutral-200">
+              <div className="border border-white/6 divide-y divide-white/6">
                 {filteredOutfits.length === 0 && <p className="p-6 text-sm text-gray-500">Kombin bulunamadı.</p>}
                 {filteredOutfits.map((outfit) => (
                   <div key={outfit.id} className="flex items-center gap-4 p-3">
@@ -359,7 +359,7 @@ export default function AdminPage() {
             )}
 
             {tab === "applications" && (
-              <div className="border border-neutral-200 divide-y divide-neutral-200">
+              <div className="border border-white/6 divide-y divide-white/6">
                 {applications.length === 0 && <p className="p-6 text-sm text-gray-500">Başvuru bulunamadı.</p>}
                 {applications.map((application) => (
                   <div key={application.id} className="flex flex-col gap-3 p-4">

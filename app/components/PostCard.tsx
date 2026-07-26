@@ -54,21 +54,21 @@ export default function PostCard({
     caption.split("\n").length > CAPTION_CLAMP_LINES;
 
   return (
-    <article className="w-full border-b border-[#e1e1e1] px-4 py-5 md:hover:bg-zinc-50 transition-colors">
+    <article className="w-full border-b border-white/6 px-4 py-5 transition-colors duration-200 ease-in-out md:hover:bg-white/2">
       <div className="flex gap-3">
         <Link href={`/profile/${post.username}`} className="shrink-0">
           {post.avatar_url ? (
             <Image
               src={post.avatar_url}
-              alt={post.username}
+              alt=""
               width={40}
               height={40}
-              className="w-10 h-10 rounded-full object-cover border border-neutral-200"
+              className="h-10 w-10 rounded-full border border-white/10 object-cover"
             />
           ) : (
-            <div className="w-10 h-10 rounded-full bg-gray-200 border border-neutral-200 flex items-center justify-center text-sm font-semibold text-gray-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/6 text-sm font-semibold text-fg">
               {post.username?.[0]?.toUpperCase()}
-            </div>
+            </span>
           )}
         </Link>
 
@@ -76,15 +76,15 @@ export default function PostCard({
           <div className="flex items-center gap-2">
             <Link
               href={`/profile/${post.username}`}
-              className="flex min-w-0 items-center gap-1.5 hover:text-accent transition-colors"
+              className="flex min-w-0 items-center gap-1.5 transition-colors duration-150"
             >
-              <span className="truncate font-sans text-sm font-medium text-ink">
+              <span className="truncate text-sm font-medium tracking-[-0.011em] text-fg">
                 {post.username}
               </span>
               {post.account_type === "brand" && <BrandBadge />}
             </Link>
 
-            <span className="ml-auto flex shrink-0 items-center gap-2 text-xs text-gray-500">
+            <span className="ml-auto flex shrink-0 items-center gap-2 text-xs text-fg-subtle">
               {post.has_tag && <ShoppingBag size={11} strokeWidth={1.5} />}
               {/* Relatif zaman sunucu ve istemcide saniye farkıyla değişebilir —
                   hydration uyuşmazlığı uyarısını bastır. */}
@@ -108,7 +108,7 @@ export default function PostCard({
             <div className="mt-0.5">
               <Link href={`/post/${post.id}`} className="block">
                 <p
-                  className={`font-sans text-[15px] leading-[1.5] text-ink whitespace-pre-wrap ${
+                  className={`whitespace-pre-wrap text-[15px] leading-[1.55] tracking-[-0.011em] text-fg-body ${
                     captionTooLong ? "line-clamp-4" : ""
                   }`}
                 >
@@ -118,7 +118,7 @@ export default function PostCard({
               {captionTooLong && (
                 <Link
                   href={`/post/${post.id}`}
-                  className="text-sm text-accent hover:underline underline-offset-4 transition-colors"
+                  className="inline-flex min-h-8 items-center text-sm text-primary transition-colors duration-150 hover:text-primary-hover"
                 >
                   devamını gör
                 </Link>

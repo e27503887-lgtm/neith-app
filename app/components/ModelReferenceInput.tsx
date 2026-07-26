@@ -13,7 +13,7 @@ export default function ModelReferenceInput({
 }) {
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-2">Model bilgisi (opsiyonel)</p>
+      <p className="text-sm font-medium text-fg-body mb-2">Model bilgisi (opsiyonel)</p>
       <div className="flex gap-2">
         <input
           type="number"
@@ -22,14 +22,14 @@ export default function ModelReferenceInput({
           value={heightCm ?? ""}
           onChange={(e) => onHeightChange(e.target.value === "" ? null : Number(e.target.value))}
           placeholder="Modelin boyu (cm)"
-          className="flex-1 min-w-0 p-2 border border-neutral-300 rounded-md text-sm"
+          className="flex-1 min-w-0 min-h-11 rounded-xl border border-white/8 p-2 text-sm"
         />
         <input
           type="text"
           value={sizeWorn ?? ""}
           onChange={(e) => onSizeChange(e.target.value === "" ? null : e.target.value)}
           placeholder="Giydiği beden"
-          className="w-28 shrink-0 p-2 border border-neutral-300 rounded-md text-sm"
+          className="w-28 shrink-0 min-h-11 rounded-xl border border-white/8 p-2 text-sm"
         />
       </div>
     </div>

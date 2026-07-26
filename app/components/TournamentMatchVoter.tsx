@@ -82,7 +82,7 @@ export default function TournamentMatchVoter({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-surface border border-neutral-200 p-6"
+        className="w-full max-w-lg border border-white/6 bg-white/4 p-6"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-label="Turnuva maçı"
@@ -116,8 +116,8 @@ export default function TournamentMatchVoter({
                 onClick={() => handlePick(outfit)}
                 disabled={phase !== "idle" || busy}
                 aria-label={`${outfit.title} kombinine oy ver`}
-                className={`group relative overflow-hidden border text-left transition-all duration-300 ${
-                  isChosen ? "border-accent ring-1 ring-accent scale-[1.02]" : "border-neutral-200"
+                className={`group relative overflow-hidden border text-left transition-colors duration-200 ${
+                  isChosen ? "border-accent ring-1 ring-accent scale-[1.02]" : "border-white/6"
                 } ${phase === "reveal" && !isChosen ? "opacity-70" : ""}`}
               >
                 <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
@@ -142,7 +142,7 @@ export default function TournamentMatchVoter({
                     </div>
                     <div className="h-1 w-full bg-neutral-100 overflow-hidden mb-2">
                       <div
-                        className="h-full bg-accent transition-[width] duration-500 ease-out"
+                        className="h-full bg-primary motion-safe:transition-[width] motion-safe:duration-200 ease-in-out"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -181,7 +181,7 @@ export default function TournamentMatchVoter({
         {error && <p className="text-sm text-red-600 dark:text-red-400 mt-3">{error}</p>}
 
         {phase === "idle" && (
-          <p className="font-serif italic text-xs text-gray-500 mt-4 text-center">
+          <p className="italic text-xs text-gray-500 mt-4 text-center">
             Dokun, tarafını seç — sonucu ve kimin paylaştığını hemen ardından gör.
           </p>
         )}

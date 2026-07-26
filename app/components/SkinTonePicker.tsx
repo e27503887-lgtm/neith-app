@@ -22,8 +22,8 @@ export default function SkinTonePicker({
 
   return (
     <div>
-      <p className="text-sm font-medium text-gray-700 mb-1">Cilt Alt Tonu</p>
-      <p className="text-xs text-gray-500 mb-2">
+      <p className="text-sm font-medium text-fg-body mb-1">Cilt Alt Tonu</p>
+      <p className="text-xs text-fg-muted mb-2">
         Bu bilgi asla görünmez, yalnızca sana özel renk önerilerini iyileştirir.
       </p>
       <div className="flex flex-wrap items-center gap-2">
@@ -32,10 +32,10 @@ export default function SkinTonePicker({
           return (
             <span
               key={option.value}
-              className={`inline-flex items-center gap-1 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+              className={`inline-flex items-center gap-1 inline-flex min-h-11 items-center rounded-xl border px-3.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-150 ease-in-out ${
                 selected
-                  ? "bg-primary text-dark border-primary"
-                  : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+                  ? "border-primary bg-primary text-primary-ink"
+                  : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
               }`}
             >
               <button type="button" onClick={() => onChange(selected ? null : option.value)}>
@@ -50,10 +50,10 @@ export default function SkinTonePicker({
         <button
           type="button"
           onClick={() => onChange(null)}
-          className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-300 ${
+          className={`inline-flex min-h-11 items-center rounded-xl border px-3.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors duration-150 ease-in-out ${
             value === null
-              ? "border-primary text-ink"
-              : "border-neutral-300 text-gray-500 hover:border-primary hover:text-ink"
+              ? "border-primary text-fg"
+              : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
           }`}
         >
           Belirtmek istemiyorum
@@ -63,13 +63,13 @@ export default function SkinTonePicker({
       <button
         type="button"
         onClick={() => setHelpOpen((open) => !open)}
-        className="mt-2 inline-flex items-center gap-1 text-xs text-gray-500 hover:text-accent transition-colors"
+        className="mt-2 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-accent transition-colors"
       >
         <HelpCircle size={12} strokeWidth={1.5} />
         Emin değil misin?
       </button>
       {helpOpen && (
-        <p className="mt-1.5 text-xs text-gray-500 leading-5 max-w-md">{SKIN_UNDERTONE_HELP}</p>
+        <p className="mt-1.5 text-xs text-fg-muted leading-5 max-w-md">{SKIN_UNDERTONE_HELP}</p>
       )}
     </div>
   );

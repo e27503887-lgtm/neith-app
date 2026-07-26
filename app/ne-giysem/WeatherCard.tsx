@@ -22,7 +22,7 @@ export default function WeatherCard({
 }) {
   if (loading) {
     return (
-      <div className="h-12 w-56 rounded-lg bg-dark-2 border border-dark-3 animate-pulse" />
+      <div className="h-12 w-56 rounded-lg bg-dark-2 border border-dark-3 motion-safe:animate-pulse" />
     );
   }
   if (!context || context.summary_tr == null) return null;

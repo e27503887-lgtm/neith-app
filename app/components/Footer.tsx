@@ -1,22 +1,30 @@
 import Link from "next/link";
 
+const LEGAL_LINKS = [
+  { href: "/legal/kvkk", label: "KVKK" },
+  { href: "/legal/kullanim-kosullari", label: "Kullanım Koşulları" },
+  { href: "/legal/cerezler", label: "Çerezler" },
+];
+
 export default function Footer() {
   return (
-    <footer className="border-t border-neutral-200 mt-16 py-8 px-6">
-      <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-gray-500">
-        <span>© 2026 Neith</span>
-        <span aria-hidden="true">·</span>
-        <Link href="/legal/kvkk" className="hover:text-ink transition-colors">
-          KVKK
-        </Link>
-        <span aria-hidden="true">·</span>
-        <Link href="/legal/kullanim-kosullari" className="hover:text-ink transition-colors">
-          Kullanım Koşulları
-        </Link>
-        <span aria-hidden="true">·</span>
-        <Link href="/legal/cerezler" className="hover:text-ink transition-colors">
-          Çerezler
-        </Link>
+    <footer className="mt-24 border-t border-white/6">
+      <div className="mx-auto flex max-w-[100rem] flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row md:px-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
+          © 2026 Neith
+        </p>
+
+        <nav aria-label="Yasal" className="flex flex-wrap items-center justify-center gap-1">
+          {LEGAL_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="inline-flex min-h-11 items-center rounded-lg px-3 text-xs text-fg-muted transition-colors duration-150 ease-in-out hover:text-fg"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );

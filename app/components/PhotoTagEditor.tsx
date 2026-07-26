@@ -118,8 +118,8 @@ export default function PhotoTagEditor({
                 aria-label={tag.title}
                 className="relative flex h-7 w-7 items-center justify-center"
               >
-                <span className="absolute inline-flex h-full w-full rounded-full bg-white/70 animate-ping" />
-                <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white shadow-md">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-white/70 motion-safe:animate-ping" />
+                <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-fg">
                   <span className="h-2.5 w-2.5 rounded-full bg-primary" />
                 </span>
               </button>
@@ -142,7 +142,7 @@ export default function PhotoTagEditor({
 
           {pendingPoint && (
             <div
-              className={`absolute z-10 w-56 max-w-[70vw] -translate-x-1/2 border border-neutral-200 bg-surface p-2 shadow-lg ${
+              className={`absolute z-10 w-56 max-w-[70vw] -translate-x-1/2 border border-white/6 bg-surface p-2 shadow-lg ${
                 pendingPoint.y > 60 ? "-translate-y-full -mt-2" : "mt-2"
               }`}
               style={{ left: `${pendingPoint.x}%`, top: `${pendingPoint.y}%` }}
@@ -165,7 +165,7 @@ export default function PhotoTagEditor({
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Ürün ara..."
-                    className="mb-2 w-full border border-neutral-200 p-2 text-sm transition-colors focus:border-primary focus:outline-none"
+                    className="mb-2 w-full border border-white/6 p-2 text-sm transition-colors focus:border-primary focus:outline-none"
                   />
                   <div className="flex max-h-48 flex-col gap-1 overflow-y-auto">
                     {filteredProducts.length === 0 ? (

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import PageHeader from "../components/ui/PageHeader";
 import { supabase } from "../utils/supabase";
 
 // Liste build anında donmasın: en fazla 60 sn eski veriyle sunulur (ISR).
@@ -34,12 +35,9 @@ export default async function BrandsPage() {
   }));
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-24 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-24 pt-20 md:px-6 md:pt-24">
       <div className="max-w-5xl mx-auto">
-        <div className="mb-16 border-b border-neutral-200 pb-8">
-          <p className="text-xs uppercase tracking-[0.24em] text-neutral-500 mb-2">Marka Vitrini</p>
-          <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-ink">Markalar</h1>
-        </div>
+        <PageHeader eyebrow="Marka Vitrini" title="Markalar" />
 
         {brands.length === 0 ? (
           <p className="text-neutral-500 text-sm">Henüz vitrine çıkan bir marka yok.</p>
@@ -57,14 +55,14 @@ export default async function BrandsPage() {
                     alt={brand.username}
                     fill
                     sizes="(min-width: 1024px) 960px, 100vw"
-                    className="object-cover grayscale transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="object-cover grayscale motion-safe:transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 ) : (
                   <div className="absolute inset-0 bg-neutral-200" />
                 )}
-                <div className="absolute inset-0 bg-black/35 transition-colors duration-500 group-hover:bg-black/45" />
+                <div className="absolute inset-0 bg-black/40 transition-colors duration-200 ease-in-out group-hover:bg-black/25" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-                  <h2 className="font-serif text-4xl md:text-5xl text-white tracking-tight">
+                  <h2 className="text-4xl md:text-5xl text-white tracking-tight">
                     {brand.username}
                   </h2>
                   <span className="mt-3 text-[11px] uppercase tracking-[0.24em] text-white/70">

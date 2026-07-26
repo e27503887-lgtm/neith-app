@@ -36,7 +36,7 @@ export default function BrandShowcase() {
   const [products] = useState<BrandProduct[]>(mock);
 
   return (
-    <div className="bg-surface border border-neutral-200 p-4 rounded">
+    <div className="border border-white/6 bg-white/4 p-4 rounded">
       <h3 className="text-sm font-semibold">Brand Partners</h3>
       <p className="text-xs text-gray-500 mt-1 mb-4">New Arrivals</p>
 

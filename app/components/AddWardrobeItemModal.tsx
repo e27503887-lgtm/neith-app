@@ -279,11 +279,11 @@ export default function AddWardrobeItemModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6 py-10 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-6 py-10 animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-surface border border-neutral-200 max-h-[85vh] flex flex-col"
+        className="flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-white/10 bg-canvas-raised/95 backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-label={isEdit ? "Parçayı düzenle" : "Parça ekle"}
@@ -291,7 +291,7 @@ export default function AddWardrobeItemModal({
         <div className="flex items-start justify-between gap-4 p-6 pb-4 shrink-0">
           <div>
             <p className="section-label mb-1">Dolabım</p>
-            <h2 className="font-serif text-xl text-ink">{isEdit ? "Parçayı Düzenle" : "Parça Ekle"}</h2>
+            <h2 className="text-xl text-ink">{isEdit ? "Parçayı Düzenle" : "Parça Ekle"}</h2>
           </div>
           <button
             type="button"
@@ -360,7 +360,7 @@ export default function AddWardrobeItemModal({
                       type="button"
                       key={product.id}
                       onClick={() => handlePickProduct(product)}
-                      className="relative aspect-square overflow-hidden border border-neutral-200 hover:border-primary transition-colors"
+                      className="relative aspect-square overflow-hidden border border-white/6 hover:border-primary transition-colors"
                     >
                       <Image
                         src={product.image_url}
@@ -380,7 +380,7 @@ export default function AddWardrobeItemModal({
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 {previewUrl && (
-                  <div className="relative w-16 h-16 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-50">
+                  <div className="relative w-16 h-16 shrink-0 overflow-hidden border border-white/6 bg-neutral-50">
                     <Image src={previewUrl} alt="Önizleme" fill sizes="64px" className="object-cover" />
                   </div>
                 )}
@@ -413,7 +413,7 @@ export default function AddWardrobeItemModal({
                 value={label}
                 onChange={(e) => setLabel(e.target.value.slice(0, 60))}
                 placeholder="Grup Etiketi (ör. T-shirtlerim)"
-                className="w-full p-3 border border-neutral-300 bg-surface text-sm"
+                className="w-full rounded-xl border border-white/8 bg-white/4 p-3 text-sm"
               />
 
               <CategoryPicker
@@ -425,7 +425,7 @@ export default function AddWardrobeItemModal({
                 autoDetected={categoryAutoDetected}
               />
 
-              <div className="border-t border-neutral-200 pt-3">
+              <div className="border-t border-white/6 pt-3">
                 <button
                   type="button"
                   onClick={() => setDetailsOpen((open) => !open)}
@@ -434,7 +434,7 @@ export default function AddWardrobeItemModal({
                   Detayları Ekle (opsiyonel)
                   <ChevronDown
                     size={14}
-                    className={`transition-transform duration-200 ${detailsOpen ? "rotate-180" : ""}`}
+                    className={`motion-safe:transition-transform duration-200 ${detailsOpen ? "rotate-180" : ""}`}
                   />
                 </button>
 

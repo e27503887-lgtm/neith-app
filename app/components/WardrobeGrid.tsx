@@ -75,7 +75,7 @@ export default function WardrobeGrid({
           <p className="section-label mb-3">Öne Çıkanlar</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {highlighted.map((outfit) => (
-              <div key={`h-${outfit.id}`} className="group relative border border-neutral-200">
+              <div key={`h-${outfit.id}`} className="group relative border border-white/6">
                 <Link
                   href={`/outfit/${outfit.id}`}
                   className="relative block w-full aspect-[3/4] overflow-hidden bg-neutral-50"
@@ -85,7 +85,7 @@ export default function WardrobeGrid({
                     alt={outfit.title}
                     fill
                     sizes="(min-width: 640px) 33vw, 100vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                   />
                 </Link>
 
@@ -101,7 +101,7 @@ export default function WardrobeGrid({
                 )}
 
                 <div className="p-3">
-                  <p className="font-serif italic text-ink text-sm truncate">{outfit.title}</p>
+                  <p className="italic text-ink text-sm truncate">{outfit.title}</p>
                 </div>
               </div>
             ))}
@@ -120,10 +120,10 @@ export default function WardrobeGrid({
                   alt={outfit.title}
                   fill
                   sizes="(min-width: 1024px) 20vw, 33vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                 />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-                  <span className="flex items-center gap-1.5 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-150 flex items-center justify-center">
+                  <span className="flex items-center gap-1.5 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-in-out">
                     <Heart size={16} fill="currentColor" />
                     <span className="text-sm font-medium">{outfit.like_count}</span>
                   </span>

@@ -99,61 +99,62 @@ export default async function ProductDetailPage({ params }: Props) {
   const sustainability = isBrand ? null : getSustainabilityEstimate(product.category);
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
-      <div className="max-w-4xl mx-auto flex flex-col gap-6">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
+      <div className="mx-auto flex max-w-4xl flex-col gap-6">
         {product.is_sold && (
-          <div className="bg-primary text-dark px-6 py-3">
-            <p className="text-xs uppercase tracking-[0.24em]">
-              Satıldı — bu parça yeni sahibini buldu
-            </p>
-          </div>
+          <p className="rounded-2xl border border-white/6 bg-white/4 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-muted">
+            Satıldı — bu parça yeni sahibini buldu
+          </p>
         )}
 
-        <div className="bg-surface border border-neutral-200 p-6 md:p-10 flex flex-col md:flex-row gap-8">
+        <div className="flex flex-col gap-8 rounded-2xl border border-white/6 bg-white/4 p-5 md:flex-row md:p-10">
           <ProductGallery media={media} title={product.title} />
 
-          <div className="flex-1 flex flex-col gap-4">
+          <div className="flex flex-1 flex-col gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">{product.title}</h1>
-              <div className="flex items-center gap-2 mt-2">
-                <p className="font-semibold text-2xl text-accent-yellow">
+              <h1 className="text-h2">{product.title}</h1>
+              <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                {/* Fiyat veridir — aksan rengi yalnızca dönüşüm hedeflerine ait. */}
+                <p data-numeric className="text-2xl font-semibold tracking-[-0.03em] text-fg">
                   {product.price.toLocaleString("tr-TR")} ₺
                 </p>
                 {isBrand && (
-                  <span className="text-xs uppercase tracking-wide text-accent border border-accent px-2 py-0.5">
+                  <span className="rounded-lg border border-white/8 bg-white/4 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted">
                     Sabit Fiyat
                   </span>
                 )}
               </div>
               {sustainability && (
-                <p className="mt-2 text-xs text-accent leading-5">
-                  <span className="mr-1">♻</span>
+                <p className="mt-3 text-xs leading-5 text-fg-muted">
+                  <span className="mr-1.5 text-success" aria-hidden>
+                    ♻
+                  </span>
                   {formatSustainabilityLine(sustainability)}
                 </p>
               )}
               <SocialProofLine productId={product.id} />
               {product.description && (
-                <p className="text-gray-600 text-sm mt-3 whitespace-pre-line">
+                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-fg-body">
                   {product.description}
                 </p>
               )}
               {(product.era || product.category || product.fabric) && (
-                <div className="flex flex-wrap items-center gap-2 mt-3">
+                <div className="mt-4 flex flex-wrap items-center gap-1.5">
                   {product.era && (
                     <Link
                       href={`/era/${product.era}`}
-                      className="inline-block text-xs uppercase tracking-wide text-gray-600 border border-neutral-300 px-2 py-0.5 hover:border-accent hover:text-accent transition-colors"
+                      className="inline-flex min-h-8 items-center rounded-lg border border-white/8 bg-white/4 px-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 ease-in-out hover:border-white/12 hover:text-fg"
                     >
                       {getEraLabel(product.era)}
                     </Link>
                   )}
                   {product.category && (
-                    <span className="inline-block text-xs uppercase tracking-wide text-gray-600 border border-neutral-300 px-2 py-0.5">
+                    <span className="inline-flex min-h-8 items-center rounded-lg border border-white/8 px-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
                       {getCategoryLabel(product.category)}
                     </span>
                   )}
                   {product.fabric && (
-                    <span className="inline-block text-xs uppercase tracking-wide text-gray-600 border border-neutral-300 px-2 py-0.5">
+                    <span className="inline-flex min-h-8 items-center rounded-lg border border-white/8 px-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">
                       {getFabricLabel(product.fabric)}
                     </span>
                   )}
@@ -196,10 +197,10 @@ export default async function ProductDetailPage({ params }: Props) {
               garmentLength={product.garment_length ?? null}
             />
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 border-t border-white/6 pt-4">
               <Link
                 href={`/profile/${product.username}`}
-                className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors"
+                className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted transition-colors duration-150 hover:text-fg"
               >
                 @{product.username}
               </Link>
@@ -239,9 +240,9 @@ export default async function ProductDetailPage({ params }: Props) {
           }
         />
 
-        <div className="bg-surface border border-neutral-200 p-6 md:p-10">
+        <section className="rounded-2xl border border-white/6 bg-white/4 p-5 md:p-10">
           <CommentSection productId={product.id} />
-        </div>
+        </section>
       </div>
     </main>
   );

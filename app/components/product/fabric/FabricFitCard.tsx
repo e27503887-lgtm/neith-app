@@ -75,7 +75,7 @@ export default function FabricFitCard(props: FabricFitCardProps) {
   }
 
   return (
-    <div className="bg-surface border border-neutral-200 p-6 md:p-8">
+    <div className="border border-white/6 bg-white/4 p-6 md:p-8">
       <h2 className="text-lg font-bold tracking-tight mb-4">Kumaş &amp; Kalıp</h2>
 
       <div className="flex flex-col gap-5">

@@ -63,7 +63,7 @@ export default function FabricInfoSection(props: FabricInfoSectionProps) {
     showLining(cat) || showSlit(cat) || showSleeve(cat) || showGarmentLength(cat);
 
   return (
-    <div className="border border-neutral-200">
+    <div className="border border-white/6">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -73,7 +73,7 @@ export default function FabricInfoSection(props: FabricInfoSectionProps) {
         <span className="text-sm font-semibold text-ink">Kumaş &amp; Kalıp Bilgisi</span>
         <ChevronDown
           size={18}
-          className={`text-gray-500 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`text-gray-500 motion-safe:transition-transform motion-safe:duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -102,7 +102,7 @@ export default function FabricInfoSection(props: FabricInfoSectionProps) {
           />
 
           {anyCutField && (
-            <div className="pt-4 border-t border-neutral-200 space-y-5">
+            <div className="pt-4 border-t border-white/6 space-y-5">
               <p className="text-sm font-semibold text-ink">Kesim &amp; Detaylar</p>
 
               {showLining(cat) && (

@@ -77,7 +77,7 @@ export default function StyleTags({
       )}
 
       {editing && (
-        <div className="w-full border border-neutral-200 bg-surface p-4 mt-1">
+        <div className="w-full border border-white/6 bg-surface p-4 mt-1">
           <div className="flex flex-wrap gap-2 mb-4">
             {STYLE_TAGS.map((tag) => {
               const selected = draft.includes(tag);

@@ -26,7 +26,7 @@ export default function OutfitOfTheDayCard({
     return (
       <Link
         href={`/outfit/${outfit.id}`}
-        className="mb-6 flex items-center gap-4 border border-neutral-200 bg-surface p-3 group"
+        className="mb-6 flex items-center gap-4 border border-white/6 bg-surface p-3 group"
       >
         <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-neutral-100">
           <Image
@@ -39,7 +39,7 @@ export default function OutfitOfTheDayCard({
         </div>
         <div className="min-w-0">
           <p className="section-label mb-1">★ Bugünün Kombini</p>
-          <p className="font-serif text-lg text-ink truncate group-hover:text-accent transition-colors">
+          <p className="text-lg text-ink truncate group-hover:text-accent transition-colors">
             @{outfit.username}
           </p>
           <p className="text-xs text-gray-500 mt-0.5">
@@ -51,7 +51,7 @@ export default function OutfitOfTheDayCard({
   }
 
   return (
-    <section className="mb-10 border border-neutral-200 bg-surface">
+    <section className="mb-10 border border-white/6 bg-surface">
       <div className="border-b border-accent/40 px-6 pt-5 pb-4 md:px-10">
         <p className="section-label">★ Bugünün Kombini</p>
       </div>
@@ -65,15 +65,15 @@ export default function OutfitOfTheDayCard({
             alt={outfit.title}
             fill
             sizes="(min-width: 768px) 288px, 100vw"
-            className="object-cover transition-transform duration-500 ease-out md:group-hover:scale-105"
+            className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out md:group-hover:brightness-100"
           />
         </div>
         <div className="flex flex-col justify-center gap-3 p-6 md:p-10">
-          <h2 className="font-serif text-3xl md:text-4xl text-ink tracking-tight group-hover:text-accent transition-colors">
+          <h2 className="text-3xl md:text-4xl text-ink tracking-tight group-hover:text-accent transition-colors">
             @{outfit.username}
           </h2>
           <p className="text-sm text-gray-600 truncate">{outfit.title}</p>
-          <p className="font-serif italic text-sm text-gray-600">
+          <p className="italic text-sm text-gray-600">
             {outfit.like_count} beğeni ile günün birincisi
             {outfit.style_tag ? ` — ${outfit.style_tag} yorumuyla` : ""}.
           </p>

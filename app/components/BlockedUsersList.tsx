@@ -52,9 +52,9 @@ export default function BlockedUsersList() {
   if (!blocked || blocked.length === 0) return null;
 
   return (
-    <section className="mt-10 border-t border-neutral-200 pt-6">
+    <section className="mt-10 border-t border-white/6 pt-6">
       <p className="text-sm font-medium text-gray-700 mb-3">Engellenenler</p>
-      <ul className="divide-y divide-neutral-200 border border-neutral-200">
+      <ul className="divide-y divide-white/6 border border-white/6">
         {blocked.map((profile) => (
           <li key={profile.id} className="flex items-center gap-3 p-3">
             {profile.avatar_url ? (

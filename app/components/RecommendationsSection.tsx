@@ -78,7 +78,7 @@ function ScratchTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardro
 
   if (candidates.length === 0) {
     return (
-      <p className="text-sm text-gray-600 border border-neutral-200 bg-paper px-4 py-3">
+      <p className="text-sm text-gray-600 border border-white/6 bg-paper px-4 py-3">
         Kombin kurmak için dolabına en az bir {missing.join(", ").toLowerCase()} ekle.
       </p>
     );
@@ -99,13 +99,12 @@ function ScratchTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardro
   }
 
   return (
-    <div className="relative border border-neutral-200 bg-paper p-5">
-      <span className="intel-strip intel-strip--suggestions" aria-hidden />
+    <div className="relative border border-white/6 bg-paper p-5">
       <div className="flex items-center justify-between gap-4 mb-4">
         <MiniStrip items={current.items} />
-        <p className="font-serif text-xl text-ink shrink-0">Uyum: {current.score}/100</p>
+        <p className="text-xl text-ink shrink-0">Uyum: {current.score}/100</p>
       </div>
-      <p className="font-serif italic text-sm text-gray-600 mb-4">{current.explanation}</p>
+      <p className="italic text-sm text-gray-600 mb-4">{current.explanation}</p>
 
       {error && <p className="text-sm text-red-600 dark:text-red-400 mb-3">{error}</p>}
       {saved && <p className="text-sm text-green-700 dark:text-green-400 mb-3">Kombinlerim'e eklendi.</p>}
@@ -115,7 +114,7 @@ function ScratchTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardro
           type="button"
           onClick={handleSave}
           disabled={busy}
-          className="intel-btn--suggestions btn-primary"
+          className="btn-primary"
         >
           {busy ? "Kaydediliyor..." : "Bu Kombini Kaydet"}
         </button>
@@ -198,7 +197,7 @@ function CompleteTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardr
       {!anchor ? (
         <p className="text-sm text-gray-500">Bir parça seç.</p>
       ) : (
-        <div className="border border-neutral-200 bg-paper p-5">
+        <div className="border border-white/6 bg-paper p-5">
           {suggestions.length === 0 ? (
             <p className="text-sm text-gray-600">
               Bu parçayı tamamlamak için dolabına {missing.join(", ").toLowerCase()} ekle.
@@ -207,15 +206,14 @@ function CompleteTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardr
             <>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                 {suggestions.map((s) => (
-                  <div key={s.item.id} className="border border-neutral-200 bg-surface p-3">
+                  <div key={s.item.id} className="border border-white/6 bg-surface p-3">
                     <div className="relative aspect-square w-full overflow-hidden bg-neutral-50 mb-2">
                       <Image src={s.item.image_url} alt="" fill sizes="200px" className="object-cover" />
-                      <span className="intel-strip intel-strip--suggestions" aria-hidden />
-                      <span className="absolute bottom-1 left-1 bg-paper/90 text-ink text-[9px] uppercase tracking-wide px-1.5 py-0.5">
+                      <span className="absolute bottom-1 left-1 bg-black/50 backdrop-blur-md text-ink text-[9px] uppercase tracking-wide px-1.5 py-0.5">
                         {getCategoryLabel(s.category)}
                       </span>
                     </div>
-                    <p className="font-serif italic text-xs text-gray-600 leading-5">{s.explanation}</p>
+                    <p className="italic text-xs text-gray-600 leading-5">{s.explanation}</p>
                   </div>
                 ))}
               </div>
@@ -235,7 +233,7 @@ function CompleteTab({ user, wardrobeItems }: { user: User; wardrobeItems: Wardr
                 type="button"
                 onClick={handleSave}
                 disabled={busy}
-                className="intel-btn--suggestions btn-primary"
+                className="btn-primary"
               >
                 {busy ? "Kaydediliyor..." : "Bu Kombinasyonu Kaydet"}
               </button>
@@ -272,10 +270,10 @@ export default function RecommendationsSection({ user }: { user: User }) {
   if (wardrobeItems === null) return null;
 
   return (
-    <section className="border border-neutral-200 bg-surface p-6 md:p-8">
-      <div className="intel-header intel-header--suggestions mb-6">
+    <section className="border border-white/6 bg-surface p-6 md:p-8">
+      <div className="mb-6">
         <p className="section-label mb-2">Kişisel</p>
-        <h2 className="font-serif italic text-3xl text-ink">Öneriler</h2>
+        <h2 className="italic text-3xl text-ink">Öneriler</h2>
       </div>
 
       {wardrobeItems.length === 0 ? (
@@ -284,7 +282,7 @@ export default function RecommendationsSection({ user }: { user: User }) {
         </p>
       ) : (
         <>
-          <div className="flex gap-6 border-b border-neutral-200 mb-6">
+          <div className="flex gap-6 border-b border-white/6 mb-6">
             {(
               [
                 { value: "scratch", label: "Sıfırdan Kombin Oluştur" },

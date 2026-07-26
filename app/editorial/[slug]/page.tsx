@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: Props) {
         <p className="text-xs uppercase tracking-[0.24em] text-accent mb-3">
           {getArticleCategoryLabel(article.category)}
         </p>
-        <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-ink mb-3">{article.title}</h1>
+        <h1 className="text-4xl md:text-5xl tracking-tight text-ink mb-3">{article.title}</h1>
         <p className="text-sm text-gray-500 mb-10">
           {new Date(article.created_at).toLocaleDateString("tr-TR", {
             day: "numeric",
@@ -46,7 +46,7 @@ export default async function ArticlePage({ params }: Props) {
         </p>
 
         {article.excerpt && (
-          <p className="text-lg text-gray-600 leading-8 mb-8 font-serif italic">{article.excerpt}</p>
+          <p className="text-lg text-gray-600 leading-8 mb-8 italic">{article.excerpt}</p>
         )}
 
         {article.content && (

@@ -30,7 +30,7 @@ export default function ModestBadge({
       {canExpand && (
         <ChevronDown
           size={13}
-          className={`text-gray-500 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`text-gray-500 motion-safe:transition-transform motion-safe:duration-200 ${open ? "rotate-180" : ""}`}
         />
       )}
     </span>

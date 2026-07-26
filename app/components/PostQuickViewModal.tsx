@@ -104,15 +104,15 @@ export default function PostQuickViewModal({
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Gönderi önizlemesi"
-        className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto bg-surface border border-neutral-200 rounded-[16px] shadow-xl animate-fade-in"
+        className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-2xl border border-white/10 bg-canvas-raised/95 backdrop-blur-xl animate-fade-in"
       >
-        <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-200">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-white/6">
           <span className="text-xs uppercase tracking-[0.24em] text-gray-500">Hızlı Görünüm</span>
           <button
             type="button"
@@ -125,7 +125,7 @@ export default function PostQuickViewModal({
         </div>
 
         {!post ? (
-          <div className="p-5 animate-pulse">
+          <div className="p-5 motion-safe:animate-pulse">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-neutral-200" />
               <div className="h-3 w-28 bg-neutral-200 rounded" />
@@ -143,10 +143,10 @@ export default function PostQuickViewModal({
                     alt={post.username}
                     width={40}
                     height={40}
-                    className="w-10 h-10 rounded-full object-cover border border-neutral-200"
+                    className="w-10 h-10 rounded-full object-cover border border-white/6"
                   />
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-gray-200 border border-neutral-200 flex items-center justify-center text-sm font-semibold text-gray-600">
+                  <div className="w-10 h-10 rounded-full bg-gray-200 border border-white/6 flex items-center justify-center text-sm font-semibold text-gray-600">
                     {post.username?.[0]?.toUpperCase()}
                   </div>
                 )}
@@ -202,7 +202,7 @@ export default function PostQuickViewModal({
               </div>
             )}
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-neutral-200 pt-3">
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/6 pt-3">
               <button
                 type="button"
                 onClick={handleShareLink}

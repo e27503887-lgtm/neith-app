@@ -179,18 +179,18 @@ export default function NotificationBell() {
 
   return (
     <div className="relative" ref={containerRef}>
-      <button onClick={togglePanel} className="relative text-light hover:text-primary transition-colors">
-        <Bell size={19} strokeWidth={2} className={shaking ? "animate-bell-shake" : ""} />
+      <button onClick={togglePanel} className="relative flex h-11 w-11 items-center justify-center rounded-xl text-fg-muted transition-colors duration-150 hover:bg-white/4 hover:text-fg" aria-label="Bildirimler">
+        <Bell size={18} strokeWidth={1.75} aria-hidden className={shaking ? "motion-safe:animate-bell-shake" : ""} />
         {unreadCount > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 bg-accent-yellow text-dark font-semibold text-[10px] leading-none rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center">
+          <span className="absolute right-1.5 top-1.5 bg-primary text-primary-ink font-semibold text-[10px] leading-none rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-[85vw] max-w-80 bg-surface border border-neutral-200 rounded-xl shadow-lg overflow-hidden z-50 text-left">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-200">
+        <div className="absolute right-0 mt-1 w-[85vw] max-w-80 overflow-hidden rounded-2xl border border-white/8 bg-canvas-raised/95 backdrop-blur-xl z-50 text-left">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-white/6">
             <span className="text-sm font-semibold text-ink">Bildirimler</span>
             <button
               onClick={handleMarkAllRead}
@@ -200,7 +200,7 @@ export default function NotificationBell() {
             </button>
           </div>
 
-          <div className="max-h-96 overflow-y-auto divide-y divide-neutral-200">
+          <div className="max-h-96 overflow-y-auto divide-y divide-white/6">
             {notifications.length === 0 ? (
               <p className="text-sm text-gray-500 text-center py-8">Henüz bildirimin yok.</p>
             ) : (

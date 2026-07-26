@@ -101,8 +101,8 @@ export default async function EraDetailPage({ params, searchParams }: Props) {
 
   return (
     <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
-      <section className="max-w-6xl mx-auto pt-6 pb-10 border-b border-neutral-200 mb-10">
-        <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-ink">
+      <section className="max-w-6xl mx-auto pt-6 pb-10 border-b border-white/6 mb-10">
+        <h1 className="text-4xl md:text-5xl tracking-tight text-ink">
           {eraInfo.label}
         </h1>
         <p className="text-gray-500 text-base mt-3 max-w-xl">{eraInfo.description}</p>
@@ -119,7 +119,7 @@ export default async function EraDetailPage({ params, searchParams }: Props) {
           />
         ) : (
           <>
-            <div className="flex gap-6 border-b border-neutral-200 mb-8">
+            <div className="flex gap-6 border-b border-white/6 mb-8">
               {tabs.map((tab) => (
                 <Link
                   key={tab.value}

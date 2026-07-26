@@ -111,11 +111,11 @@ export default function StyleAssistantPanel({
   const isStale = report ? Date.now() - new Date(report.generated_at).getTime() > STALE_MS : false;
 
   return (
-    <section className="border border-neutral-200 bg-surface p-6 md:p-8">
+    <section className="border border-white/6 bg-surface p-6 md:p-8">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
           <p className="section-label mb-2">Kural Tabanlı Analiz</p>
-          <h2 className="font-serif italic text-3xl text-ink">Stil Karnen ve Haftalık Planın</h2>
+          <h2 className="italic text-3xl text-ink">Stil Karnen ve Haftalık Planın</h2>
         </div>
         {report && (
           <span className="text-xs text-gray-500 whitespace-nowrap mt-1">
@@ -160,10 +160,10 @@ export default function StyleAssistantPanel({
             <div>
               <p className="text-sm text-gray-700 leading-6 mb-8">{report.report_text}</p>
 
-              <div className="divide-y divide-neutral-200 border-t border-neutral-200">
+              <div className="divide-y divide-white/6 border-t border-white/6">
                 {report.weekly_calendar.map((d) => (
                   <div key={d.day} className="flex items-center gap-5 py-4">
-                    <span className="font-serif text-2xl text-ink w-28 shrink-0">{d.day}</span>
+                    <span className="text-2xl text-ink w-28 shrink-0">{d.day}</span>
                     <div className="flex gap-2 shrink-0">
                       {d.product_ids.length === 0 ? (
                         <div className="w-14 h-14 bg-neutral-100" />
@@ -181,7 +181,7 @@ export default function StyleAssistantPanel({
                         })
                       )}
                     </div>
-                    <p className="font-serif italic text-sm text-gray-600 leading-6 flex-1">
+                    <p className="italic text-sm text-gray-600 leading-6 flex-1">
                       {d.note}
                     </p>
                   </div>

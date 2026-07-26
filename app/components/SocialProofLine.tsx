@@ -92,12 +92,12 @@ export default function SocialProofLine({ productId }: { productId: number | str
         Bu parça {parts.join(" ve ")} kullanıldı
         <ChevronDown
           size={12}
-          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`motion-safe:transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
       {open && (
-        <ul className="mt-1.5 space-y-1 border-l border-neutral-200 pl-3">
+        <ul className="mt-1.5 space-y-1 border-l border-white/6 pl-3">
           {proof.outfits.map((o) => (
             <li key={`o-${o.id}`}>
               <Link

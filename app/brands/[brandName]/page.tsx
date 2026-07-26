@@ -34,8 +34,8 @@ export default async function BrandDetailPage({ params }: Props) {
   return (
     <main className="min-h-screen bg-paper pt-24 pb-24 px-6">
       <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col items-center text-center mb-20 border-b border-neutral-200 pb-16">
-          <div className="relative w-24 h-24 mb-6 overflow-hidden bg-neutral-100 border border-neutral-200">
+        <div className="flex flex-col items-center text-center mb-20 border-b border-white/6 pb-16">
+          <div className="relative w-24 h-24 mb-6 overflow-hidden bg-neutral-100 border border-white/6">
             {brand.avatar_url ? (
               <Image
                 src={brand.avatar_url}
@@ -44,13 +44,13 @@ export default async function BrandDetailPage({ params }: Props) {
                 className="object-cover grayscale"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center font-serif text-2xl text-neutral-400">
+              <div className="w-full h-full flex items-center justify-center text-2xl text-neutral-400">
                 {brand.username?.[0]?.toUpperCase()}
               </div>
             )}
           </div>
 
-          <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-ink mb-4">
+          <h1 className="text-4xl md:text-5xl tracking-tight text-ink mb-4">
             {brand.username}
           </h1>
 
@@ -74,11 +74,11 @@ export default async function BrandDetailPage({ params }: Props) {
                     alt={p.title}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover grayscale transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="object-cover grayscale brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                   />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/50">
-                    <div className="text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <p className="font-serif text-xl text-white mb-2">
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-150 group-hover:bg-black/50">
+                    <div className="text-center opacity-0 transition-opacity duration-200 ease-in-out group-hover:opacity-100">
+                      <p className="text-xl text-white mb-2">
                         {p.price.toLocaleString("tr-TR")} ₺
                       </p>
                       <span className="text-[11px] uppercase tracking-[0.24em] text-white underline underline-offset-4">

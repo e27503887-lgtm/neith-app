@@ -43,8 +43,8 @@ export default function OutfitBattle() {
   const total = votes[fighters[0].id] + votes[fighters[1].id];
 
   return (
-    <section id="kombin-savasi" className="mb-10 border border-neutral-200 bg-surface scroll-mt-24">
-      <div className="flex items-center justify-center gap-2 border-b border-neutral-200 py-3">
+    <section id="kombin-savasi" className="mb-10 border border-white/6 bg-surface scroll-mt-24">
+      <div className="flex items-center justify-center gap-2 border-b border-white/6 py-3">
         <Swords size={16} className="text-ink" strokeWidth={1.5} />
         <h2 className="text-xs uppercase tracking-[0.24em] font-medium text-ink">
           Kombin Savaşı
@@ -60,7 +60,7 @@ export default function OutfitBattle() {
           return (
             <div
               key={fighter.id}
-              className="relative flex flex-1 flex-col border border-neutral-200"
+              className="relative flex flex-1 flex-col border border-white/6"
             >
               <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-50">
                 <Image
@@ -68,25 +68,25 @@ export default function OutfitBattle() {
                   alt={`@${fighter.username} kombini`}
                   fill
                   sizes="(min-width: 768px) 33vw, 50vw"
-                  className={`object-cover transition-opacity duration-300 ${
+                  className={`object-cover transition-opacity duration-200 ease-in-out ${
                     isLosing ? "opacity-50" : "opacity-100"
                   }`}
                 />
               </div>
 
               <div className="p-3 flex flex-col items-center gap-2 text-center">
-                <span className="font-serif text-ink text-base">
+                <span className="text-ink text-base">
                   @{fighter.username}
                 </span>
 
                 <button
                   onClick={() => handleVote(fighter.id)}
                   disabled={!!votedId}
-                  className={`w-full flex items-center justify-center gap-2 border text-[11px] uppercase tracking-[0.2em] font-medium px-4 py-2 transition-colors duration-300 ${
+                  className={`w-full flex items-center justify-center gap-2 border text-[11px] uppercase tracking-[0.2em] font-medium px-4 py-2 transition-colors duration-150 ${
                     hasVoted
                       ? "border-primary bg-primary text-dark"
                       : votedId
-                      ? "border-neutral-200 text-gray-500"
+                      ? "border-white/6 text-gray-500"
                       : "border-primary text-ink hover:bg-primary hover:text-dark"
                   }`}
                 >

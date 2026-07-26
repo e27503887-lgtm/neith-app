@@ -63,7 +63,7 @@ export default function ProductActions({
   // Satılan ürüne teklif verilemez.
   if (isSold) {
     return (
-      <p className="text-xs uppercase tracking-wide text-gray-500 border border-neutral-200 px-4 py-3 text-center">
+      <p className="text-xs uppercase tracking-wide text-gray-500 border border-white/6 px-4 py-3 text-center">
         Bu ürün satıldı — teklif kapalı
       </p>
     );

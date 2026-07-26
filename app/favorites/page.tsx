@@ -76,11 +76,11 @@ export default function FavoritesPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-12 px-6">
+    <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold tracking-tight text-ink">Favoriler</h1>
-          <p className="text-gray-500 text-sm mt-1">Kaydettiğin ilanlar burada.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-fg">Favoriler</h1>
+          <p className="text-fg-muted text-sm mt-1">Kaydettiğin ilanlar burada.</p>
         </div>
 
         {products.length > 0 ? (
