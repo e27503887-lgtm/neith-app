@@ -225,7 +225,7 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
         href={`/editorial/${card.slug}`}
         className="group block overflow-hidden rounded-2xl border border-white/6 bg-white/2 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6"
       >
-        <div className="relative w-full aspect-[16/9] overflow-hidden bg-neutral-100">
+        <div className="relative w-full aspect-[16/9] overflow-hidden bg-white/4">
           {card.cover_image_url && (
             <Image
               src={card.cover_image_url}
@@ -236,11 +236,11 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
           )}
         </div>
         <div className="p-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-accent mb-2">
+          <p className="text-xs uppercase tracking-[0.24em] text-primary mb-2">
             {getArticleCategoryLabel(card.category)}
           </p>
-          <h3 className="text-lg font-semibold text-ink leading-tight">{card.title}</h3>
-          {card.excerpt && <p className="mt-2 text-sm text-gray-600 line-clamp-2">{card.excerpt}</p>}
+          <h3 className="text-lg font-semibold text-fg leading-tight">{card.title}</h3>
+          {card.excerpt && <p className="mt-2 text-sm text-fg-muted line-clamp-2">{card.excerpt}</p>}
         </div>
       </Link>
     );
@@ -256,7 +256,7 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
           {[0, 1, 2].map((i) => {
             const outfit = card.outfits[i];
             return (
-              <div key={i} className="relative aspect-square bg-neutral-100 overflow-hidden">
+              <div key={i} className="relative aspect-square bg-white/4 overflow-hidden">
                 {outfit && (
                   <Image
                     src={outfit.image_url}
@@ -270,9 +270,9 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
           })}
         </div>
         <div className="p-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-accent mb-2">Otomatik Özet</p>
-          <h3 className="text-lg font-semibold text-ink leading-tight">{card.title}</h3>
-          <p className="mt-2 text-sm text-gray-600 truncate">{card.outfits.map((o) => o.title).join(" · ")}</p>
+          <p className="text-xs uppercase tracking-[0.24em] text-primary mb-2">Otomatik Özet</p>
+          <h3 className="text-lg font-semibold text-fg leading-tight">{card.title}</h3>
+          <p className="mt-2 text-sm text-fg-muted truncate">{card.outfits.map((o) => o.title).join(" · ")}</p>
         </div>
       </Link>
     );
@@ -287,7 +287,7 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
         {[0, 1, 2].map((i) => {
           const item = card.items[i];
           return (
-            <div key={i} className="relative aspect-square bg-neutral-100 overflow-hidden">
+            <div key={i} className="relative aspect-square bg-white/4 overflow-hidden">
               {item && (
                 <Image
                   src={item.image_url}
@@ -301,9 +301,9 @@ function EditorialCardView({ card }: { card: EditorialCard }) {
         })}
       </div>
       <div className="p-6">
-        <p className="text-xs uppercase tracking-[0.24em] text-accent mb-2">Otomatik Özet</p>
-        <h3 className="text-lg font-semibold text-ink leading-tight">{card.title}</h3>
-        <p className="mt-2 text-sm text-gray-600 truncate">{card.items.map((i) => i.title).join(" · ")}</p>
+        <p className="text-xs uppercase tracking-[0.24em] text-primary mb-2">Otomatik Özet</p>
+        <h3 className="text-lg font-semibold text-fg leading-tight">{card.title}</h3>
+        <p className="mt-2 text-sm text-fg-muted truncate">{card.items.map((i) => i.title).join(" · ")}</p>
       </div>
     </Link>
   );

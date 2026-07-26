@@ -53,26 +53,26 @@ export default function CapsulePlanner({ products }: { products: OwnProduct[] })
   }
 
   return (
-    <section className="border border-white/6 bg-surface p-6 md:p-8">
+    <section className="border border-white/6 bg-white/4 p-6 md:p-8">
       <p className="section-label mb-2">Kapsül Dolap</p>
-      <h2 className="italic text-3xl text-ink mb-4">5 Günlük Kombin Takvimi</h2>
+      <h2 className="italic text-3xl text-fg mb-4">5 Günlük Kombin Takvimi</h2>
 
       {products.length === 0 ? (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-fg-muted">
           Henüz bir ürün ilanın yok. Takvim oluşturmak için önce birkaç parça ekle.
         </p>
       ) : (
         <>
           <div className="flex gap-2 overflow-x-auto pb-2 mb-5">
             {products.map((p) => (
-              <div key={p.id} className="relative w-14 h-14 shrink-0 overflow-hidden bg-neutral-50">
+              <div key={p.id} className="relative w-14 h-14 shrink-0 overflow-hidden bg-white/2">
                 <Image src={p.image_url} alt={p.title} fill className="object-cover" />
               </div>
             ))}
           </div>
 
           {!canGenerate && (
-            <p className="text-xs text-gray-500 mb-4">
+            <p className="text-xs text-fg-muted mb-4">
               Takvim oluşturmak için en az 2 ürün ilanın olmalı.
             </p>
           )}
@@ -94,19 +94,19 @@ export default function CapsulePlanner({ products }: { products: OwnProduct[] })
               <div className="divide-y divide-white/6 border-t border-white/6">
                 {plan.map((d) => (
                   <div key={d.day} className="flex items-baseline gap-5 py-4">
-                    <span className="text-2xl text-ink w-28 shrink-0">{d.day}</span>
+                    <span className="text-2xl text-fg w-28 shrink-0">{d.day}</span>
                     <div className="flex-1">
-                      <p className="text-[11px] uppercase tracking-[0.2em] text-accent mb-1">
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-primary mb-1">
                         {d.tag}
                       </p>
-                      <p className="text-sm text-gray-600 leading-6">{d.note}</p>
+                      <p className="text-sm text-fg-muted leading-6">{d.note}</p>
                     </div>
                   </div>
                 ))}
               </div>
               <button
                 onClick={handleRegenerate}
-                className="text-xs text-gray-500 hover:text-accent transition-colors mt-4"
+                className="text-xs text-fg-muted hover:text-primary transition-colors mt-4"
               >
                 Yeniden Oluştur
               </button>

@@ -236,7 +236,7 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
         <button
           onClick={handleBack}
           aria-label={view === "thread" ? "Listeye dön" : "Kapat"}
-          className="text-ink"
+          className="text-fg"
         >
           <ArrowLeft size={20} strokeWidth={1.5} />
         </button>
@@ -258,7 +258,7 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
                 className="w-7 h-7 rounded-full object-cover shrink-0"
               />
             ) : (
-              <div className="w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600 shrink-0">
+              <div className="w-7 h-7 rounded-full bg-white/6 flex items-center justify-center text-xs font-semibold text-fg-muted shrink-0">
                 {otherUser?.username?.[0]?.toUpperCase() ?? "?"}
               </div>
             )}
@@ -277,25 +277,25 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
           aria-hidden={view !== "list"}
         >
               {loadingList ? null : !user ? (
-                <div className="flex flex-col items-center gap-3 text-gray-500 text-sm py-16 px-6 text-center">
-                  <Mail size={28} strokeWidth={1} className="text-neutral-300" />
+                <div className="flex flex-col items-center gap-3 text-fg-muted text-sm py-16 px-6 text-center">
+                  <Mail size={28} strokeWidth={1} className="text-fg-subtle" />
                   <span>Mesajlarını görmek için giriş yapmalısın.</span>
-                  <Link href="/login" onClick={onClose} className="text-ink underline underline-offset-2">
+                  <Link href="/login" onClick={onClose} className="text-fg underline underline-offset-2">
                     Giriş yap
                   </Link>
                 </div>
               ) : conversations.length === 0 ? (
-                <div className="flex flex-col items-center gap-3 text-gray-500 text-sm py-16 px-6 text-center">
-                  <Mail size={28} strokeWidth={1} className="text-neutral-300" />
+                <div className="flex flex-col items-center gap-3 text-fg-muted text-sm py-16 px-6 text-center">
+                  <Mail size={28} strokeWidth={1} className="text-fg-subtle" />
                   Henüz mesajın yok.
                 </div>
               ) : (
-                <div className="divide-y divide-neutral-100">
+                <div className="divide-y divide-white/6">
                   {conversations.map((c) => (
                     <button
                       key={c.id}
                       onClick={() => openConversation(c.id)}
-                      className="w-full flex items-center gap-3 px-4 min-h-[72px] hover:bg-gray-50 text-left transition-colors"
+                      className="w-full flex items-center gap-3 px-4 min-h-[72px] hover:bg-white/2 text-left transition-colors"
                     >
                       {c.otherUser?.avatar_url ? (
                         <Image
@@ -306,7 +306,7 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
                           className="w-12 h-12 rounded-full object-cover shrink-0"
                         />
                       ) : (
-                        <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-sm font-semibold text-gray-600 shrink-0">
+                        <div className="w-12 h-12 rounded-full bg-white/6 flex items-center justify-center text-sm font-semibold text-fg-muted shrink-0">
                           {c.otherUser?.username?.[0]?.toUpperCase() ?? "?"}
                         </div>
                       )}
@@ -314,12 +314,12 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
                         <p className="text-sm font-medium truncate">
                           @{c.otherUser?.username ?? "Bilinmeyen kullanıcı"}
                         </p>
-                        <p className="text-sm text-gray-500 truncate">
+                        <p className="text-sm text-fg-muted truncate">
                           {c.lastMessage?.content ?? "Henüz mesaj yok"}
                         </p>
                       </div>
                       {c.lastMessage && (
-                        <span className="text-xs text-gray-500 shrink-0">
+                        <span className="text-xs text-fg-muted shrink-0">
                           {new Date(c.lastMessage.created_at).toLocaleDateString("tr-TR")}
                         </span>
                       )}
@@ -342,7 +342,7 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
                     <div
                       key={m.id}
                       className={`max-w-[75%] px-4 py-2 rounded-2xl text-sm ${
-                        isOwn ? "bg-primary text-dark self-end" : "bg-gray-100 text-ink self-start"
+                        isOwn ? "bg-primary text-primary-ink self-end" : "bg-white/4 text-fg self-start"
                       }`}
                     >
                       {m.content}
@@ -361,7 +361,7 @@ export default function MobileMessagesPanel({ onClose }: { onClose: () => void }
                 />
                 <button
                   disabled={sending || !draft.trim()}
-                  className="shrink-0 bg-primary text-dark px-4 py-2.5 rounded-full text-sm font-medium hover:bg-primary-hover disabled:opacity-50"
+                  className="shrink-0 bg-primary text-primary-ink px-4 py-2.5 rounded-full text-sm font-medium hover:bg-primary-hover disabled:opacity-50"
                 >
                   Gönder
                 </button>

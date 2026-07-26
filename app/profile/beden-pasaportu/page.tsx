@@ -26,7 +26,7 @@ type WardrobeItem = { id: string; label: string | null; category: string | null 
 
 const inputCls =
   "w-full min-h-11 rounded-xl border border-white/8 bg-white/4 px-3 text-sm text-fg transition-colors duration-150 focus:border-primary outline-none";
-const labelCls = "block text-sm font-medium text-gray-700 mb-1";
+const labelCls = "block text-sm font-medium text-fg-body mb-1";
 
 export default function BodyPassportPage() {
   const router = useRouter();
@@ -160,8 +160,8 @@ export default function BodyPassportPage() {
   return (
     <main className="min-h-screen bg-canvas px-4 pb-24 pt-20 md:px-6 md:pt-24">
       <div className="max-w-lg mx-auto">
-        <h1 className="text-2xl text-ink mb-1">Beden Pasaportum</h1>
-        <p className="text-sm text-gray-500 mb-4">
+        <h1 className="text-2xl text-fg mb-1">Beden Pasaportum</h1>
+        <p className="text-sm text-fg-muted mb-4">
           Bu bilgiler <b>yalnızca sana beden önerisi</b> yapmak için kullanılır,
           profilinde kimseye gösterilmez. İstediğin adımı atlayabilirsin.
         </p>
@@ -172,15 +172,15 @@ export default function BodyPassportPage() {
             <div
               key={s}
               className={`h-1.5 flex-1 rounded-full transition-colors ${
-                s <= step ? "bg-primary" : "bg-neutral-300"
+                s <= step ? "bg-primary" : "bg-white/6"
               }`}
             />
           ))}
         </div>
 
-        {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
+        {error && <p className="text-danger text-sm mb-4">{error}</p>}
         {saved && (
-          <p className="text-green-600 text-sm mb-4">
+          <p className="text-success text-sm mb-4">
             Pasaportun kaydedildi! Artık ürün sayfalarında sana özel öneri göreceksin.
           </p>
         )}
@@ -188,7 +188,7 @@ export default function BodyPassportPage() {
         {/* ADIM 1 — Temel */}
         {step === 1 && (
           <section className="space-y-5">
-            <h2 className="font-medium text-ink">Adım 1 — Temel</h2>
+            <h2 className="font-medium text-fg">Adım 1 — Temel</h2>
             <div>
               <label className={labelCls}>Boy (cm)</label>
               <input
@@ -205,7 +205,7 @@ export default function BodyPassportPage() {
             </div>
             <div>
               <label className={labelCls}>
-                Kilo (kg) <span className="text-gray-400">— atlayabilirsin</span>
+                Kilo (kg) <span className="text-fg-subtle">— atlayabilirsin</span>
               </label>
               <input
                 type="number"
@@ -229,7 +229,7 @@ export default function BodyPassportPage() {
         {/* ADIM 2 — Alışkanlık */}
         {step === 2 && (
           <section className="space-y-5">
-            <h2 className="font-medium text-ink">Adım 2 — Genelde giydiğin bedenler</h2>
+            <h2 className="font-medium text-fg">Adım 2 — Genelde giydiğin bedenler</h2>
             <div className="grid grid-cols-3 gap-3">
               <div>
                 <label className={labelCls}>Üst</label>
@@ -269,7 +269,7 @@ export default function BodyPassportPage() {
                     onClick={() => setP({ ...p, fit_preference: opt.value })}
                     className={`px-4 py-2 text-sm rounded-full border transition-colors ${
                       p.fit_preference === opt.value
-                        ? "border-primary bg-primary text-dark"
+                        ? "border-primary bg-primary text-primary-ink"
                         : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                     }`}
                   >
@@ -284,8 +284,8 @@ export default function BodyPassportPage() {
         {/* ADIM 3 — Referans giysi */}
         {step === 3 && (
           <section className="space-y-5">
-            <h2 className="font-medium text-ink">Adım 3 — Referans giysi</h2>
-            <p className="text-sm text-gray-500">
+            <h2 className="font-medium text-fg">Adım 3 — Referans giysi</h2>
+            <p className="text-sm text-fg-muted">
               Dolabından iyi bildiğin bir parçayı ekle — önerinin kalbi bu.
               (En fazla {MAX_REFERENCE_GARMENTS} parça.)
             </p>
@@ -305,7 +305,7 @@ export default function BodyPassportPage() {
                     <button
                       type="button"
                       onClick={() => removeRef(i)}
-                      className="text-red-500 hover:text-red-600"
+                      className="text-danger hover:text-danger"
                     >
                       ✕
                     </button>
@@ -317,7 +317,7 @@ export default function BodyPassportPage() {
             {/* Dolabımdan hızlı seçim (kategori ön-doldurma) */}
             {wardrobe.length > 0 && canAddRef && (
               <div>
-                <p className="text-xs text-gray-500 mb-1">Dolabımdan hızlı seç:</p>
+                <p className="text-xs text-fg-muted mb-1">Dolabımdan hızlı seç:</p>
                 <div className="flex flex-wrap gap-2">
                   {wardrobe
                     .filter((w) => w.category)
@@ -391,7 +391,7 @@ export default function BodyPassportPage() {
                         onClick={() => setDraft({ ...draft, verdict: v.value as Verdict })}
                         className={`flex-1 px-3 py-2 text-sm rounded-lg border transition-colors ${
                           draft.verdict === v.value
-                            ? "border-primary bg-primary text-dark"
+                            ? "border-primary bg-primary text-primary-ink"
                             : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                         }`}
                       >
@@ -404,13 +404,13 @@ export default function BodyPassportPage() {
                   type="button"
                   onClick={addRef}
                   disabled={!draft.brand.trim() || !draft.size.trim()}
-                  className="w-full bg-ink text-paper py-2 rounded-lg text-sm font-medium disabled:opacity-40"
+                  className="w-full bg-fg text-primary-ink py-2 rounded-lg text-sm font-medium disabled:opacity-40"
                 >
                   + Parçayı ekle
                 </button>
               </div>
             ) : (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-fg-muted">
                 En fazla {MAX_REFERENCE_GARMENTS} referans giysi ekleyebilirsin.
               </p>
             )}
@@ -423,7 +423,7 @@ export default function BodyPassportPage() {
             type="button"
             onClick={() => setStep((s) => Math.max(1, s - 1))}
             disabled={step === 1}
-            className="text-sm text-gray-500 disabled:opacity-30"
+            className="text-sm text-fg-muted disabled:opacity-30"
           >
             ← Geri
           </button>
@@ -432,7 +432,7 @@ export default function BodyPassportPage() {
             <button
               type="button"
               onClick={() => setStep((s) => s + 1)}
-              className="bg-primary text-dark px-5 py-2 rounded-full text-sm font-medium"
+              className="bg-primary text-primary-ink px-5 py-2 rounded-full text-sm font-medium"
             >
               Devam →
             </button>
@@ -441,7 +441,7 @@ export default function BodyPassportPage() {
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="bg-primary text-dark px-5 py-2 rounded-full text-sm font-medium disabled:opacity-50"
+              className="bg-primary text-primary-ink px-5 py-2 rounded-full text-sm font-medium disabled:opacity-50"
             >
               {saving ? "Kaydediliyor..." : "Pasaportu Kaydet"}
             </button>
@@ -453,11 +453,11 @@ export default function BodyPassportPage() {
           <button
             type="button"
             onClick={handleDelete}
-            className="text-sm text-red-500 hover:text-red-600 underline"
+            className="text-sm text-danger hover:text-danger underline"
           >
             Verilerimi sil
           </button>
-          <p className="text-xs text-gray-400 mt-2">
+          <p className="text-xs text-fg-subtle mt-2">
             Silme işlemi kalıcıdır (hard delete). Verilerin hiçbir yerde
             yedeklenmez ve kimseyle paylaşılmaz.
           </p>

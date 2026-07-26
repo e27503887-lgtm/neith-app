@@ -26,7 +26,7 @@ function EmptyCollageCell({
 }) {
   if (pattern === "diagonal") {
     return (
-      <div className="relative aspect-square overflow-hidden bg-dark-2" aria-hidden>
+      <div className="relative aspect-square overflow-hidden bg-white/4" aria-hidden>
         <svg className="absolute inset-0 h-full w-full">
           <defs>
             <pattern
@@ -47,10 +47,10 @@ function EmptyCollageCell({
 
   return (
     <div
-      className="flex aspect-square items-center justify-center bg-dark-2"
+      className="flex aspect-square items-center justify-center bg-white/4"
       aria-hidden
     >
-      <span className="text-2xl text-neutral-300 select-none">N</span>
+      <span className="text-2xl text-fg-subtle select-none">N</span>
     </div>
   );
 }
@@ -71,7 +71,7 @@ export default function OutfitCollage({
 
   return (
     <div
-      className="grid w-full gap-[2px] bg-dark-2"
+      className="grid w-full gap-[2px] bg-white/4"
       style={{ gridTemplateColumns: `repeat(${layout.columns}, 1fr)` }}
     >
       {layout.cells.map((cell, index) => {
@@ -79,7 +79,7 @@ export default function OutfitCollage({
           return (
             <div
               key={`piece-${cell.piece.id}`}
-              className="relative aspect-square overflow-hidden bg-dark-2"
+              className="relative aspect-square overflow-hidden bg-white/4"
             >
               <Image src={cell.piece.image_url} alt={alt} fill sizes={sizes} className="object-cover" />
             </div>
@@ -90,9 +90,9 @@ export default function OutfitCollage({
           return (
             <div
               key="overflow"
-              className="relative flex aspect-square items-center justify-center bg-dark-3"
+              className="relative flex aspect-square items-center justify-center bg-white/6"
             >
-              <span className="font-semibold text-base text-light">+{cell.count}</span>
+              <span className="font-semibold text-base text-fg">+{cell.count}</span>
             </div>
           );
         }

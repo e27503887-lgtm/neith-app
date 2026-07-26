@@ -112,16 +112,16 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
   if (outfits === null) return null;
 
   return (
-    <section className="border border-white/6 bg-surface p-6 md:p-8">
+    <section className="border border-white/6 bg-white/4 p-6 md:p-8">
       <div className="flex items-center justify-between gap-4 mb-6">
         <div>
           <p className="section-label mb-2">Kişisel</p>
-          <h2 className="italic text-3xl text-ink">Kombinlerim</h2>
+          <h2 className="italic text-3xl text-fg">Kombinlerim</h2>
         </div>
         <button
           type="button"
           onClick={handleAddClick}
-          className="inline-flex items-center gap-1.5 bg-primary text-dark text-xs uppercase tracking-widest font-medium px-5 py-2.5 transition-colors hover:bg-accent shrink-0"
+          className="inline-flex items-center gap-1.5 bg-primary text-primary-ink text-xs uppercase tracking-widest font-medium px-5 py-2.5 transition-colors hover:bg-primary shrink-0"
         >
           <Plus size={14} strokeWidth={2} />
           Kombin Ekle
@@ -129,9 +129,9 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
       </div>
 
       {showEmptyWardrobeWarning && (
-        <p className="text-sm text-gray-600 border border-white/6 bg-paper px-4 py-3 mb-6">
+        <p className="text-sm text-fg-muted border border-white/6 bg-canvas px-4 py-3 mb-6">
           Önce{" "}
-          <Link href="#dolabim" className="underline hover:text-accent transition-colors">
+          <Link href="#dolabim" className="underline hover:text-primary transition-colors">
             Dolabım
           </Link>
           'a birkaç parça ekle — kombin kurmak için en az bir parçaya ihtiyacın var.
@@ -140,12 +140,12 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
 
       {outfits.length === 0 ? (
         <div className="flex flex-col items-center text-center py-12 gap-3">
-          <p className="italic text-xl text-ink">Henüz bir kombin kaydetmedin.</p>
-          <p className="text-sm text-gray-500">İlk kombinini ekleyerek başla!</p>
+          <p className="italic text-xl text-fg">Henüz bir kombin kaydetmedin.</p>
+          <p className="text-sm text-fg-muted">İlk kombinini ekleyerek başla!</p>
           <button
             type="button"
             onClick={handleAddClick}
-            className="mt-2 inline-flex items-center gap-1.5 bg-primary text-dark text-xs uppercase tracking-widest font-medium px-6 py-3 transition-colors hover:bg-accent"
+            className="mt-2 inline-flex items-center gap-1.5 bg-primary text-primary-ink text-xs uppercase tracking-widest font-medium px-6 py-3 transition-colors hover:bg-primary"
           >
             <Plus size={14} strokeWidth={2} />
             Kombin Ekle
@@ -171,7 +171,7 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
                 >
                   <div className={expanded ? "flex flex-col md:flex-row gap-4 p-4" : ""}>
                     <div
-                      className={`relative overflow-hidden bg-neutral-50 ${
+                      className={`relative overflow-hidden bg-white/2 ${
                         expanded ? "w-full md:w-64 aspect-square shrink-0" : "aspect-square w-full"
                       }`}
                     >
@@ -200,7 +200,7 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
                       ) : null}
 
                       {typeof outfit.compatibility_score === "number" && !expanded && (
-                        <span className="absolute bottom-1.5 right-1.5 bg-canvas-raised/95 backdrop-blur-md text-ink text-[11px] px-2 py-0.5">
+                        <span className="absolute bottom-1.5 right-1.5 bg-canvas-raised/95 backdrop-blur-md text-fg text-[11px] px-2 py-0.5">
                           <span data-numeric>Uyum: {outfit.compatibility_score}/100</span>
                         </span>
                       )}
@@ -209,17 +209,17 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
                     {expanded && (
                       <div className="flex-1 min-w-0">
                         {typeof outfit.compatibility_score === "number" && (
-                          <p className="text-lg text-ink mb-1">
+                          <p className="text-lg text-fg mb-1">
                             Uyum: {outfit.compatibility_score}/100
                           </p>
                         )}
                         {explanation && (
-                          <p className="italic text-sm text-gray-600 mb-3">
+                          <p className="italic text-sm text-fg-muted mb-3">
                             {explanation}
                           </p>
                         )}
                         {outfit.note && (
-                          <p className="text-sm text-gray-700 leading-6 mb-3">{outfit.note}</p>
+                          <p className="text-sm text-fg-body leading-6 mb-3">{outfit.note}</p>
                         )}
 
                         {outfit.items.length > 0 && (
@@ -229,7 +229,7 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
                                 key={item.id}
                                 className="flex items-center gap-1.5 border border-white/6 pl-1 pr-2 py-1"
                               >
-                                <span className="relative w-6 h-6 shrink-0 overflow-hidden bg-neutral-50">
+                                <span className="relative w-6 h-6 shrink-0 overflow-hidden bg-white/2">
                                   <Image
                                     src={item.image_url}
                                     alt=""
@@ -238,7 +238,7 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
                                     className="object-cover"
                                   />
                                 </span>
-                                <span className="text-xs text-gray-600">
+                                <span className="text-xs text-fg-muted">
                                   {item.label?.trim() || getCategoryLabel(item.category) || "Parça"}
                                 </span>
                               </span>
@@ -252,7 +252,7 @@ export default function PersonalOutfitsSection({ user }: { user: User }) {
                             e.stopPropagation();
                             handleDelete(outfit);
                           }}
-                          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wide text-fg-muted hover:text-primary transition-colors"
                         >
                           <Trash2 size={13} strokeWidth={1.5} />
                           Sil

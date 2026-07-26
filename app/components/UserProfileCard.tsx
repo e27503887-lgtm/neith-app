@@ -73,27 +73,27 @@ export default function UserProfileCard({
 
   const identity = (
     <div className="flex items-center gap-4">
-      <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-white shadow-xl bg-gray-100">
+      <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-white shadow-xl bg-white/4">
         {avatar_url ? (
           <Image src={avatar_url} alt={username} fill className="object-cover" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-2xl font-semibold text-gray-600 bg-gray-100">
+          <div className="w-full h-full flex items-center justify-center text-2xl font-semibold text-fg-muted bg-white/4">
             {username?.[0]?.toUpperCase()}
           </div>
         )}
       </div>
       <div>
         <div className="flex items-center gap-2">
-          <h2 className="text-3xl tracking-tight text-ink">{username}</h2>
+          <h2 className="text-3xl tracking-tight text-fg">{username}</h2>
           {account_type === "brand" && <BrandBadge />}
         </div>
         {sizeSummary && (
-          <p className="mt-2 text-sm text-gray-500">{sizeSummary}</p>
+          <p className="mt-2 text-sm text-fg-muted">{sizeSummary}</p>
         )}
-        <p className="mt-2 max-w-xl text-sm leading-6 text-gray-600">{bio ?? "Moda, stil ve ilham odaklı bir profil."}</p>
+        <p className="mt-2 max-w-xl text-sm leading-6 text-fg-muted">{bio ?? "Moda, stil ve ilham odaklı bir profil."}</p>
         <BadgeChips badgeKeys={badgeKeys} />
         {showWardrobeValue && typeof wardrobeValue === "number" && (
-          <p className="mt-4 font-semibold text-lg text-ink">Gardırop Değeri: {wardrobeValue.toLocaleString("tr-TR")} ₺</p>
+          <p className="mt-4 font-semibold text-lg text-fg">Gardırop Değeri: {wardrobeValue.toLocaleString("tr-TR")} ₺</p>
         )}
       </div>
     </div>
@@ -128,8 +128,8 @@ export default function UserProfileCard({
             className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-white/6 bg-black/5 px-5 py-4 transition-colors hover:border-primary"
           >
             <div>
-              <p className="text-sm font-semibold text-ink">Beden Pasaportum</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-sm font-semibold text-fg">Beden Pasaportum</p>
+              <p className="text-xs text-fg-muted">
                 Sana özel beden önerisi için ölçülerini gir — yalnızca sen görürsün.
               </p>
             </div>
@@ -139,12 +139,12 @@ export default function UserProfileCard({
 
         <div className="flex items-center justify-between gap-4 mb-6">
           <div>
-            <p className="text-sm uppercase tracking-[0.24em] text-gray-500">Paylaşılan Kombinler</p>
-            <h3 className="mt-2 text-xl font-semibold text-ink">Öne çıkan üç kombin</h3>
+            <p className="text-sm uppercase tracking-[0.24em] text-fg-muted">Paylaşılan Kombinler</p>
+            <h3 className="mt-2 text-xl font-semibold text-fg">Öne çıkan üç kombin</h3>
           </div>
           <Link
             href={`/profile/${username}#outfits`}
-            className="text-sm font-medium text-ink hover:text-accent transition-colors"
+            className="text-sm font-medium text-fg hover:text-primary transition-colors"
           >
             Tümünü gör →
           </Link>
@@ -157,12 +157,12 @@ export default function UserProfileCard({
               href={`/outfit/${outfit.id}`}
               className="group block overflow-hidden rounded-3xl border border-white/6 bg-black/5 transition-shadow hover:shadow-lg"
             >
-              <div className="relative h-56 overflow-hidden bg-gray-100">
+              <div className="relative h-56 overflow-hidden bg-white/4">
                 <Image src={outfit.image_url} alt={outfit.title} fill className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100" />
               </div>
               <div className="p-4">
-                <p className="text-sm font-semibold text-ink">{outfit.title}</p>
-                <p className="mt-2 text-xs uppercase tracking-[0.22em] text-gray-500">Yeni</p>
+                <p className="text-sm font-semibold text-fg">{outfit.title}</p>
+                <p className="mt-2 text-xs uppercase tracking-[0.22em] text-fg-muted">Yeni</p>
               </div>
             </Link>
           ))}

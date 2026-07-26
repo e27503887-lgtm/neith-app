@@ -69,12 +69,12 @@ export default function EmptyState({
   return (
     <div className={`flex flex-col items-center text-center py-16 px-6 gap-4 ${className}`}>
       {/* İkon kutusu: dark-2 zemin, turkuaz ikon (stroke currentColor). */}
-      <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-dark-2 text-primary">
+      <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-white/4 text-primary">
         {illustration === "frame" ? <FrameIllustration /> : <HangerIllustration />}
       </div>
-      <h3 className="text-2xl text-light">{title}</h3>
+      <h3 className="text-2xl text-fg">{title}</h3>
       {description && (
-        <p className="text-sm text-muted leading-6 max-w-sm">{description}</p>
+        <p className="text-sm text-fg-muted leading-6 max-w-sm">{description}</p>
       )}
       {ctaLabel && ctaHref && (
         <Link

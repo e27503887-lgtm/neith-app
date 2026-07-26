@@ -193,7 +193,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
         </div>
 
         {deal.status === "cancelled" ? (
-          <div className="border border-neutral-300 bg-surface px-4 py-3">
+          <div className="border border-white/12 bg-white/4 px-4 py-3">
             <p className="text-sm text-fg-muted">
               Bu anlaşma iptal edildi. Ürün satışta kalmaya devam ediyor.
             </p>
@@ -210,17 +210,17 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                     <span
                       className={`flex h-7 w-7 items-center justify-center rounded-full border text-xs transition-colors ${
                         done
-                          ? "bg-primary border-primary text-paper"
+                          ? "bg-primary border-primary text-primary-ink"
                           : current
-                            ? "border-accent text-accent"
-                            : "border-neutral-300 text-fg-muted"
+                            ? "border-primary text-primary"
+                            : "border-white/12 text-fg-muted"
                       }`}
                     >
                       {index + 1}
                     </span>
                     <span
                       className={`text-[10px] uppercase tracking-wide whitespace-nowrap ${
-                        current ? "text-accent" : done ? "text-fg" : "text-fg-muted"
+                        current ? "text-primary" : done ? "text-fg" : "text-fg-muted"
                       }`}
                     >
                       {step.label}
@@ -228,7 +228,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                   </span>
                   {index < DEAL_STEPS.length - 1 && (
                     <span
-                      className={`mx-2 mb-5 h-px flex-1 ${done ? "bg-primary" : "bg-neutral-200"}`}
+                      className={`mx-2 mb-5 h-px flex-1 ${done ? "bg-primary" : "bg-white/6"}`}
                     />
                   )}
                 </li>
@@ -240,7 +240,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
         <div className="rounded-2xl border border-white/6 bg-white/4 p-4 flex items-center gap-4">
           <Link
             href={`/product/${deal.product_id}`}
-            className="relative h-24 w-20 shrink-0 overflow-hidden bg-neutral-100"
+            className="relative h-24 w-20 shrink-0 overflow-hidden bg-white/4"
           >
             {product?.image_url && (
               <Image
@@ -263,7 +263,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
               {counterpart ? (
                 <Link
                   href={`/profile/${counterpart.username}`}
-                  className="text-fg hover:text-accent transition-colors"
+                  className="text-fg hover:text-primary transition-colors"
                 >
                   @{counterpart.username}
                 </Link>
@@ -299,7 +299,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
           </div>
         )}
 
-        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+        {error && <p className="text-sm text-danger">{error}</p>}
 
         {/* SATICI · agreed: kargoya ver */}
         {isSeller && deal.status === "agreed" && (
@@ -320,7 +320,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
               value={tracking}
               onChange={(e) => setTracking(e.target.value)}
               placeholder="Takip numarası (opsiyonel)"
-              className="w-full p-3 border border-neutral-300 bg-surface text-sm"
+              className="w-full p-3 border border-white/12 bg-white/4 text-sm"
             />
             <button onClick={handleShip} disabled={busy} className="btn-primary w-full">
               {busy ? "Kaydediliyor..." : "Kargoya Verdim"}
@@ -357,7 +357,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                     <Star
                       key={v}
                       size={16}
-                      className={v <= myReview.rating ? "text-accent" : "text-neutral-300"}
+                      className={v <= myReview.rating ? "text-primary" : "text-fg-subtle"}
                       fill={v <= myReview.rating ? "currentColor" : "none"}
                       strokeWidth={1.5}
                     />
@@ -385,7 +385,7 @@ export default function DealDetailPage({ params }: { params: Promise<{ id: strin
                     >
                       <Star
                         size={22}
-                        className={v <= rating ? "text-accent" : "text-neutral-300 hover:text-fg-muted"}
+                        className={v <= rating ? "text-primary" : "text-fg-subtle hover:text-fg-muted"}
                         fill={v <= rating ? "currentColor" : "none"}
                         strokeWidth={1.5}
                       />

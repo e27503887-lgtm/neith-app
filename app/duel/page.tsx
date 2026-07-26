@@ -148,7 +148,7 @@ export default function DuelPage() {
                   Bugün {todayCount}/{DAILY_GOAL} oy
                 </span>
               </div>
-              <div className="h-1 w-full bg-neutral-100 overflow-hidden">
+              <div className="h-1 w-full bg-white/4 overflow-hidden">
                 <div
                   className="h-full bg-primary motion-safe:transition-[width] motion-safe:duration-200 ease-in-out"
                   style={{ width: `${progressPct}%` }}
@@ -159,7 +159,7 @@ export default function DuelPage() {
         </div>
 
         {milestoneToast && (
-          <p className="mb-6 text-sm text-fg border border-accent/40 bg-canvas px-4 py-3 animate-fade-in">
+          <p className="mb-6 text-sm text-fg border border-primary/40 bg-canvas px-4 py-3 animate-fade-in">
             {milestoneToast}
           </p>
         )}

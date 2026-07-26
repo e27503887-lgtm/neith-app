@@ -46,7 +46,7 @@ export default function StartChatButton({ otherUserId }: { otherUserId: string |
     return (
       <button
         disabled
-        className="border border-neutral-300 text-gray-500 text-xs uppercase tracking-wide px-4 py-1.5 cursor-not-allowed"
+        className="border border-white/12 text-fg-muted text-xs uppercase tracking-wide px-4 py-1.5 cursor-not-allowed"
       >
         Mesajlara Kapalı
       </button>
@@ -97,11 +97,11 @@ export default function StartChatButton({ otherUserId }: { otherUserId: string |
       <button
         onClick={handleClick}
         disabled={loading}
-        className="border border-primary text-ink text-xs uppercase tracking-wide px-4 py-1.5 hover:bg-primary hover:text-dark transition-colors duration-150 disabled:opacity-50"
+        className="border border-primary text-fg text-xs uppercase tracking-wide px-4 py-1.5 hover:bg-primary hover:text-primary-ink transition-colors duration-150 disabled:opacity-50"
       >
         {loading ? "Açılıyor..." : "Mesaj At"}
       </button>
-      {error && <p className="text-red-600 text-xs mt-1">{error}</p>}
+      {error && <p className="text-danger text-xs mt-1">{error}</p>}
     </div>
   );
 }

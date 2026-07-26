@@ -274,9 +274,9 @@ export default function TwinsPage() {
                       <Link
                         key={product.id}
                         href={`/product/${product.id}`}
-                        className="group block h-40 overflow-hidden rounded-3xl border border-white/6 bg-neutral-100"
+                        className="group block h-40 overflow-hidden rounded-3xl border border-white/6 bg-white/4"
                       >
-                        <div className="relative h-full overflow-hidden bg-gray-100">
+                        <div className="relative h-full overflow-hidden bg-white/4">
                           <Image
                             src={product.image_url}
                             alt={product.title}
@@ -287,7 +287,7 @@ export default function TwinsPage() {
                       </Link>
                     ))
                   ) : (
-                    <div className="col-span-full h-40 rounded-3xl border border-white/6 bg-neutral-100 flex items-center justify-center text-sm text-fg-muted">
+                    <div className="col-span-full h-40 rounded-3xl border border-white/6 bg-white/4 flex items-center justify-center text-sm text-fg-muted">
                       Satışta ürün bulunamadı.
                     </div>
                   )}

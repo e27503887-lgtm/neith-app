@@ -144,7 +144,7 @@ export default function CartPage() {
     <main className="min-h-screen bg-canvas px-4 pb-24 pt-20 md:px-6 md:pt-24">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <div className="border-b border-white/6 pb-6">
-          <p className="text-xs uppercase tracking-[0.24em] text-neutral-500">Sepet</p>
+          <p className="text-xs uppercase tracking-[0.24em] text-fg-muted">Sepet</p>
           <h1 className="mt-2 text-4xl text-fg">Sepetiniz</h1>
         </div>
 
@@ -223,7 +223,7 @@ export default function CartPage() {
               <button
                 type="button"
                 disabled
-                className="mt-6 w-full cursor-not-allowed bg-dark-3 px-4 py-3 text-sm uppercase tracking-[0.2em] text-muted opacity-50"
+                className="mt-6 w-full cursor-not-allowed bg-white/6 px-4 py-3 text-sm uppercase tracking-[0.2em] text-fg-muted opacity-50"
               >
                 Ödemeye Geç
               </button>

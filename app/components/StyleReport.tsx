@@ -63,12 +63,12 @@ export default function StyleReport({ outfits }: { outfits: { style_tag: string 
   }
 
   return (
-    <section className="border border-white/6 bg-surface p-6 md:p-8">
+    <section className="border border-white/6 bg-white/4 p-6 md:p-8">
       <p className="section-label mb-2">Stil Karnesi</p>
-      <h2 className="italic text-3xl text-ink mb-6">Tarzını Analiz Ettik</h2>
+      <h2 className="italic text-3xl text-fg mb-6">Tarzını Analiz Ettik</h2>
 
       {breakdown.length === 0 ? (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-fg-muted">
           Henüz stil etiketiyle paylaşılmış bir kombinin yok. Yeni bir kombin paylaşırken bir
           stil etiketi seç, karnen burada belirsin.
         </p>
@@ -105,14 +105,14 @@ export default function StyleReport({ outfits }: { outfits: { style_tag: string 
                   className="w-3 h-3 shrink-0"
                   style={{ backgroundColor: `rgba(26,26,26,${toneFor(i)})` }}
                 />
-                <span className="text-sm uppercase tracking-wide text-ink flex-1">{b.tag}</span>
-                <span className="text-xs text-gray-500">{b.count} kombin</span>
-                <span className="font-semibold text-xl text-ink w-14 text-right">%{b.percent}</span>
+                <span className="text-sm uppercase tracking-wide text-fg flex-1">{b.tag}</span>
+                <span className="text-xs text-fg-muted">{b.count} kombin</span>
+                <span className="font-semibold text-xl text-fg w-14 text-right">%{b.percent}</span>
               </div>
             ))}
           </div>
 
-          <p className="text-xs text-gray-500 mt-4">
+          <p className="text-xs text-fg-muted mt-4">
             {taggedCount} etiketli kombin üzerinden hesaplandı.
           </p>
         </div>

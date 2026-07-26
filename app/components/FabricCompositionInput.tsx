@@ -83,14 +83,14 @@ export default function FabricCompositionInput({
       <button
         type="button"
         onClick={addRow}
-        className="mt-2 flex items-center gap-1.5 text-xs uppercase tracking-wide text-accent hover:text-primary transition-colors"
+        className="mt-2 flex items-center gap-1.5 text-xs uppercase tracking-wide text-primary hover:text-primary transition-colors"
       >
         <Plus size={14} /> Malzeme ekle
       </button>
 
       {value.length > 0 && (
         <p
-          className={`text-xs mt-2 ${overLimit ? "text-red-500" : "text-fg-muted"}`}
+          className={`text-xs mt-2 ${overLimit ? "text-danger" : "text-fg-muted"}`}
           role={overLimit ? "alert" : undefined}
         >
           Toplam: %{total}

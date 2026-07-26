@@ -88,7 +88,7 @@ export default function PostMenu({
         onClick={() => setOpen((s) => !s)}
         aria-label="Gönderi seçenekleri"
         aria-expanded={open}
-        className="p-1 -m-1 text-gray-500 hover:text-ink transition-colors"
+        className="p-1 -m-1 text-fg-muted hover:text-fg transition-colors"
       >
         <MoreHorizontal size={18} strokeWidth={1.5} />
       </button>
@@ -99,7 +99,7 @@ export default function PostMenu({
             type="button"
             onClick={handleDelete}
             disabled={deleting}
-            className="flex w-full items-center gap-2 px-3.5 py-2.5 text-sm text-accent hover:bg-neutral-50 transition-colors disabled:opacity-50"
+            className="flex w-full items-center gap-2 px-3.5 py-2.5 text-sm text-primary hover:bg-white/2 transition-colors disabled:opacity-50"
           >
             <Trash2 size={15} strokeWidth={1.5} />
             {deleting ? "Siliniyor..." : "Sil"}

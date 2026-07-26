@@ -165,7 +165,7 @@ export default function SearchResults() {
     return (
       <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
         <div className="max-w-5xl mx-auto">
-          <div className="h-6 w-48 bg-neutral-200 rounded motion-safe:animate-pulse mb-8" />
+          <div className="h-6 w-48 bg-white/6 rounded motion-safe:animate-pulse mb-8" />
           <SkeletonGrid count={6} />
         </div>
       </main>
@@ -189,7 +189,7 @@ export default function SearchResults() {
 
         {totalCount === 0 ? (
           <div className="flex flex-col items-center text-center text-fg-muted py-24 gap-3">
-            <SearchX size={28} strokeWidth={1} className="text-neutral-300" />
+            <SearchX size={28} strokeWidth={1} className="text-fg-subtle" />
             Aradığın şey bulunamadı.
           </div>
         ) : (
@@ -199,7 +199,7 @@ export default function SearchResults() {
                 <h3 className="section-label mb-3">Kullanıcılar</h3>
                 <div className="border border-white/6 bg-white/4 rounded-xl divide-y divide-white/6 overflow-hidden">
                   {users.map((u) => (
-                    <div key={u.id} className="flex items-center gap-3 p-4 hover:bg-gray-50">
+                    <div key={u.id} className="flex items-center gap-3 p-4 hover:bg-white/2">
                       <Link
                         href={`/profile/${u.username}`}
                         className="flex items-center gap-3 flex-1 min-w-0"

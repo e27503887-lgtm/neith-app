@@ -20,7 +20,7 @@ export default function OutfitShelf({ outfits }: { outfits: ShelfOutfit[] }) {
             href={`/outfit/${outfit.id}`}
             className="group w-48 shrink-0 overflow-hidden rounded-2xl border border-white/6 bg-white/4 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6"
           >
-            <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-50">
+            <div className="relative w-full aspect-[3/4] overflow-hidden bg-white/2">
               <Image
                 src={outfit.image_url}
                 alt={outfit.title}

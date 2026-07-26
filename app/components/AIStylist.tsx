@@ -26,24 +26,24 @@ export default function AIStylist({ productName }: { productName: string }) {
   const [tips] = useState(() => buildStyleTips(productName));
 
   return (
-    <div className="mt-2 border border-white/6 bg-surface p-3">
+    <div className="mt-2 border border-white/6 bg-white/4 p-3">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gray-600 hover:text-accent transition-colors"
+        className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-fg-muted hover:text-primary transition-colors"
       >
-        <Sparkles size={14} className="text-accent" />
+        <Sparkles size={14} className="text-primary" />
         Stil İpucu
       </button>
 
       {open && (
         <div className="mt-3">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-accent mb-2">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-primary mb-2">
             Neith Stil Asistanı
           </p>
           <ul className="space-y-2">
             {tips.map((tip, i) => (
-              <li key={i} className="text-xs text-gray-700 leading-5 flex gap-2">
-                <span className="text-ink shrink-0">{i + 1}.</span>
+              <li key={i} className="text-xs text-fg-body leading-5 flex gap-2">
+                <span className="text-fg shrink-0">{i + 1}.</span>
                 <span>{tip}</span>
               </li>
             ))}

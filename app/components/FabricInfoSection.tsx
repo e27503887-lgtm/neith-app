@@ -70,16 +70,16 @@ export default function FabricInfoSection(props: FabricInfoSectionProps) {
         aria-expanded={open}
         className="w-full flex items-center justify-between p-3 text-left"
       >
-        <span className="text-sm font-semibold text-ink">Kumaş &amp; Kalıp Bilgisi</span>
+        <span className="text-sm font-semibold text-fg">Kumaş &amp; Kalıp Bilgisi</span>
         <ChevronDown
           size={18}
-          className={`text-gray-500 motion-safe:transition-transform motion-safe:duration-200 ${open ? "rotate-180" : ""}`}
+          className={`text-fg-muted motion-safe:transition-transform motion-safe:duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
       {open && (
         <div className="px-3 pb-4 space-y-5">
-          <p className="text-xs text-gray-500 leading-relaxed">
+          <p className="text-xs text-fg-muted leading-relaxed">
             Kesim detaylarını dolduran ürünler Güvence Rozeti kazanabilir ve filtrelerde öne
             çıkar. Tüm alanlar isteğe bağlı.
           </p>
@@ -103,7 +103,7 @@ export default function FabricInfoSection(props: FabricInfoSectionProps) {
 
           {anyCutField && (
             <div className="pt-4 border-t border-white/6 space-y-5">
-              <p className="text-sm font-semibold text-ink">Kesim &amp; Detaylar</p>
+              <p className="text-sm font-semibold text-fg">Kesim &amp; Detaylar</p>
 
               {showLining(cat) && (
                 <LiningPicker value={props.liningType} onChange={props.onLiningChange} />

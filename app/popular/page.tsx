@@ -109,8 +109,8 @@ export default async function PopularPage({ searchParams }: Props) {
               href={t.href}
               className={`pb-3 -mb-px border-b-2 text-sm font-medium whitespace-nowrap ${
                 activeTab === t.value
-                  ? "border-accent text-fg"
-                  : "border-transparent text-fg-muted hover:text-accent transition-colors"
+                  ? "border-primary text-fg"
+                  : "border-transparent text-fg-muted hover:text-primary transition-colors"
               }`}
             >
               {t.label}

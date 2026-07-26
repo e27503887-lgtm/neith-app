@@ -30,7 +30,7 @@ export default function TrendingCard({ item }: { item: TrendingItem }) {
             Kombin
           </span>
         )}
-        <span className="absolute top-2 right-2 z-10 flex items-center gap-1 bg-accent-solid text-dark text-[11px] uppercase tracking-wide font-medium px-2 py-1">
+        <span className="absolute top-2 right-2 z-10 flex items-center gap-1 bg-primary text-primary-ink text-[11px] uppercase tracking-wide font-medium px-2 py-1">
           <TrendingUp size={11} strokeWidth={2} />
           Trend
         </span>

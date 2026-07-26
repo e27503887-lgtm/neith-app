@@ -106,7 +106,7 @@ export default function DealsPage() {
               onClick={() => setTab(t.value)}
               className={`pb-3 -mb-px border-b-2 text-sm font-medium transition-colors ${
                 tab === t.value
-                  ? "border-accent text-fg"
+                  ? "border-primary text-fg"
                   : "border-transparent text-fg-muted transition-colors duration-150 hover:text-fg"
               }`}
             >
@@ -137,7 +137,7 @@ export default function DealsPage() {
                 href={`/deals/${deal.id}`}
                 className="flex items-center gap-4 rounded-2xl border border-white/6 bg-white/4 p-3 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6"
               >
-                <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-neutral-100">
+                <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-white/4">
                   {deal.product?.image_url && (
                     <Image
                       src={deal.product.image_url}

@@ -355,19 +355,19 @@ export default function NewOutfitPage() {
     <main className="min-h-screen bg-canvas px-4 pb-12 pt-20 md:px-6 md:pt-24">
       <div className="mx-auto max-w-md rounded-2xl border border-white/6 bg-white/4 p-6 md:p-8">
         <div className="flex gap-6 border-b border-white/6 mb-6">
-          <Link href="/sell" className="pb-3 -mb-px border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-accent transition-colors">
+          <Link href="/sell" className="pb-3 -mb-px border-b-2 border-transparent text-sm font-medium text-fg-muted hover:text-primary transition-colors">
             Ürün
           </Link>
-          <span className="pb-3 -mb-px border-b-2 border-accent text-sm font-medium text-ink">
+          <span className="pb-3 -mb-px border-b-2 border-primary text-sm font-medium text-fg">
             Kombin
           </span>
         </div>
 
         <h1 className="text-xl font-bold mb-6">Kombin Paylaş</h1>
 
-        {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
+        {error && <p className="text-danger text-sm mb-4">{error}</p>}
         {success && (
-          <p className="text-green-600 text-sm mb-4">Kombin paylaşıldı!</p>
+          <p className="text-success text-sm mb-4">Kombin paylaşıldı!</p>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -394,18 +394,18 @@ export default function NewOutfitPage() {
               tagsByItemId={tagsByItemId}
               onTagsChange={handleTagsChange}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               En fazla {MAX_FILES} fotoğraf.
             </p>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <p className="text-sm font-medium text-gray-700">Parçaları Seç</p>
+              <p className="text-sm font-medium text-fg-body">Parçaları Seç</p>
               <button
                 type="button"
                 onClick={() => (showCustomForm ? closeCustomForm() : setShowCustomForm(true))}
-                className="text-xs uppercase tracking-wide text-accent hover:text-ink transition-colors"
+                className="text-xs uppercase tracking-wide text-primary hover:text-fg transition-colors"
               >
                 {showCustomForm ? "Vazgeç" : "+ Satılık Olmayan Parça Ekle"}
               </button>
@@ -415,7 +415,7 @@ export default function NewOutfitPage() {
               <div className="border border-white/6 p-3 mb-3 space-y-2">
                 <div className="flex items-center gap-3">
                   {customPreview && (
-                    <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-neutral-50 border border-white/6">
+                    <div className="relative w-14 h-14 shrink-0 overflow-hidden bg-white/2 border border-white/6">
                       <Image src={customPreview} alt="Önizleme" fill sizes="56px" className="object-cover" />
                     </div>
                   )}
@@ -432,13 +432,13 @@ export default function NewOutfitPage() {
                   placeholder="Kısa etiket (ör. Annemden kalan kolye)"
                   className="w-full p-2 border border-white/6 text-sm focus:outline-none focus:border-primary transition-colors"
                 />
-                <p className="text-xs text-gray-500 text-right">
+                <p className="text-xs text-fg-muted text-right">
                   {customLabel.length}/{MAX_LABEL_LENGTH}
                 </p>
                 <button
                   type="button"
                   onClick={handleAddCustomPiece}
-                  className="text-xs uppercase tracking-wide border border-primary text-ink px-3 py-1.5 hover:bg-primary hover:text-dark transition-colors"
+                  className="text-xs uppercase tracking-wide border border-primary text-fg px-3 py-1.5 hover:bg-primary hover:text-primary-ink transition-colors"
                 >
                   Ekle
                 </button>
@@ -446,9 +446,9 @@ export default function NewOutfitPage() {
             )}
 
             {ownProducts.length === 0 && customPieces.length === 0 ? (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-fg-muted">
                 Henüz bir ilanın yok.{" "}
-                <Link href="/sell" className="underline hover:text-accent transition-colors">
+                <Link href="/sell" className="underline hover:text-primary transition-colors">
                   Önce ürün ekle
                 </Link>
                 .
@@ -488,13 +488,13 @@ export default function NewOutfitPage() {
                     className="relative aspect-square overflow-hidden rounded-xl border-2 border-dashed border-white/10"
                   >
                     <Image src={c.previewUrl} alt={c.label} fill sizes="80px" className="object-cover" />
-                    <span className="absolute top-0.5 left-0.5 bg-black/80 text-paper text-[8px] uppercase tracking-wide px-1 py-0.5">
+                    <span className="absolute top-0.5 left-0.5 bg-black/80 text-primary-ink text-[8px] uppercase tracking-wide px-1 py-0.5">
                       Satılık Değil
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemoveCustomPiece(c.id)}
-                      className="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-dark"
+                      className="absolute top-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-ink"
                     >
                       <X size={10} strokeWidth={1.5} />
                     </button>

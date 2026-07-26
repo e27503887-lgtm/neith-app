@@ -28,11 +28,11 @@ export default function StoreCard({
   return (
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-white/6 bg-white/4 transition-colors duration-200 ease-in-out hover:border-white/12 hover:bg-white/6">
       <Link href={`/profile/${store.username}`} className="block">
-        <div className="grid grid-cols-3 gap-px bg-neutral-200">
+        <div className="grid grid-cols-3 gap-px bg-white/6">
           {[0, 1, 2].map((i) => {
             const product = store.recentProducts[i];
             return (
-              <div key={i} className="relative aspect-square bg-neutral-100 overflow-hidden">
+              <div key={i} className="relative aspect-square bg-white/4 overflow-hidden">
                 {product ? (
                   <Image
                     src={product.image_url}
@@ -43,7 +43,7 @@ export default function StoreCard({
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <StoreIcon size={18} strokeWidth={1} className="text-neutral-300" />
+                    <StoreIcon size={18} strokeWidth={1} className="text-fg-subtle" />
                   </div>
                 )}
               </div>
@@ -67,7 +67,7 @@ export default function StoreCard({
               {store.username?.[0]?.toUpperCase()}
             </div>
           )}
-          <span className="flex items-center gap-1 text-sm font-medium text-fg hover:text-accent transition-colors truncate">
+          <span className="flex items-center gap-1 text-sm font-medium text-fg hover:text-primary transition-colors truncate">
             <span className="truncate">{store.username}</span>
             <BrandBadge />
           </span>

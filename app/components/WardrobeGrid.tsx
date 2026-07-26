@@ -56,7 +56,7 @@ export default function WardrobeGrid({
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-start gap-3">
-        <p className="text-gray-500 text-sm">Henüz kombin paylaşılmamış.</p>
+        <p className="text-fg-muted text-sm">Henüz kombin paylaşılmamış.</p>
         {isOwner && (
           <Link href="/outfit/new" className="btn-primary">
             Yeni Kombin Paylaş
@@ -78,7 +78,7 @@ export default function WardrobeGrid({
               <div key={`h-${outfit.id}`} className="group relative border border-white/6">
                 <Link
                   href={`/outfit/${outfit.id}`}
-                  className="relative block w-full aspect-[3/4] overflow-hidden bg-neutral-50"
+                  className="relative block w-full aspect-[3/4] overflow-hidden bg-white/2"
                 >
                   <Image
                     src={outfit.image_url}
@@ -94,14 +94,14 @@ export default function WardrobeGrid({
                     onClick={() => togglePin(outfit)}
                     disabled={pinningId === outfit.id}
                     title="Öne çıkanlardan kaldır"
-                    className="absolute top-2 right-2 bg-primary text-dark p-1.5"
+                    className="absolute top-2 right-2 bg-primary text-primary-ink p-1.5"
                   >
                     <Pin size={13} fill="currentColor" />
                   </button>
                 )}
 
                 <div className="p-3">
-                  <p className="italic text-ink text-sm truncate">{outfit.title}</p>
+                  <p className="italic text-fg text-sm truncate">{outfit.title}</p>
                 </div>
               </div>
             ))}
@@ -113,7 +113,7 @@ export default function WardrobeGrid({
         <p className="section-label mb-3">Dolabım</p>
         <div className="grid grid-cols-3 gap-1">
           {items.map((outfit) => (
-            <div key={outfit.id} className="group relative aspect-square overflow-hidden bg-neutral-50">
+            <div key={outfit.id} className="group relative aspect-square overflow-hidden bg-white/2">
               <Link href={`/outfit/${outfit.id}`} className="absolute inset-0 block">
                 <Image
                   src={outfit.image_url}
@@ -137,8 +137,8 @@ export default function WardrobeGrid({
                   title={outfit.is_highlighted ? "Öne çıkanlardan kaldır" : "Öne çıkar"}
                   className={`absolute top-1.5 right-1.5 z-10 p-1 transition-colors ${
                     outfit.is_highlighted
-                      ? "bg-primary text-dark"
-                      : "bg-paper/80 text-ink opacity-0 group-hover:opacity-100"
+                      ? "bg-primary text-primary-ink"
+                      : "bg-canvas/80 text-fg opacity-0 group-hover:opacity-100"
                   }`}
                 >
                   <Pin size={12} fill={outfit.is_highlighted ? "currentColor" : "none"} />

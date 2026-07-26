@@ -218,18 +218,18 @@ export default function ArticleManager() {
     return (
       <div className="border border-white/6 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl text-ink">
+          <h2 className="text-xl text-fg">
             {form.id === null ? "Yeni Makale" : "Makaleyi Düzenle"}
           </h2>
           <button
             onClick={closeForm}
-            className="text-xs uppercase tracking-wide text-gray-500 hover:text-ink transition-colors"
+            className="text-xs uppercase tracking-wide text-fg-muted hover:text-fg transition-colors"
           >
             Vazgeç
           </button>
         </div>
 
-        {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
+        {error && <p className="text-sm text-danger mb-4">{error}</p>}
 
         <div className="space-y-4">
           <input
@@ -260,11 +260,11 @@ export default function ArticleManager() {
           />
 
           <div>
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Kategori</label>
+            <label className="block text-xs uppercase tracking-wide text-fg-muted mb-1.5">Kategori</label>
             <select
               value={form.category}
               onChange={(e) => setForm((prev) => (prev ? { ...prev, category: e.target.value } : prev))}
-              className="border border-white/6 bg-surface text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
+              className="border border-white/6 bg-white/4 text-sm px-3 py-2 focus:outline-none focus:border-primary transition-colors"
             >
               {ARTICLE_CATEGORIES.map((c) => (
                 <option key={c.value} value={c.value}>
@@ -275,9 +275,9 @@ export default function ArticleManager() {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-wide text-gray-500 mb-1.5">Kapak Görseli</label>
+            <label className="block text-xs uppercase tracking-wide text-fg-muted mb-1.5">Kapak Görseli</label>
             {(form.coverPreview || form.coverImageUrl) && (
-              <div className="relative w-full max-w-xs aspect-[16/9] mb-2 bg-neutral-100 overflow-hidden">
+              <div className="relative w-full max-w-xs aspect-[16/9] mb-2 bg-white/4 overflow-hidden">
                 <Image
                   src={form.coverPreview ?? form.coverImageUrl ?? ""}
                   alt="Kapak önizleme"
@@ -293,7 +293,7 @@ export default function ArticleManager() {
             <button
               onClick={() => handleSave(false)}
               disabled={saving}
-              className="text-xs uppercase tracking-wide text-gray-600 border border-neutral-300 px-6 py-3 hover:border-primary hover:text-ink transition-colors disabled:opacity-50"
+              className="text-xs uppercase tracking-wide text-fg-muted border border-white/12 px-6 py-3 hover:border-primary hover:text-fg transition-colors disabled:opacity-50"
             >
               {saving ? "Kaydediliyor..." : "Taslak Kaydet"}
             </button>
@@ -319,13 +319,13 @@ export default function ArticleManager() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-gray-500">Yükleniyor...</p>
+        <p className="text-sm text-fg-muted">Yükleniyor...</p>
       ) : (
         <div className="border border-white/6 divide-y divide-white/6">
-          {articles.length === 0 && <p className="p-6 text-sm text-gray-500">Henüz makale yok.</p>}
+          {articles.length === 0 && <p className="p-6 text-sm text-fg-muted">Henüz makale yok.</p>}
           {articles.map((article) => (
             <div key={article.id} className="flex items-center gap-4 p-3">
-              <div className="relative w-12 h-12 shrink-0 bg-gray-100 overflow-hidden">
+              <div className="relative w-12 h-12 shrink-0 bg-white/4 overflow-hidden">
                 {article.cover_image_url && (
                   <Image
                     src={article.cover_image_url}
@@ -337,29 +337,29 @@ export default function ArticleManager() {
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-ink truncate">{article.title}</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-sm text-fg truncate">{article.title}</p>
+                <p className="text-xs text-fg-muted">
                   {getArticleCategoryLabel(article.category)} ·{" "}
                   {new Date(article.created_at).toLocaleDateString("tr-TR")}
                 </p>
               </div>
               <span
                 className={`text-[10px] uppercase tracking-wide px-2 py-0.5 shrink-0 border ${
-                  article.published ? "border-green-600 text-green-600" : "border-neutral-300 text-gray-500"
+                  article.published ? "border-success text-success" : "border-white/12 text-fg-muted"
                 }`}
               >
                 {article.published ? "Yayında" : "Taslak"}
               </span>
               <button
                 onClick={() => openEditForm(article)}
-                className="text-xs uppercase tracking-wide text-gray-500 border border-neutral-300 px-3 py-1.5 hover:border-primary hover:text-ink transition-colors shrink-0"
+                className="text-xs uppercase tracking-wide text-fg-muted border border-white/12 px-3 py-1.5 hover:border-primary hover:text-fg transition-colors shrink-0"
               >
                 Düzenle
               </button>
               <button
                 onClick={() => handleDelete(article)}
                 disabled={busyIds.has(String(article.id))}
-                className="text-xs uppercase tracking-wide text-accent border border-accent px-3 py-1.5 hover:bg-accent hover:text-paper transition-colors disabled:opacity-50 shrink-0"
+                className="text-xs uppercase tracking-wide text-primary border border-primary px-3 py-1.5 hover:bg-primary hover:text-primary-ink transition-colors disabled:opacity-50 shrink-0"
               >
                 {busyIds.has(String(article.id)) ? "Siliniyor..." : "Sil"}
               </button>

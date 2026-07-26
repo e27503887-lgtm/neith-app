@@ -91,14 +91,14 @@ export default function TournamentMatchVoter({
           <div>
             <p className="section-label mb-1">⚔ Turnuva Maçı</p>
             {outfitA.style_tag && (
-              <p className="text-xs text-gray-500">{outfitA.style_tag}</p>
+              <p className="text-xs text-fg-muted">{outfitA.style_tag}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="text-gray-500 hover:text-ink transition-colors"
+            className="text-fg-muted hover:text-fg transition-colors"
           >
             <X size={16} />
           </button>
@@ -117,10 +117,10 @@ export default function TournamentMatchVoter({
                 disabled={phase !== "idle" || busy}
                 aria-label={`${outfit.title} kombinine oy ver`}
                 className={`group relative overflow-hidden border text-left transition-colors duration-200 ${
-                  isChosen ? "border-accent ring-1 ring-accent scale-[1.02]" : "border-white/6"
+                  isChosen ? "border-primary ring-1 ring-primary scale-[1.02]" : "border-white/6"
                 } ${phase === "reveal" && !isChosen ? "opacity-70" : ""}`}
               >
-                <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
+                <div className="relative aspect-[3/4] overflow-hidden bg-white/4">
                   <Image
                     src={outfit.image_url}
                     alt={outfit.title}
@@ -133,14 +133,14 @@ export default function TournamentMatchVoter({
                 {phase === "reveal" && (
                   <div className="p-2.5">
                     <div className="flex items-baseline justify-between mb-1.5">
-                      <span className="font-semibold text-sm text-ink">%{pct}</span>
+                      <span className="font-semibold text-sm text-fg">%{pct}</span>
                       {isChosen && (
-                        <span className="text-[10px] uppercase tracking-wide text-accent">
+                        <span className="text-[10px] uppercase tracking-wide text-primary">
                           {String(chosenId) === String(match.winner_id) ? "Kazandı" : "Senin seçimin"}
                         </span>
                       )}
                     </div>
-                    <div className="h-1 w-full bg-neutral-100 overflow-hidden mb-2">
+                    <div className="h-1 w-full bg-white/4 overflow-hidden mb-2">
                       <div
                         className="h-full bg-primary motion-safe:transition-[width] motion-safe:duration-200 ease-in-out"
                         style={{ width: `${pct}%` }}
@@ -152,7 +152,7 @@ export default function TournamentMatchVoter({
                     <Link
                       href={outfit.username ? `/profile/${outfit.username}` : "#"}
                       onClick={(e) => e.stopPropagation()}
-                      className="flex items-center gap-1.5 pt-1.5 border-t border-neutral-100 animate-fade-in"
+                      className="flex items-center gap-1.5 pt-1.5 border-t border-white/6 animate-fade-in"
                     >
                       {outfit.avatar_url ? (
                         <Image
@@ -163,11 +163,11 @@ export default function TournamentMatchVoter({
                           className="w-[18px] h-[18px] rounded-full object-cover"
                         />
                       ) : (
-                        <span className="flex w-[18px] h-[18px] items-center justify-center rounded-full bg-gray-200 text-[9px] font-semibold text-gray-600">
+                        <span className="flex w-[18px] h-[18px] items-center justify-center rounded-full bg-white/6 text-[9px] font-semibold text-fg-muted">
                           {outfit.username?.[0]?.toUpperCase() ?? "?"}
                         </span>
                       )}
-                      <span className="text-[11px] text-gray-600 truncate hover:text-accent transition-colors">
+                      <span className="text-[11px] text-fg-muted truncate hover:text-primary transition-colors">
                         @{outfit.username ?? "bilinmeyen"}
                       </span>
                     </Link>
@@ -178,10 +178,10 @@ export default function TournamentMatchVoter({
           })}
         </div>
 
-        {error && <p className="text-sm text-red-600 dark:text-red-400 mt-3">{error}</p>}
+        {error && <p className="text-sm text-danger mt-3">{error}</p>}
 
         {phase === "idle" && (
-          <p className="italic text-xs text-gray-500 mt-4 text-center">
+          <p className="italic text-xs text-fg-muted mt-4 text-center">
             Dokun, tarafını seç — sonucu ve kimin paylaştığını hemen ardından gör.
           </p>
         )}

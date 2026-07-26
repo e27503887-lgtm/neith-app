@@ -21,5 +21,5 @@ export default function ModelReferenceLine({
   if (hasHeight) parts.push(`${(height_cm! / 100).toFixed(2)} boyunda`);
   if (hasSize) parts.push(`${size_worn!.trim()} beden giyiyor`);
 
-  return <p className="text-xs text-gray-500">Model {parts.join(", ")}.</p>;
+  return <p className="text-xs text-fg-muted">Model {parts.join(", ")}.</p>;
 }

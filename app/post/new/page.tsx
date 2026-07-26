@@ -231,7 +231,7 @@ export default function NewPostPage() {
       <div className="mx-auto max-w-md rounded-2xl border border-white/6 bg-white/4 p-6 md:p-8">
         <h1 className="text-xl font-bold mb-6">Gönderi Paylaş</h1>
 
-        {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
+        {error && <p className="text-danger text-sm mb-4">{error}</p>}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <PhotoTipCard />
@@ -248,7 +248,7 @@ export default function NewPostPage() {
               tagsByItemId={tagsByItemId}
               onTagsChange={handleTagsChange}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               1-6 fotoğraf/video · videolar 25MB&apos;dan küçük ve en fazla 60 saniye olmalı.
               Fotoğraflar yüklenmeden önce otomatik küçültülür.
             </p>

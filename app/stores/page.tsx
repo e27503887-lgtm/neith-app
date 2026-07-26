@@ -387,19 +387,19 @@ function StoresPageContent() {
             <SkeletonGrid count={8} />
           ) : !isLoggedIn ? (
             <div className="flex flex-col items-center text-center py-20 gap-3">
-              <ShoppingBag size={28} strokeWidth={1} className="text-neutral-300" />
-              <p className="text-neutral-500 text-sm">Markaları takip etmek için giriş yap.</p>
-              <Link href="/login" className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors">
+              <ShoppingBag size={28} strokeWidth={1} className="text-fg-subtle" />
+              <p className="text-fg-muted text-sm">Markaları takip etmek için giriş yap.</p>
+              <Link href="/login" className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors">
                 Giriş yap
               </Link>
             </div>
           ) : followedBrands.length === 0 ? (
             <div className="flex flex-col items-center text-center py-20 gap-3">
-              <StoreIcon size={28} strokeWidth={1.2} className="text-gray-300" />
-              <p className="text-neutral-500 text-sm">Henüz bir marka takip etmiyorsun.</p>
+              <StoreIcon size={28} strokeWidth={1.2} className="text-fg-subtle" />
+              <p className="text-fg-muted text-sm">Henüz bir marka takip etmiyorsun.</p>
               <Link
                 href="/stores?tab=all"
-                className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors"
+                className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors"
               >
                 Tüm ürünlere göz at
               </Link>
@@ -412,7 +412,7 @@ function StoresPageContent() {
                     <Link
                       key={brand.id}
                       href={`/profile/${brand.username}`}
-                      className="flex items-center gap-3 rounded-full border border-white/6 bg-surface px-3 py-2 shadow-sm hover:border-primary transition-colors"
+                      className="flex items-center gap-3 rounded-full border border-white/6 bg-white/4 px-3 py-2 shadow-sm hover:border-primary transition-colors"
                     >
                       {brand.avatar_url ? (
                         <Image
@@ -423,17 +423,17 @@ function StoresPageContent() {
                           className="h-10 w-10 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 text-sm font-semibold text-gray-600">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/6 text-sm font-semibold text-fg-muted">
                           {brand.username?.[0]?.toUpperCase()}
                         </div>
                       )}
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1 text-sm font-medium text-ink">
+                        <div className="flex items-center gap-1 text-sm font-medium text-fg">
                           @{brand.username}
                           <BrandBadge />
                         </div>
                         {brand.newThisWeekCount > 0 ? (
-                          <p className="text-xs text-gray-500">{brand.newThisWeekCount} yeni ürün bu hafta</p>
+                          <p className="text-xs text-fg-muted">{brand.newThisWeekCount} yeni ürün bu hafta</p>
                         ) : null}
                       </div>
                     </Link>
@@ -451,13 +451,13 @@ function StoresPageContent() {
         ) : (
           <>
             <div className="relative max-w-md mt-2">
-              <Search size={15} strokeWidth={1.5} className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500" />
+              <Search size={15} strokeWidth={1.5} className="absolute left-0 top-1/2 -translate-y-1/2 text-fg-muted" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Ürün adına göre ara..."
-                className="w-full bg-transparent border-b border-neutral-300 pl-6 pr-2 py-1.5 text-sm text-gray-700 focus:outline-none focus:border-primary transition-colors"
+                className="w-full bg-transparent border-b border-white/12 pl-6 pr-2 py-1.5 text-sm text-fg-body focus:outline-none focus:border-primary transition-colors"
               />
             </div>
 
@@ -536,7 +536,7 @@ function StoresPageContent() {
               {hasActiveFilters && (
                 <button
                   onClick={clearFilters}
-                  className="shrink-0 text-xs uppercase tracking-wide text-gray-500 underline underline-offset-4 hover:text-accent transition-colors pb-2"
+                  className="shrink-0 text-xs uppercase tracking-wide text-fg-muted underline underline-offset-4 hover:text-primary transition-colors pb-2"
                 >
                   Filtreleri Temizle
                 </button>
@@ -547,9 +547,9 @@ function StoresPageContent() {
               <SkeletonGrid count={8} />
             ) : stores.length === 0 ? (
               <div className="flex flex-col items-center text-center py-20 gap-3">
-                <StoreIcon size={28} strokeWidth={1.2} className="text-gray-300" />
-                <p className="text-neutral-500 text-sm">Henüz mağaza yok.</p>
-                <p className="text-neutral-500 text-xs">Markalar onaylandıkça burada listelenecek.</p>
+                <StoreIcon size={28} strokeWidth={1.2} className="text-fg-subtle" />
+                <p className="text-fg-muted text-sm">Henüz mağaza yok.</p>
+                <p className="text-fg-muted text-xs">Markalar onaylandıkça burada listelenecek.</p>
                 {viewerAccountType && viewerAccountType !== "brand" && (
                   <Link
                     href="/brand/apply"
@@ -561,16 +561,16 @@ function StoresPageContent() {
               </div>
             ) : products.length === 0 ? (
               <div className="flex flex-col items-center text-center py-20 gap-3">
-                <ShoppingBag size={28} strokeWidth={1} className="text-neutral-300" />
-                <p className="text-neutral-500 text-sm">Markalar henüz ürün eklememiş.</p>
+                <ShoppingBag size={28} strokeWidth={1} className="text-fg-subtle" />
+                <p className="text-fg-muted text-sm">Markalar henüz ürün eklememiş.</p>
               </div>
             ) : visibleProducts.length === 0 ? (
               <div className="flex flex-col items-center text-center py-20 gap-3">
-                <ShoppingBag size={28} strokeWidth={1} className="text-neutral-300" />
-                <p className="text-neutral-500 text-sm">Bu kriterlere uygun ürün bulunamadı.</p>
+                <ShoppingBag size={28} strokeWidth={1} className="text-fg-subtle" />
+                <p className="text-fg-muted text-sm">Bu kriterlere uygun ürün bulunamadı.</p>
                 <button
                   onClick={clearFilters}
-                  className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors"
+                  className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors"
                 >
                   Filtreleri Temizle
                 </button>
@@ -585,7 +585,7 @@ function StoresPageContent() {
 
             {!loading && stores.length > 0 && (
               <section className="mt-20 pt-10 border-t border-white/6">
-                <h2 className="text-2xl text-ink tracking-tight mb-5">Tüm Mağazalar</h2>
+                <h2 className="text-2xl text-fg tracking-tight mb-5">Tüm Mağazalar</h2>
                 <div className="flex gap-5 overflow-x-auto pb-2">
                   {stores.map((store) => (
                     <div key={store.id} className="shrink-0 w-72">

@@ -63,7 +63,7 @@ export default function SkinTonePicker({
       <button
         type="button"
         onClick={() => setHelpOpen((open) => !open)}
-        className="mt-2 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-accent transition-colors"
+        className="mt-2 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-primary transition-colors"
       >
         <HelpCircle size={12} strokeWidth={1.5} />
         Emin değil misin?

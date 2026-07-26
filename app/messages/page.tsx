@@ -97,7 +97,7 @@ export default function MessagesPage() {
 
         {conversations.length === 0 ? (
           <div className="border border-white/6 bg-white/4 rounded-xl p-10 text-center text-fg-muted flex flex-col items-center gap-3">
-            <Mail size={28} strokeWidth={1} className="text-neutral-300" />
+            <Mail size={28} strokeWidth={1} className="text-fg-subtle" />
             Henüz mesajın yok.
           </div>
         ) : (
@@ -106,7 +106,7 @@ export default function MessagesPage() {
               <Link
                 key={c.id}
                 href={`/messages/${c.id}`}
-                className="flex items-center gap-3 p-4 hover:bg-gray-50"
+                className="flex items-center gap-3 p-4 hover:bg-white/2"
               >
                 {c.otherUser?.avatar_url ? (
                   <Image

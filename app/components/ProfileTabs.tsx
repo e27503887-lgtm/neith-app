@@ -87,7 +87,7 @@ export default function ProfileTabs({
       {activeTab === "products" &&
         (products.length === 0 ? (
           <div className="flex flex-col items-start gap-3">
-            <p className="text-gray-500 text-sm">Henüz ürün paylaşılmamış.</p>
+            <p className="text-fg-muted text-sm">Henüz ürün paylaşılmamış.</p>
             {isOwner && (
               <Link href="/sell" className="btn-primary">
                 İlan Ver
@@ -100,7 +100,7 @@ export default function ProfileTabs({
               <Link
                 key={product.id}
                 href={`/product/${product.id}`}
-                className="group relative aspect-square overflow-hidden bg-neutral-50"
+                className="group relative aspect-square overflow-hidden bg-white/2"
               >
                 <Image
                   src={product.image_url}
@@ -124,7 +124,7 @@ export default function ProfileTabs({
       {activeTab === "posts" &&
         (posts.length === 0 ? (
           <div className="flex flex-col items-start gap-3">
-            <p className="text-gray-500 text-sm">Henüz gönderi paylaşılmamış.</p>
+            <p className="text-fg-muted text-sm">Henüz gönderi paylaşılmamış.</p>
             {isOwner && (
               <button type="button" onClick={openComposePost} className="btn-primary">
                 Gönderi Paylaş
@@ -137,7 +137,7 @@ export default function ProfileTabs({
               <Link
                 key={post.id}
                 href={`/post/${post.id}`}
-                className="group relative aspect-square overflow-hidden bg-neutral-50"
+                className="group relative aspect-square overflow-hidden bg-white/2"
               >
                 {post.cover_type === "video" ? (
                   <video src={post.cover_url} className="w-full h-full object-cover" muted />

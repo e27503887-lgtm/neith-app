@@ -135,7 +135,7 @@ export default function FashionWeekClient({ activeWeek, pastWeeks }: any) {
                   <div className="mt-2 flex items-center justify-between px-1">
                     <OutfitLikeButton outfitId={o.id} />
                     {joinedOutfitIds.has(o.id) ? (
-                      <div className="text-sm text-green-700">Katıldın ✓ <button className="ml-2 text-xs underline" onClick={() => withdraw(o.id)}>Geri Çek</button></div>
+                      <div className="text-sm text-success">Katıldın ✓ <button className="ml-2 text-xs underline" onClick={() => withdraw(o.id)}>Geri Çek</button></div>
                     ) : null}
                   </div>
                 </div>

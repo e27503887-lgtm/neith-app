@@ -178,13 +178,13 @@ export default async function OutfitsPage() {
   const brand = enriched.filter((o) => o.creator_type === "brand").slice(0, 6);
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
+    <main className="min-h-screen bg-canvas pt-24 pb-16 px-6">
       <div className="max-w-6xl mx-auto">
         <OutfitRecommendations featured={featured} community={community} brand={brand} />
 
         <div className="mb-8 border-b border-white/6 pb-6">
           <p className="section-label mb-2">Topluluk</p>
-          <h1 className="text-3xl text-ink tracking-tight">Kombin Akışı</h1>
+          <h1 className="text-3xl text-fg tracking-tight">Kombin Akışı</h1>
         </div>
 
         {outfitOfTheDay && <OutfitOfTheDayCard outfit={outfitOfTheDay} />}

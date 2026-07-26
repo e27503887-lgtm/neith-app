@@ -148,7 +148,7 @@ export default function OutfitFeedCard({
               className="w-8 h-8 rounded-full object-cover"
             />
           ) : (
-            <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600">
+            <div className="w-8 h-8 rounded-full bg-white/6 flex items-center justify-center text-xs font-semibold text-fg-muted">
               {outfit.username?.[0]?.toUpperCase()}
             </div>
           )}
@@ -218,13 +218,13 @@ export default function OutfitFeedCard({
             {shownPieces.map((piece) => (
               <span
                 key={String(piece.id)}
-                className="relative inline-block h-7 w-7 overflow-hidden rounded-full border-2 border-surface bg-neutral-100"
+                className="relative inline-block h-7 w-7 overflow-hidden rounded-full border-2 border-white/6 bg-white/4"
               >
                 <Image src={piece.image_url} alt="" fill sizes="28px" className="object-cover" />
               </span>
             ))}
           </span>
-          <span className="text-xs text-gray-600 group-hover:text-accent transition-colors">
+          <span className="text-xs text-fg-muted group-hover:text-primary transition-colors">
             {pieces.length} parça satışta
           </span>
         </Link>
@@ -239,12 +239,12 @@ export default function OutfitFeedCard({
             type="button"
             onClick={() => setLike(!liked)}
             aria-label={liked ? "Beğeniyi geri al" : "Beğen"}
-            className="shrink-0 flex items-center gap-1 text-sm text-gray-600 hover:text-accent transition-colors"
+            className="shrink-0 flex items-center gap-1 text-sm text-fg-muted hover:text-primary transition-colors"
           >
             <Heart
               size={18}
               strokeWidth={1.5}
-              className={liked ? "text-accent" : "text-gray-500"}
+              className={liked ? "text-primary" : "text-fg-muted"}
               fill={liked ? "currentColor" : "none"}
             />
             <span>{count}</span>

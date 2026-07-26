@@ -93,12 +93,12 @@ export default function OutfitLikeButton({ outfitId }: { outfitId: number | stri
   return (
     <button
       onClick={handleClick}
-      className="flex items-center gap-1 text-sm text-gray-600 hover:text-accent transition-colors"
+      className="flex items-center gap-1 text-sm text-fg-muted hover:text-primary transition-colors"
     >
       <Heart
         size={18}
         strokeWidth={1.5}
-        className={`${liked ? "text-accent" : "text-gray-500"} ${popping ? "motion-safe:animate-pop" : ""}`}
+        className={`${liked ? "text-primary" : "text-fg-muted"} ${popping ? "motion-safe:animate-pop" : ""}`}
         fill={liked ? "currentColor" : "none"}
       />
       <span>{count}</span>

@@ -246,7 +246,7 @@ export default function ListingsPage() {
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`pb-3 -mb-px border-b-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                tab === t.key ? "border-accent text-ink" : "border-transparent text-gray-500 hover:text-accent"
+                tab === t.key ? "border-primary text-fg" : "border-transparent text-fg-muted hover:text-primary"
               }`}
             >
               {t.label}
@@ -323,7 +323,7 @@ export default function ListingsPage() {
                     onClick={() => toggleFit(option.value)}
                     className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                       selected
-                        ? "bg-primary text-dark border-primary"
+                        ? "bg-primary text-primary-ink border-primary"
                         : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                     }`}
                   >
@@ -344,7 +344,7 @@ export default function ListingsPage() {
               aria-pressed={stretchOnly}
               className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                 stretchOnly
-                  ? "bg-primary text-dark border-primary"
+                  ? "bg-primary text-primary-ink border-primary"
                   : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
               }`}
             >
@@ -363,7 +363,7 @@ export default function ListingsPage() {
                 aria-pressed={modestOnly}
                 className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                   modestOnly
-                    ? "bg-primary text-dark border-primary"
+                    ? "bg-primary text-primary-ink border-primary"
                     : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                 }`}
               >
@@ -375,7 +375,7 @@ export default function ListingsPage() {
                 aria-pressed={opaqueOnly}
                 className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                   opaqueOnly
-                    ? "bg-primary text-dark border-primary"
+                    ? "bg-primary text-primary-ink border-primary"
                     : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                 }`}
               >
@@ -387,7 +387,7 @@ export default function ListingsPage() {
                 aria-pressed={linedOnly}
                 className={`text-xs uppercase tracking-wide px-3 py-2 border transition-colors duration-150 ${
                   linedOnly
-                    ? "bg-primary text-dark border-primary"
+                    ? "bg-primary text-primary-ink border-primary"
                     : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                 }`}
               >
@@ -395,7 +395,7 @@ export default function ListingsPage() {
               </button>
             </div>
 
-            <p className="text-[11px] uppercase tracking-wide text-gray-500 mt-3 mb-1.5">
+            <p className="text-[11px] uppercase tracking-wide text-fg-muted mt-3 mb-1.5">
               Kol uzunluğu
             </p>
             <div className="flex flex-wrap gap-2">
@@ -408,7 +408,7 @@ export default function ListingsPage() {
                     onClick={() => toggleSleeve(option.value)}
                     className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                       selected
-                        ? "bg-primary text-dark border-primary"
+                        ? "bg-primary text-primary-ink border-primary"
                         : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                     }`}
                   >
@@ -418,7 +418,7 @@ export default function ListingsPage() {
               })}
             </div>
 
-            <p className="text-[11px] uppercase tracking-wide text-gray-500 mt-3 mb-1.5">
+            <p className="text-[11px] uppercase tracking-wide text-fg-muted mt-3 mb-1.5">
               Ürün boyu
             </p>
             <div className="flex flex-wrap gap-2">
@@ -428,7 +428,7 @@ export default function ListingsPage() {
                 aria-pressed={allLongSelected}
                 className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                   allLongSelected
-                    ? "bg-primary text-dark border-primary"
+                    ? "bg-primary text-primary-ink border-primary"
                     : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                 }`}
               >
@@ -443,7 +443,7 @@ export default function ListingsPage() {
                     onClick={() => toggleLength(option.value)}
                     className={`text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                       selected
-                        ? "bg-primary text-dark border-primary"
+                        ? "bg-primary text-primary-ink border-primary"
                         : "border-white/8 text-fg-muted hover:border-white/12 hover:text-fg"
                     }`}
                   >
@@ -477,7 +477,7 @@ export default function ListingsPage() {
                 setSleeveFilter([]);
                 setLengthFilter([]);
               }}
-              className="text-xs uppercase tracking-wide text-gray-500 underline underline-offset-4 hover:text-accent transition-colors pb-2"
+              className="text-xs uppercase tracking-wide text-fg-muted underline underline-offset-4 hover:text-primary transition-colors pb-2"
             >
               Filtreleri Temizle
             </button>
@@ -488,19 +488,19 @@ export default function ListingsPage() {
           <SkeletonGrid />
         ) : products.length === 0 ? (
           <div className="flex flex-col items-center text-center py-20 gap-3">
-            <ShoppingBag size={28} strokeWidth={1} className="text-neutral-300" />
-            <p className="text-neutral-500 text-sm">Henüz ilan yok.</p>
+            <ShoppingBag size={28} strokeWidth={1} className="text-fg-subtle" />
+            <p className="text-fg-muted text-sm">Henüz ilan yok.</p>
             {currentUserId && (
               <Link
                 href="/sell"
-                className="text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors"
+                className="text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors"
               >
                 İlan Ver
               </Link>
             )}
           </div>
         ) : filteredAndSorted.length === 0 ? (
-          <p className="text-sm text-gray-500">Bu filtrelerle eşleşen ilan bulunamadı.</p>
+          <p className="text-sm text-fg-muted">Bu filtrelerle eşleşen ilan bulunamadı.</p>
         ) : (
           <>
             <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">

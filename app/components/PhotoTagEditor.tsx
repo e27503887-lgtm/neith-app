@@ -84,7 +84,7 @@ export default function PhotoTagEditor({
         type="button"
         onClick={onClose}
         aria-label="Kapat"
-        className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink"
+        className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-canvas text-fg"
       >
         <X size={20} strokeWidth={1.5} />
       </button>
@@ -132,7 +132,7 @@ export default function PhotoTagEditor({
                     onRemove(tag.id);
                     setOpenRemoveId(null);
                   }}
-                  className="absolute left-1/2 top-full mt-1 flex min-h-11 -translate-x-1/2 items-center whitespace-nowrap rounded-full bg-dark-3 px-3 py-2 text-xs text-white"
+                  className="absolute left-1/2 top-full mt-1 flex min-h-11 -translate-x-1/2 items-center whitespace-nowrap rounded-full bg-white/6 px-3 py-2 text-xs text-white"
                 >
                   Kaldır
                 </button>
@@ -142,7 +142,7 @@ export default function PhotoTagEditor({
 
           {pendingPoint && (
             <div
-              className={`absolute z-10 w-56 max-w-[70vw] -translate-x-1/2 border border-white/6 bg-surface p-2 shadow-lg ${
+              className={`absolute z-10 w-56 max-w-[70vw] -translate-x-1/2 border border-white/6 bg-white/4 p-2 shadow-lg ${
                 pendingPoint.y > 60 ? "-translate-y-full -mt-2" : "mt-2"
               }`}
               style={{ left: `${pendingPoint.x}%`, top: `${pendingPoint.y}%` }}
@@ -150,10 +150,10 @@ export default function PhotoTagEditor({
             >
               {ownProducts.length === 0 ? (
                 <div className="p-2 text-center">
-                  <p className="mb-2 text-xs text-gray-500">Etiketlenecek ilanın yok.</p>
+                  <p className="mb-2 text-xs text-fg-muted">Etiketlenecek ilanın yok.</p>
                   <Link
                     href="/sell"
-                    className="text-xs uppercase tracking-wide text-accent transition-colors hover:text-ink"
+                    className="text-xs uppercase tracking-wide text-primary transition-colors hover:text-fg"
                   >
                     Ürün Ekle
                   </Link>
@@ -169,21 +169,21 @@ export default function PhotoTagEditor({
                   />
                   <div className="flex max-h-48 flex-col gap-1 overflow-y-auto">
                     {filteredProducts.length === 0 ? (
-                      <p className="py-2 text-center text-xs text-gray-500">Sonuç yok.</p>
+                      <p className="py-2 text-center text-xs text-fg-muted">Sonuç yok.</p>
                     ) : (
                       filteredProducts.map((product) => (
                         <button
                           type="button"
                           key={product.id}
                           onClick={() => handleSelectProduct(product)}
-                          className="flex items-center gap-2 p-1.5 text-left transition-colors hover:bg-neutral-50"
+                          className="flex items-center gap-2 p-1.5 text-left transition-colors hover:bg-white/2"
                         >
-                          <span className="relative h-9 w-9 shrink-0 overflow-hidden bg-neutral-100">
+                          <span className="relative h-9 w-9 shrink-0 overflow-hidden bg-white/4">
                             <Image src={product.image_url} alt={product.title} fill sizes="36px" className="object-cover" />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-xs text-ink">{product.title}</span>
-                            <span className="block text-[11px] text-gray-500">
+                            <span className="block truncate text-xs text-fg">{product.title}</span>
+                            <span className="block text-[11px] text-fg-muted">
                               {product.price.toLocaleString("tr-TR")} ₺
                             </span>
                           </span>
@@ -194,7 +194,7 @@ export default function PhotoTagEditor({
                   <button
                     type="button"
                     onClick={() => setPendingPoint(null)}
-                    className="mt-2 w-full py-1 text-xs uppercase tracking-wide text-gray-500 transition-colors hover:text-ink"
+                    className="mt-2 w-full py-1 text-xs uppercase tracking-wide text-fg-muted transition-colors hover:text-fg"
                   >
                     Vazgeç
                   </button>
@@ -204,7 +204,7 @@ export default function PhotoTagEditor({
           )}
         </div>
 
-        {limitError && <p className="text-xs text-red-300">{limitError}</p>}
+        {limitError && <p className="text-xs text-danger">{limitError}</p>}
         <p className="text-xs text-white/70">{tags.length}/{MAX_TAGS_PER_PHOTO} etiket · fotoğrafa dokunarak ürün ekle</p>
       </div>
     </div>

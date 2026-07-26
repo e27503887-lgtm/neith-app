@@ -39,10 +39,10 @@ export default function SellerRating({
 
   return (
     <span
-      className={`inline-flex items-center gap-0.5 text-[11px] text-gray-500 ${className}`}
+      className={`inline-flex items-center gap-0.5 text-[11px] text-fg-muted ${className}`}
       title="Satıcı değerlendirme ortalaması"
     >
-      <span className="text-accent">★</span>
+      <span className="text-primary">★</span>
       {average.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
     </span>
   );

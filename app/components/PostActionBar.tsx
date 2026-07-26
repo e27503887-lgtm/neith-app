@@ -108,7 +108,7 @@ export default function PostActionBar({
         type="button"
         onClick={() => router.push(`/post/${postId}`)}
         aria-label="Yorumlar"
-        className="flex min-h-11 items-center gap-1.5 text-sm text-gray-500 hover:text-accent transition-colors"
+        className="flex min-h-11 items-center gap-1.5 text-sm text-fg-muted hover:text-primary transition-colors"
       >
         <MessageCircle size={18} strokeWidth={1.5} />
         {commentCount > 0 && <span>{commentCount}</span>}
@@ -119,7 +119,7 @@ export default function PostActionBar({
         onClick={handleLike}
         aria-label={liked ? "Beğenmekten vazgeç" : "Beğen"}
         className={`flex min-h-11 items-center gap-1.5 text-sm transition-colors ${
-          liked ? "text-accent" : "text-gray-500 hover:text-accent"
+          liked ? "text-primary" : "text-fg-muted hover:text-primary"
         }`}
       >
         <Heart
@@ -135,7 +135,7 @@ export default function PostActionBar({
         type="button"
         onClick={() => setQuickViewOpen(true)}
         aria-label="Hızlı görünüm ve paylaş"
-        className="flex min-h-11 items-center gap-1.5 text-sm text-gray-500 hover:text-accent transition-colors"
+        className="flex min-h-11 items-center gap-1.5 text-sm text-fg-muted hover:text-primary transition-colors"
       >
         <Share2 size={18} strokeWidth={1.5} />
       </button>

@@ -232,8 +232,8 @@ export default function OutfitsFeed({ outfits }: { outfits: FeedOutfit[] }) {
           onClick={() => setFilters({ style: null, era: null, buyable: false })}
           className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
             !anyFilter
-              ? "bg-primary text-dark border-primary"
-              : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+              ? "bg-primary text-primary-ink border-primary"
+              : "border-white/12 text-fg-muted hover:border-primary hover:text-fg"
           }`}
         >
           Tümü
@@ -246,8 +246,8 @@ export default function OutfitsFeed({ outfits }: { outfits: FeedOutfit[] }) {
             aria-pressed={chip.selected}
             className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
               chip.selected
-                ? "bg-primary text-dark border-primary"
-                : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+                ? "bg-primary text-primary-ink border-primary"
+                : "border-white/12 text-fg-muted hover:border-primary hover:text-fg"
             }`}
           >
             {chip.label}
@@ -276,7 +276,7 @@ export default function OutfitsFeed({ outfits }: { outfits: FeedOutfit[] }) {
       {similar.length > 0 && (
         <section className="mt-12 border-t border-white/6 pt-8">
           <p className="section-label mb-2">Keşfetmeye Devam Et</p>
-          <h2 className="italic text-2xl text-ink mb-6">Bu stile benzer kombinler</h2>
+          <h2 className="italic text-2xl text-fg mb-6">Bu stile benzer kombinler</h2>
           {renderGrid(similar)}
         </section>
       )}

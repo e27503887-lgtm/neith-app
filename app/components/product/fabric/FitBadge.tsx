@@ -14,7 +14,7 @@ export default function FitBadge({ fit }: { fit: string | null }) {
   if (!label) return null;
 
   return (
-    <span className="inline-block text-xs uppercase tracking-wide text-dark bg-primary px-2.5 py-1">
+    <span className="inline-block text-xs uppercase tracking-wide text-primary-ink bg-primary px-2.5 py-1">
       {label} kalıp
     </span>
   );

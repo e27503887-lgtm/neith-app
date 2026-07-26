@@ -22,7 +22,7 @@ type Tab = "following" | "new";
 
 function RowList({ rows, user }: { rows: LeaderboardRow[]; user: User }) {
   if (rows.length === 0) {
-    return <p className="text-sm text-gray-500 py-4">Henüz kimse yok.</p>;
+    return <p className="text-sm text-fg-muted py-4">Henüz kimse yok.</p>;
   }
 
   return (
@@ -32,9 +32,9 @@ function RowList({ rows, user }: { rows: LeaderboardRow[]; user: User }) {
         return (
           <li
             key={row.id}
-            className={`flex items-center gap-3 py-2.5 ${isMe ? "bg-paper px-2 -mx-2" : ""}`}
+            className={`flex items-center gap-3 py-2.5 ${isMe ? "bg-canvas px-2 -mx-2" : ""}`}
           >
-            <span className="w-5 text-xs text-gray-400 shrink-0 text-right">{index + 1}</span>
+            <span className="w-5 text-xs text-fg-subtle shrink-0 text-right">{index + 1}</span>
             <Link href={`/profile/${row.username}`} className="shrink-0">
               {row.avatar_url ? (
                 <Image
@@ -45,20 +45,20 @@ function RowList({ rows, user }: { rows: LeaderboardRow[]; user: User }) {
                   className="w-7 h-7 rounded-full object-cover"
                 />
               ) : (
-                <div className="w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center text-[10px] font-semibold text-gray-600">
+                <div className="w-7 h-7 rounded-full bg-white/6 flex items-center justify-center text-[10px] font-semibold text-fg-muted">
                   {row.username?.[0]?.toUpperCase()}
                 </div>
               )}
             </Link>
             <Link
               href={`/profile/${row.username}`}
-              className={`flex-1 min-w-0 truncate text-sm hover:text-accent transition-colors ${
-                isMe ? "font-semibold text-ink" : "text-gray-700"
+              className={`flex-1 min-w-0 truncate text-sm hover:text-primary transition-colors ${
+                isMe ? "font-semibold text-fg" : "text-fg-body"
               }`}
             >
               {isMe ? "Sen" : `@${row.username}`}
             </Link>
-            <span className="text-xs text-gray-500 shrink-0">🔥 {row.duel_streak}</span>
+            <span className="text-xs text-fg-muted shrink-0">🔥 {row.duel_streak}</span>
           </li>
         );
       })}
@@ -128,7 +128,7 @@ export default function DuelLeaderboard({ user }: { user: User }) {
   const rows = tab === "following" ? following : newDuelists;
 
   return (
-    <section className="border border-white/6 bg-surface p-5">
+    <section className="border border-white/6 bg-white/4 p-5">
       <p className="section-label mb-4">Seri Yarışı</p>
 
       <div className="flex gap-5 border-b border-white/6 mb-3">
@@ -144,8 +144,8 @@ export default function DuelLeaderboard({ user }: { user: User }) {
             onClick={() => setTab(t.value)}
             className={`pb-2.5 -mb-px border-b-2 text-xs uppercase tracking-wide font-medium transition-colors ${
               tab === t.value
-                ? "border-accent text-ink"
-                : "border-transparent text-gray-500 hover:text-accent"
+                ? "border-primary text-fg"
+                : "border-transparent text-fg-muted hover:text-primary"
             }`}
           >
             {t.label}
@@ -154,7 +154,7 @@ export default function DuelLeaderboard({ user }: { user: User }) {
       </div>
 
       {rows === null ? (
-        <p className="text-sm text-gray-500 py-4">Yükleniyor...</p>
+        <p className="text-sm text-fg-muted py-4">Yükleniyor...</p>
       ) : (
         <RowList rows={rows} user={user} />
       )}

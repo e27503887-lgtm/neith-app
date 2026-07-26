@@ -13,11 +13,11 @@ export default function FieldHint({
   valid?: boolean;
 }) {
   if (error) {
-    return <p className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>;
+    return <p className="mt-1 text-xs text-danger">{error}</p>;
   }
   if (valid) {
     return (
-      <p className="mt-1 text-xs text-green-700 dark:text-green-400 inline-flex items-center gap-1">
+      <p className="mt-1 text-xs text-success dark:text-success inline-flex items-center gap-1">
         <Check size={12} strokeWidth={2.5} aria-hidden />
         <span className="sr-only">Alan geçerli</span>
       </p>

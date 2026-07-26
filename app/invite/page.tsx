@@ -117,7 +117,7 @@ export default function InvitePage() {
             <button
               type="button"
               onClick={handleShare}
-              className="flex-1 inline-flex items-center justify-center gap-2 border border-neutral-300 text-fg text-xs uppercase tracking-widest font-medium px-6 py-3 transition-colors hover:border-primary"
+              className="flex-1 inline-flex items-center justify-center gap-2 border border-white/12 text-fg text-xs uppercase tracking-widest font-medium px-6 py-3 transition-colors hover:border-primary"
             >
               <Share2 size={14} strokeWidth={1.5} /> Paylaş
             </button>
@@ -146,7 +146,7 @@ export default function InvitePage() {
                       className="w-11 h-11 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-11 h-11 rounded-full bg-gray-200 flex items-center justify-center text-sm font-semibold text-fg-muted">
+                    <div className="w-11 h-11 rounded-full bg-white/6 flex items-center justify-center text-sm font-semibold text-fg-muted">
                       {u.username?.[0]?.toUpperCase()}
                     </div>
                   )}

@@ -74,32 +74,32 @@ export default function DangerZone({ username }: { username: string }) {
 
   return (
     <section className="mt-10 border-t border-white/6 pt-6">
-      <p className="text-xs uppercase tracking-[0.2em] text-accent mb-3">Tehlikeli Bölge</p>
+      <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Tehlikeli Bölge</p>
 
       {enabled === false ? (
         <div>
           <button
             type="button"
             disabled
-            className="text-sm text-gray-500 underline underline-offset-4 decoration-neutral-300 opacity-60 cursor-not-allowed"
+            className="text-sm text-fg-muted underline underline-offset-4 decoration-white/20 opacity-60 cursor-not-allowed"
           >
             Hesabımı Sil
           </button>
-          <p className="text-xs text-gray-500 mt-1.5">Bu özellik yakında aktif olacak.</p>
+          <p className="text-xs text-fg-muted mt-1.5">Bu özellik yakında aktif olacak.</p>
         </div>
       ) : !open ? (
         <button
           type="button"
           onClick={() => setOpen(true)}
           disabled={enabled === null}
-          className="text-sm text-gray-600 underline underline-offset-4 decoration-neutral-400 hover:text-accent transition-colors disabled:opacity-60"
+          className="text-sm text-fg-muted underline underline-offset-4 decoration-white/20 hover:text-primary transition-colors disabled:opacity-60"
         >
           Hesabımı Sil
         </button>
       ) : (
-        <div className="border border-accent/40 p-4 space-y-3">
-          <p className="text-sm text-ink font-medium">Bu işlem geri alınamaz.</p>
-          <p className="text-sm text-gray-600 leading-6">
+        <div className="border border-primary/40 p-4 space-y-3">
+          <p className="text-sm text-fg font-medium">Bu işlem geri alınamaz.</p>
+          <p className="text-sm text-fg-muted leading-6">
             Hesabın, ilanların, kombinlerin, gönderilerin ve mesajların kalıcı olarak silinir.
             Devam etmek için kullanıcı adını (<span className="font-medium">{username}</span>)
             yaz.
@@ -108,15 +108,15 @@ export default function DangerZone({ username }: { username: string }) {
             value={confirmText}
             onChange={(e) => setConfirmText(e.target.value)}
             placeholder="Kullanıcı adın"
-            className="w-full p-3 border border-neutral-300 bg-surface text-sm"
+            className="w-full p-3 border border-white/12 bg-white/4 text-sm"
           />
-          {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+          {error && <p className="text-sm text-danger">{error}</p>}
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={handleDelete}
               disabled={!confirmed || busy}
-              className="bg-primary text-dark text-xs uppercase tracking-widest font-medium px-5 py-2.5 transition-colors hover:bg-accent disabled:opacity-40 disabled:pointer-events-none"
+              className="bg-primary text-primary-ink text-xs uppercase tracking-widest font-medium px-5 py-2.5 transition-colors hover:bg-primary disabled:opacity-40 disabled:pointer-events-none"
             >
               {busy ? "Siliniyor..." : "Hesabımı Kalıcı Olarak Sil"}
             </button>
@@ -127,7 +127,7 @@ export default function DangerZone({ username }: { username: string }) {
                 setConfirmText("");
                 setError("");
               }}
-              className="text-xs uppercase tracking-wide text-gray-500 hover:text-ink transition-colors"
+              className="text-xs uppercase tracking-wide text-fg-muted hover:text-fg transition-colors"
             >
               Vazgeç
             </button>

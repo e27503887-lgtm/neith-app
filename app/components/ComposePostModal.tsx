@@ -266,11 +266,11 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Kapat"
-          className="text-gray-500 hover:text-ink transition-colors"
+          className="text-fg-muted hover:text-fg transition-colors"
         >
           <X size={20} strokeWidth={1.5} />
         </button>
-        <span className="text-xs uppercase tracking-[0.24em] text-gray-500">Gönderi Paylaş</span>
+        <span className="text-xs uppercase tracking-[0.24em] text-fg-muted">Gönderi Paylaş</span>
         <span className="w-5" aria-hidden />
       </div>
 
@@ -285,7 +285,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
               className="w-11 h-11 rounded-full object-cover"
             />
           ) : (
-            <div className="w-11 h-11 rounded-full bg-gray-200 flex items-center justify-center text-sm font-semibold text-gray-600">
+            <div className="w-11 h-11 rounded-full bg-white/6 flex items-center justify-center text-sm font-semibold text-fg-muted">
               {profile?.username?.[0]?.toUpperCase() ?? "?"}
             </div>
           )}
@@ -302,7 +302,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
             }}
             placeholder="Bugün ne giydin?"
             rows={3}
-            className="w-full resize-none overflow-hidden bg-transparent text-lg leading-relaxed text-ink placeholder:text-gray-500 focus:outline-none"
+            className="w-full resize-none overflow-hidden bg-transparent text-lg leading-relaxed text-fg placeholder:text-fg-muted focus:outline-none"
           />
 
           {photos.length > 0 && (
@@ -310,7 +310,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
               {photos.map((photo) => (
                 <div
                   key={photo.id}
-                  className="relative aspect-square overflow-hidden rounded-lg border border-white/6 bg-neutral-50"
+                  className="relative aspect-square overflow-hidden rounded-lg border border-white/6 bg-white/2"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -333,7 +333,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
         </div>
       </div>
 
-      {error && <p className="px-5 pt-3 text-sm text-red-600">{error}</p>}
+      {error && <p className="px-5 pt-3 text-sm text-danger">{error}</p>}
 
       <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/6 px-5 py-3">
         <div className="flex items-center gap-4">
@@ -342,7 +342,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
             onClick={() => fileInputRef.current?.click()}
             disabled={photos.length >= MAX_PHOTOS}
             aria-label="Fotoğraf ekle"
-            className="text-accent hover:text-ink transition-colors disabled:text-gray-300"
+            className="text-primary hover:text-fg transition-colors disabled:text-fg-subtle"
           >
             <ImagePlus size={20} strokeWidth={1.5} />
           </button>
@@ -354,7 +354,7 @@ export default function ComposePostModal({ initialOpen = false }: { initialOpen?
             onChange={handleAddFiles}
             className="hidden"
           />
-          <span className={`text-xs ${text.length >= MAX_CHARS ? "text-accent" : "text-gray-500"}`}>
+          <span className={`text-xs ${text.length >= MAX_CHARS ? "text-primary" : "text-fg-muted"}`}>
             {text.length}/{MAX_CHARS}
           </span>
         </div>

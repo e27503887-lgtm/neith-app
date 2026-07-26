@@ -12,10 +12,10 @@ export default function CompositionList({
 
   return (
     <div>
-      <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5">
+      <p className="text-xs font-medium text-fg-muted uppercase tracking-wide mb-1.5">
         Kompozisyon
       </p>
-      <p className="text-sm text-gray-700">{label}</p>
+      <p className="text-sm text-fg-body">{label}</p>
     </div>
   );
 }

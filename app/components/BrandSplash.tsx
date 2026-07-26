@@ -30,13 +30,13 @@ export default function BrandSplash() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper transition-opacity duration-[400ms] ease-in-out ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-canvas transition-opacity duration-[400ms] ease-in-out ${
         fading ? "opacity-0" : "opacity-100"
       }`}
     >
-      <span className="text-4xl tracking-wide text-ink">Neith</span>
-      <span className="mt-4 block w-24 h-px bg-neutral-200 overflow-hidden">
-        <span className="block h-full w-full bg-accent motion-safe:animate-splash-line" />
+      <span className="text-4xl tracking-wide text-fg">Neith</span>
+      <span className="mt-4 block w-24 h-px bg-white/6 overflow-hidden">
+        <span className="block h-full w-full bg-primary motion-safe:animate-splash-line" />
       </span>
     </div>
   );

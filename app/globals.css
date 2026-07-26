@@ -19,8 +19,7 @@
 
    Renk kuralı: TEK aksan. Elektrik Cyan (--primary) yalnızca dönüşüm
    hedeflerinde kullanılır — birincil CTA, linkler, focus ring, aktif nav.
-   Dekoratif amaçla asla kullanılmaz. Eski sarı (accent-yellow) sistemden
-   kaldırılmıştır; geriye dönük uyum için primary'ye eşlenir.
+   Dekoratif amaçla asla kullanılmaz. Eski sarı kimlik sistemden kaldırıldı.
 
    Kontrast (WCAG AA, zemin #08090A üzerinde):
      --fg        #EDEDED  → 16.5:1   ana metin (tam beyaz değil, göz yormaz)
@@ -69,30 +68,6 @@
   --success: #3ecf8e;
   --warning: #e8b339;
 
-  /* ---------------------------------------------------------------------
-     GERİYE DÖNÜK UYUM KATMANI
-     Mevcut ~150 component eski token adlarını kullanıyor. Adları koruyup
-     değerleri yeni sisteme bağlıyoruz: tüm uygulama tek dosyada yeni
-     kimliğe geçer. Yeni kod bu adları KULLANMAMALI.
-     --------------------------------------------------------------------- */
-  --background: var(--canvas);
-  --foreground: var(--fg);
-  --surface: var(--surface-2);
-  --wash: var(--surface-1);
-  --wash-strong: var(--surface-3);
-  --faint: var(--fg-subtle);
-  --muted: var(--fg-muted);
-  --muted-strong: var(--fg-body);
-  --body-text: var(--fg-body);
-  --accent-color: var(--primary);
-  --dark: var(--canvas);
-  --dark-2: var(--surface-2);
-  --dark-3: var(--line-hover);
-  --light: var(--fg);
-  --muted-text: var(--fg-muted);
-  /* Sarı kimlik kaldırıldı — tek aksan kuralı. */
-  --accent-yellow: var(--primary);
-  --accent-yellow-hover: var(--primary-hover);
 }
 
 /* Tema toggle'ı bozmamak için .dark aynı paleti miras alır. */
@@ -126,75 +101,6 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
 
-  /* ---- Uyum katmanı: eski sınıf adları yeni değerlere düşer ---- */
-  --color-background: var(--canvas);
-  --color-foreground: var(--fg);
-  --color-paper: var(--canvas);
-  --color-ink: var(--fg);
-  --color-surface: var(--surface-2);
-  --color-accent: var(--primary);
-  --color-accent-solid: var(--primary);
-  --color-accent-yellow: var(--primary);
-  --color-accent-yellow-hover: var(--primary-hover);
-  --color-dark: var(--canvas);
-  --color-dark-2: var(--surface-2);
-  --color-dark-3: var(--line-hover);
-  --color-light: var(--fg);
-  --color-muted: var(--fg-muted);
-
-  /* Nötr/gri skalaları semantik değişkenlere bağlanır: `bg-neutral-100`
-     gibi eski sınıflar da luminance stack'e düşer, opak gri asla çıkmaz. */
-  --color-neutral-50: var(--surface-1);
-  --color-neutral-100: var(--surface-2);
-  --color-neutral-200: var(--line);
-  --color-neutral-300: var(--line-hover);
-  --color-neutral-400: var(--fg-subtle);
-  --color-neutral-500: var(--fg-muted);
-  --color-neutral-600: var(--fg-muted);
-  --color-neutral-700: var(--fg-body);
-  --color-neutral-800: var(--fg-body);
-  --color-neutral-900: var(--fg);
-  --color-gray-50: var(--surface-1);
-  --color-gray-100: var(--surface-2);
-  --color-gray-200: var(--line);
-  --color-gray-300: var(--line-hover);
-  --color-gray-400: var(--fg-subtle);
-  --color-gray-500: var(--fg-muted);
-  --color-gray-600: var(--fg-muted);
-  --color-gray-700: var(--fg-body);
-  --color-gray-800: var(--fg-body);
-  --color-gray-900: var(--fg);
-
-  /* Tailwind'in varsayılan durum tonları siyah zeminde çok koyu kalıyor:
-     red-600 (#DC2626) yalnızca ~4.0:1 verir ve AA'yı geçemez. Tüm skala
-     dark-tuned semantik değerlere bağlanır (danger 6.3:1, success 11:1),
-     50/100/200 kademeleri ise dolgu/kenar için düşük opaklıklı yıkamalara. */
-  --color-red-50: rgba(242, 85, 90, 0.1);
-  --color-red-100: rgba(242, 85, 90, 0.16);
-  --color-red-200: rgba(242, 85, 90, 0.24);
-  --color-red-400: var(--danger);
-  --color-red-500: var(--danger);
-  --color-red-600: var(--danger);
-  --color-red-700: var(--danger);
-  --color-green-50: rgba(62, 207, 142, 0.1);
-  --color-green-100: rgba(62, 207, 142, 0.16);
-  --color-green-200: rgba(62, 207, 142, 0.24);
-  --color-green-400: var(--success);
-  --color-green-500: var(--success);
-  --color-green-600: var(--success);
-  --color-green-700: var(--success);
-  --color-emerald-500: var(--success);
-  --color-emerald-600: var(--success);
-  --color-amber-50: rgba(232, 179, 57, 0.1);
-  --color-amber-100: rgba(232, 179, 57, 0.16);
-  --color-amber-200: rgba(232, 179, 57, 0.24);
-  --color-amber-500: var(--warning);
-  --color-amber-600: var(--warning);
-  --color-amber-700: var(--warning);
-  --color-amber-800: var(--warning);
-  --color-yellow-500: var(--warning);
-  --color-yellow-600: var(--warning);
-
   /* ---- Tipografi ---- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   /* Veri / metrik / eyebrow etiketleri. Ayrı bir web fontu (Berkeley Mono
@@ -202,8 +108,6 @@
      kullanılır: sıfır byte, sıfır FOUT, her platformda teknik karakter. */
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono",
     "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, monospace;
-  /* `font-serif` eski başlıklarda yaygın; artık Inter'a düşer (tek ses). */
-  --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Akışkan tipografi — clamp() ile breakpoint'siz ölçekleme.
      Ara kırılma noktalarında sıçrama ve yatay taşma oluşmaz. */

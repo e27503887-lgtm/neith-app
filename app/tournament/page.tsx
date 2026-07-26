@@ -197,7 +197,7 @@ export default function TournamentPage() {
                           />
                         ))}
                       {matches.filter((m) => m.round === round).length === 0 && (
-                        <p className="text-xs text-gray-400">Belirlenecek</p>
+                        <p className="text-xs text-fg-subtle">Belirlenecek</p>
                       )}
                     </div>
                   </div>
@@ -217,7 +217,7 @@ export default function TournamentPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {history.map((h) => (
                     <Link key={String(h.tournamentId)} href={`/outfit/${h.outfit.id}`} className="group block">
-                      <div className="relative aspect-[3/4] overflow-hidden border border-white/6 bg-neutral-50">
+                      <div className="relative aspect-[3/4] overflow-hidden border border-white/6 bg-white/2">
                         <Image
                           src={h.outfit.image_url}
                           alt={h.outfit.title}
@@ -280,7 +280,7 @@ function BracketMatchCard({
 
   if (!a || !b) {
     return (
-      <div className="border border-dashed border-white/6 px-3 py-4 text-center text-xs text-gray-400">
+      <div className="border border-dashed border-white/6 px-3 py-4 text-center text-xs text-fg-subtle">
         Belirlenecek
       </div>
     );
@@ -296,17 +296,17 @@ function BracketMatchCard({
       className="w-full border border-white/6 hover:border-primary transition-colors p-2.5 text-left"
     >
       <div className="flex items-center gap-2">
-        <span className="relative w-9 h-9 shrink-0 overflow-hidden bg-neutral-100">
+        <span className="relative w-9 h-9 shrink-0 overflow-hidden bg-white/4">
           <Image src={a.image_url} alt="" fill sizes="36px" className="object-cover" />
         </span>
-        <span className="text-[10px] text-gray-400 shrink-0">vs</span>
-        <span className="relative w-9 h-9 shrink-0 overflow-hidden bg-neutral-100">
+        <span className="text-[10px] text-fg-subtle shrink-0">vs</span>
+        <span className="relative w-9 h-9 shrink-0 overflow-hidden bg-white/4">
           <Image src={b.image_url} alt="" fill sizes="36px" className="object-cover" />
         </span>
       </div>
       {revealed ? (
-        <div className="mt-2 h-1 w-full bg-neutral-100 overflow-hidden">
-          <div className="h-full bg-accent" style={{ width: `${pct.a}%` }} />
+        <div className="mt-2 h-1 w-full bg-white/4 overflow-hidden">
+          <div className="h-full bg-primary" style={{ width: `${pct.a}%` }} />
         </div>
       ) : (
         <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle">Oy ver</p>

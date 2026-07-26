@@ -131,11 +131,11 @@ export default function LivePage() {
   const filters = ["all", ...STYLE_TAGS];
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16">
+    <main className="min-h-screen bg-canvas pt-24 pb-16">
       <div className="max-w-xl mx-auto px-6">
         <div className="mb-8 border-b border-white/6 pb-6">
           <p className="section-label mb-2">Canlı Akış</p>
-          <h1 className="text-3xl text-ink tracking-tight">Kombin Akışı</h1>
+          <h1 className="text-3xl text-fg tracking-tight">Kombin Akışı</h1>
         </div>
 
         <div className="flex gap-2 overflow-x-auto pb-4 mb-8">
@@ -145,8 +145,8 @@ export default function LivePage() {
               onClick={() => setActiveTag(tag)}
               className={`shrink-0 text-xs uppercase tracking-wide px-3 py-1.5 border transition-colors duration-150 ${
                 activeTag === tag
-                  ? "bg-primary text-dark border-primary"
-                  : "border-neutral-300 text-gray-600 hover:border-primary hover:text-ink"
+                  ? "bg-primary text-primary-ink border-primary"
+                  : "border-white/12 text-fg-muted hover:border-primary hover:text-fg"
               }`}
             >
               {tag === "all" ? "Tümü" : `Sadece ${tag}`}
@@ -176,27 +176,27 @@ export default function LivePage() {
                         className="w-9 h-9 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600">
+                      <div className="w-9 h-9 rounded-full bg-white/6 flex items-center justify-center text-xs font-semibold text-fg-muted">
                         {outfit.username?.[0]?.toUpperCase()}
                       </div>
                     )}
                   </Link>
                   <Link
                     href={`/profile/${outfit.username}`}
-                    className="flex items-center gap-1 text-sm font-medium hover:text-accent transition-colors"
+                    className="flex items-center gap-1 text-sm font-medium hover:text-primary transition-colors"
                   >
                     @{outfit.username}
                     {outfit.account_type === "brand" && <BrandBadge />}
                   </Link>
 
                   {outfit.style_tag && (
-                    <span className="ml-auto text-[11px] uppercase tracking-[0.16em] text-gray-500 border border-neutral-300 px-2 py-0.5">
+                    <span className="ml-auto text-[11px] uppercase tracking-[0.16em] text-fg-muted border border-white/12 px-2 py-0.5">
                       {outfit.style_tag}
                     </span>
                   )}
                 </div>
 
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-neutral-50">
+                <div className="relative w-full aspect-[4/5] overflow-hidden bg-white/2">
                   <Link href={`/outfit/${outfit.id}`} className="absolute inset-0 block">
                     <Image
                       src={outfit.image_url}
@@ -209,16 +209,16 @@ export default function LivePage() {
 
                   {/* Comment drawer — overlays the image only, never the full page. */}
                   <div
-                    className={`absolute inset-x-0 bottom-0 z-10 bg-paper border-t border-white/6 motion-safe:transition-transform motion-safe:duration-200 ease-in-out ${
+                    className={`absolute inset-x-0 bottom-0 z-10 bg-canvas border-t border-white/6 motion-safe:transition-transform motion-safe:duration-200 ease-in-out ${
                       openCommentsFor === outfit.id ? "translate-y-0" : "translate-y-full"
                     }`}
                     style={{ height: "72%" }}
                   >
                     <div className="flex items-center justify-between px-4 py-3 border-b border-white/6">
-                      <span className="text-lg text-ink">Yorumlar</span>
+                      <span className="text-lg text-fg">Yorumlar</span>
                       <button
                         onClick={() => setOpenCommentsFor(null)}
-                        className="text-gray-500 hover:text-ink transition-colors"
+                        className="text-fg-muted hover:text-fg transition-colors"
                       >
                         <X size={18} />
                       </button>
@@ -235,7 +235,7 @@ export default function LivePage() {
                     onClick={() =>
                       setOpenCommentsFor((prev) => (prev === outfit.id ? null : outfit.id))
                     }
-                    className="flex items-center gap-1 text-gray-500 hover:text-accent transition-colors"
+                    className="flex items-center gap-1 text-fg-muted hover:text-primary transition-colors"
                   >
                     <MessageCircle size={19} strokeWidth={1.5} />
                     <span className="text-sm">{outfit.comment_count}</span>
@@ -245,7 +245,7 @@ export default function LivePage() {
                   </div>
                 </div>
 
-                <p className="text-sm text-ink mt-2">{outfit.title}</p>
+                <p className="text-sm text-fg mt-2">{outfit.title}</p>
               </article>
             ))}
           </div>
@@ -253,10 +253,10 @@ export default function LivePage() {
 
         <div ref={sentinelRef} className="h-10" />
 
-        {loading && <p className="text-center text-xs text-gray-500 py-6">Yükleniyor...</p>}
+        {loading && <p className="text-center text-xs text-fg-muted py-6">Yükleniyor...</p>}
 
         {!hasMore && !loading && outfits.length > 0 && (
-          <p className="text-center text-xs text-gray-500 py-6">Akışın sonuna geldin.</p>
+          <p className="text-center text-xs text-fg-muted py-6">Akışın sonuna geldin.</p>
         )}
       </div>
     </main>

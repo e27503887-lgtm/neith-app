@@ -86,7 +86,7 @@ export default function SocialProofLine({ productId }: { productId: number | str
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="inline-flex items-center gap-1 text-xs text-gray-600 hover:text-accent transition-colors"
+        className="inline-flex items-center gap-1 text-xs text-fg-muted hover:text-primary transition-colors"
       >
         <span aria-hidden>✦</span>
         Bu parça {parts.join(" ve ")} kullanıldı
@@ -102,7 +102,7 @@ export default function SocialProofLine({ productId }: { productId: number | str
             <li key={`o-${o.id}`}>
               <Link
                 href={`/outfit/${o.id}`}
-                className="text-xs text-gray-600 underline underline-offset-2 decoration-neutral-300 hover:text-accent transition-colors"
+                className="text-xs text-fg-muted underline underline-offset-2 decoration-white/20 hover:text-primary transition-colors"
               >
                 {o.title?.trim() || "Kombin"}
               </Link>
@@ -112,7 +112,7 @@ export default function SocialProofLine({ productId }: { productId: number | str
             <li key={`p-${id}`}>
               <Link
                 href={`/post/${id}`}
-                className="text-xs text-gray-600 underline underline-offset-2 decoration-neutral-300 hover:text-accent transition-colors"
+                className="text-xs text-fg-muted underline underline-offset-2 decoration-white/20 hover:text-primary transition-colors"
               >
                 Gönderi {index + 1}
               </Link>

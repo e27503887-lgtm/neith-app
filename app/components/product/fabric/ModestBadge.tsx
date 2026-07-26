@@ -24,13 +24,13 @@ export default function ModestBadge({
   const canExpand = expandable && breakdown.length > 0;
 
   const pill = (
-    <span className="inline-flex items-center gap-1.5 border border-primary bg-dark-2 text-ink text-xs uppercase tracking-wide px-2.5 py-1">
+    <span className="inline-flex items-center gap-1.5 border border-primary bg-white/4 text-fg text-xs uppercase tracking-wide px-2.5 py-1">
       <ShieldCheck size={14} className="text-primary" />
       Kapalı Giyim Güvencesi
       {canExpand && (
         <ChevronDown
           size={13}
-          className={`text-gray-500 motion-safe:transition-transform motion-safe:duration-200 ${open ? "rotate-180" : ""}`}
+          className={`text-fg-muted motion-safe:transition-transform motion-safe:duration-200 ${open ? "rotate-180" : ""}`}
         />
       )}
     </span>
@@ -46,7 +46,7 @@ export default function ModestBadge({
       {open && (
         <ul className="mt-2 space-y-1">
           {breakdown.map((line, i) => (
-            <li key={i} className="flex items-start gap-1.5 text-xs text-gray-600">
+            <li key={i} className="flex items-start gap-1.5 text-xs text-fg-muted">
               <ShieldCheck size={13} className="text-primary mt-0.5 shrink-0" />
               {line}
             </li>

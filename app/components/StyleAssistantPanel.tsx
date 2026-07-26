@@ -111,38 +111,38 @@ export default function StyleAssistantPanel({
   const isStale = report ? Date.now() - new Date(report.generated_at).getTime() > STALE_MS : false;
 
   return (
-    <section className="border border-white/6 bg-surface p-6 md:p-8">
+    <section className="border border-white/6 bg-white/4 p-6 md:p-8">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
           <p className="section-label mb-2">Kural Tabanlı Analiz</p>
-          <h2 className="italic text-3xl text-ink">Stil Karnen ve Haftalık Planın</h2>
+          <h2 className="italic text-3xl text-fg">Stil Karnen ve Haftalık Planın</h2>
         </div>
         {report && (
-          <span className="text-xs text-gray-500 whitespace-nowrap mt-1">
+          <span className="text-xs text-fg-muted whitespace-nowrap mt-1">
             {new Date(report.generated_at).toLocaleDateString("tr-TR")} tarihinde oluşturuldu
           </span>
         )}
       </div>
 
       {loading ? (
-        <p className="text-sm text-gray-500">Yükleniyor...</p>
+        <p className="text-sm text-fg-muted">Yükleniyor...</p>
       ) : needsMoreData ? (
-        <div className="text-sm text-gray-600 leading-6">
+        <div className="text-sm text-fg-muted leading-6">
           <p>Öneri üretmek için en az {MIN_ITEMS} ürün/kombin paylaşman gerekiyor.</p>
           <Link
             href="/sell"
-            className="inline-block mt-3 text-xs uppercase tracking-wide text-accent underline underline-offset-4 hover:text-ink transition-colors"
+            className="inline-block mt-3 text-xs uppercase tracking-wide text-primary underline underline-offset-4 hover:text-fg transition-colors"
           >
             Hemen bir ilan paylaş →
           </Link>
         </div>
       ) : (
         <>
-          {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
+          {error && <p className="text-sm text-danger mb-4">{error}</p>}
 
           {!report ? (
             <div>
-              <p className="text-sm text-gray-500 mb-4">
+              <p className="text-sm text-fg-muted mb-4">
                 Paylaştığın ürün ve kombinlere göre kişisel bir stil karnesi ve 5 günlük kombin
                 takvimi oluşturalım.
               </p>
@@ -158,22 +158,22 @@ export default function StyleAssistantPanel({
             </div>
           ) : (
             <div>
-              <p className="text-sm text-gray-700 leading-6 mb-8">{report.report_text}</p>
+              <p className="text-sm text-fg-body leading-6 mb-8">{report.report_text}</p>
 
               <div className="divide-y divide-white/6 border-t border-white/6">
                 {report.weekly_calendar.map((d) => (
                   <div key={d.day} className="flex items-center gap-5 py-4">
-                    <span className="text-2xl text-ink w-28 shrink-0">{d.day}</span>
+                    <span className="text-2xl text-fg w-28 shrink-0">{d.day}</span>
                     <div className="flex gap-2 shrink-0">
                       {d.product_ids.length === 0 ? (
-                        <div className="w-14 h-14 bg-neutral-100" />
+                        <div className="w-14 h-14 bg-white/4" />
                       ) : (
                         d.product_ids.map((id, i) => {
                           const product = productById.get(String(id));
                           return product ? (
                             <div
                               key={`${id}-${i}`}
-                              className="relative w-14 h-14 shrink-0 overflow-hidden bg-neutral-50"
+                              className="relative w-14 h-14 shrink-0 overflow-hidden bg-white/2"
                             >
                               <Image src={product.image_url} alt={product.title} fill className="object-cover" />
                             </div>
@@ -181,7 +181,7 @@ export default function StyleAssistantPanel({
                         })
                       )}
                     </div>
-                    <p className="italic text-sm text-gray-600 leading-6 flex-1">
+                    <p className="italic text-sm text-fg-muted leading-6 flex-1">
                       {d.note}
                     </p>
                   </div>
@@ -192,7 +192,7 @@ export default function StyleAssistantPanel({
                 <button
                   onClick={handleAnalyze}
                   disabled={analyzing}
-                  className="text-xs text-gray-500 hover:text-accent transition-colors mt-4"
+                  className="text-xs text-fg-muted hover:text-primary transition-colors mt-4"
                 >
                   {analyzing ? "Yenileniyor..." : "Yenile"}
                 </button>

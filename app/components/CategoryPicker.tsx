@@ -16,7 +16,7 @@ export default function CategoryPicker({
       <div className="flex items-center gap-2 mb-2">
         <p className="text-sm font-medium text-fg-body">Kategori</p>
         {autoDetected && value && (
-          <span className="inline-flex items-center gap-1 text-[11px] text-accent">
+          <span className="inline-flex items-center gap-1 text-[11px] text-primary">
             ✨ Otomatik algılandı
           </span>
         )}

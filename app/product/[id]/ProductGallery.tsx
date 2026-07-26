@@ -77,7 +77,7 @@ export default function ProductGallery({
                 toggleTagsVisible();
               }}
               aria-label="Parçaları Gör"
-              className="absolute bottom-2 right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 backdrop-blur-md text-ink shadow-sm"
+              className="absolute bottom-2 right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 backdrop-blur-md text-fg shadow-sm"
             >
               <ShoppingBag size={18} strokeWidth={1.5} />
             </button>
@@ -108,17 +108,17 @@ export default function ProductGallery({
                     <Link
                       href={`/product/${tag.product_id}`}
                       onClick={(e) => e.stopPropagation()}
-                      className={`group/tagcard absolute left-1/2 z-20 flex w-48 -translate-x-1/2 items-center gap-2 border border-white/6 bg-surface p-2 shadow-lg transition-colors hover:border-accent ${
+                      className={`group/tagcard absolute left-1/2 z-20 flex w-48 -translate-x-1/2 items-center gap-2 border border-white/6 bg-white/4 p-2 shadow-lg transition-colors hover:border-primary ${
                         tag.y_percent > 60 ? "bottom-full mb-2" : "top-full mt-2"
                       }`}
                     >
-                      <span className="relative h-11 w-11 shrink-0 overflow-hidden bg-neutral-100">
+                      <span className="relative h-11 w-11 shrink-0 overflow-hidden bg-white/4">
                         <Image src={tag.image_url} alt={tag.title} fill sizes="44px" className="object-cover" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-xs text-ink">{tag.title}</span>
-                        <span className="block text-xs text-gray-500">{tag.price.toLocaleString("tr-TR")} ₺</span>
-                        <span className="mt-0.5 block text-[11px] uppercase tracking-wide text-gray-500 transition-colors group-hover/tagcard:text-accent">
+                        <span className="block truncate text-xs text-fg">{tag.title}</span>
+                        <span className="block text-xs text-fg-muted">{tag.price.toLocaleString("tr-TR")} ₺</span>
+                        <span className="mt-0.5 block text-[11px] uppercase tracking-wide text-fg-muted transition-colors group-hover/tagcard:text-primary">
                           İlana Git →
                         </span>
                       </span>
@@ -138,7 +138,7 @@ export default function ProductGallery({
               type="button"
               onClick={() => selectIndex(index)}
               className={`relative shrink-0 w-16 h-16 overflow-hidden border-2 transition-colors ${
-                index === activeIndex ? "border-accent" : "border-transparent"
+                index === activeIndex ? "border-primary" : "border-transparent"
               }`}
             >
               {item.media_type === "video" ? (

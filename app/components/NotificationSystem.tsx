@@ -50,17 +50,17 @@ function ToastItem({
       }`}
     >
       {toast.type === "like" ? (
-        <Heart size={16} strokeWidth={1.5} className="text-ink mt-0.5 shrink-0" fill="currentColor" />
+        <Heart size={16} strokeWidth={1.5} className="text-fg mt-0.5 shrink-0" fill="currentColor" />
       ) : (
-        <MessageCircle size={16} strokeWidth={1.5} className="text-ink mt-0.5 shrink-0" />
+        <MessageCircle size={16} strokeWidth={1.5} className="text-fg mt-0.5 shrink-0" />
       )}
-      <p className="text-sm text-ink flex-1 leading-5">
+      <p className="text-sm text-fg flex-1 leading-5">
         <span className="font-medium">@{toast.username}</span>{" "}
         {toast.type === "like" ? "kombinini beğendi" : "kombinine yorum yaptı"}
       </p>
       <button
         onClick={() => onDismiss(toast.id)}
-        className="text-gray-500 hover:text-ink transition-colors shrink-0"
+        className="text-fg-muted hover:text-fg transition-colors shrink-0"
       >
         <X size={14} />
       </button>

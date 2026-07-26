@@ -133,7 +133,7 @@ export default function AchievementsPage() {
                     </h2>
                     <p
                       className={`text-xs uppercase tracking-[0.24em] ${
-                        card.earned ? "text-accent" : "text-fg-muted"
+                        card.earned ? "text-primary" : "text-fg-muted"
                       }`}
                     >
                       {card.earned ? "Kazandın" : "Nasıl kazanılır"}
@@ -142,7 +142,7 @@ export default function AchievementsPage() {
                 </div>
                 <p className="text-sm leading-6">{card.description}</p>
                 {!card.earned && (
-                  <div className="mt-6 rounded-2xl border border-dashed border-white/6 bg-neutral-50 p-3 text-xs text-fg-muted">
+                  <div className="mt-6 rounded-2xl border border-dashed border-white/6 bg-white/2 p-3 text-xs text-fg-muted">
                     Bu rozet için {card.description.toLowerCase()}.
                   </div>
                 )}

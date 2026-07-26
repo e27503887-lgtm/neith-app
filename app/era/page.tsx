@@ -53,7 +53,7 @@ export default async function EraIndexPage() {
                   className="object-cover brightness-[0.92] transition-[filter] duration-200 ease-in-out group-hover:brightness-100"
                 />
               ) : (
-                <div className="absolute inset-0 bg-neutral-200" />
+                <div className="absolute inset-0 bg-white/6" />
               )}
               <div className="absolute inset-0 bg-black/40" />
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-4">

@@ -18,8 +18,8 @@ export default async function BrandDetailPage({ params }: Props) {
 
   if (!brand) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6 flex items-center justify-center">
-        <p className="text-neutral-500">Marka bulunamadı.</p>
+      <main className="min-h-screen bg-canvas pt-24 px-6 flex items-center justify-center">
+        <p className="text-fg-muted">Marka bulunamadı.</p>
       </main>
     );
   }
@@ -32,10 +32,10 @@ export default async function BrandDetailPage({ params }: Props) {
     .order("created_at", { ascending: false });
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-24 px-6">
+    <main className="min-h-screen bg-canvas pt-24 pb-24 px-6">
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-col items-center text-center mb-20 border-b border-white/6 pb-16">
-          <div className="relative w-24 h-24 mb-6 overflow-hidden bg-neutral-100 border border-white/6">
+          <div className="relative w-24 h-24 mb-6 overflow-hidden bg-white/4 border border-white/6">
             {brand.avatar_url ? (
               <Image
                 src={brand.avatar_url}
@@ -44,30 +44,30 @@ export default async function BrandDetailPage({ params }: Props) {
                 className="object-cover grayscale"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-2xl text-neutral-400">
+              <div className="w-full h-full flex items-center justify-center text-2xl text-fg-subtle">
                 {brand.username?.[0]?.toUpperCase()}
               </div>
             )}
           </div>
 
-          <h1 className="text-4xl md:text-5xl tracking-tight text-ink mb-4">
+          <h1 className="text-4xl md:text-5xl tracking-tight text-fg mb-4">
             {brand.username}
           </h1>
 
-          <p className="text-neutral-500 text-sm max-w-md leading-6">
+          <p className="text-fg-muted text-sm max-w-md leading-6">
             {brand.bio || "Zamansız çizgiler, sade bir estetik."}
           </p>
         </div>
 
         {!products || products.length === 0 ? (
-          <p className="text-neutral-500 text-sm text-center">Bu markanın henüz ürünü yok.</p>
+          <p className="text-fg-muted text-sm text-center">Bu markanın henüz ürünü yok.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-16">
             {products.map((p) => (
               <div key={p.id}>
                 <Link
                   href={`/product/${p.id}`}
-                  className="group relative block aspect-[3/4] overflow-hidden bg-neutral-100"
+                  className="group relative block aspect-[3/4] overflow-hidden bg-white/4"
                 >
                   <Image
                     src={p.image_url}
@@ -87,7 +87,7 @@ export default async function BrandDetailPage({ params }: Props) {
                     </div>
                   </div>
                 </Link>
-                <p className="mt-3 text-center text-xs text-neutral-500 truncate">{p.title}</p>
+                <p className="mt-3 text-center text-xs text-fg-muted truncate">{p.title}</p>
               </div>
             ))}
           </div>

@@ -255,12 +255,12 @@ export default function AdminPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-16 px-6">
+    <main className="min-h-screen bg-canvas pt-24 pb-16 px-6">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
           <p className="section-label">Yönetici</p>
-          <h1 className="text-3xl text-ink mt-2">Kontrol Paneli</h1>
-          <p className="text-sm text-gray-500 mt-2">
+          <h1 className="text-3xl text-fg mt-2">Kontrol Paneli</h1>
+          <p className="text-sm text-fg-muted mt-2">
             {loadingData
               ? "Yükleniyor..."
               : `${products.length} ilan, ${outfits.length} kombin, ${pendingCount} bekleyen başvuru`}
@@ -275,7 +275,7 @@ export default function AdminPage() {
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`pb-3 -mb-px border-b-2 text-sm font-medium transition-colors ${
-                tab === t.key ? "border-accent text-ink" : "border-transparent text-gray-500 hover:text-accent"
+                tab === t.key ? "border-primary text-fg" : "border-transparent text-fg-muted hover:text-primary"
               }`}
             >
               {t.label}
@@ -300,30 +300,30 @@ export default function AdminPage() {
         ) : tab === "tournament" ? (
           <AdminTournamentPanel />
         ) : loadingData ? (
-          <p className="text-sm text-gray-500">Yükleniyor...</p>
+          <p className="text-sm text-fg-muted">Yükleniyor...</p>
         ) : (
           <>
             {tab === "products" && (
               <div className="border border-white/6 divide-y divide-white/6">
-                {filteredProducts.length === 0 && <p className="p-6 text-sm text-gray-500">İlan bulunamadı.</p>}
+                {filteredProducts.length === 0 && <p className="p-6 text-sm text-fg-muted">İlan bulunamadı.</p>}
                 {filteredProducts.map((product) => (
                   <div key={product.id} className="flex items-center gap-4 p-3">
-                    <div className="relative w-12 h-12 shrink-0 bg-gray-100 overflow-hidden">
+                    <div className="relative w-12 h-12 shrink-0 bg-white/4 overflow-hidden">
                       <Image src={product.image_url} alt={product.title} fill sizes="48px" className="object-cover" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm text-ink truncate">{product.title}</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-sm text-fg truncate">{product.title}</p>
+                      <p className="text-xs text-fg-muted">
                         @{product.username} · {new Date(product.created_at).toLocaleDateString("tr-TR")}
                       </p>
                     </div>
-                    <span className="text-[10px] uppercase tracking-wide text-gray-500 border border-neutral-300 px-2 py-0.5 shrink-0">
+                    <span className="text-[10px] uppercase tracking-wide text-fg-muted border border-white/12 px-2 py-0.5 shrink-0">
                       {product.seller_type === "brand" ? "Marka" : "Bireysel"}
                     </span>
                     <button
                       onClick={() => handleDeleteProduct(product)}
                       disabled={busyIds.has(`product-${product.id}`)}
-                      className="text-xs uppercase tracking-wide text-accent border border-accent px-3 py-1.5 hover:bg-accent hover:text-paper transition-colors disabled:opacity-50 shrink-0"
+                      className="text-xs uppercase tracking-wide text-primary border border-primary px-3 py-1.5 hover:bg-primary hover:text-primary-ink transition-colors disabled:opacity-50 shrink-0"
                     >
                       {busyIds.has(`product-${product.id}`) ? "Siliniyor..." : "Sil"}
                     </button>
@@ -334,22 +334,22 @@ export default function AdminPage() {
 
             {tab === "outfits" && (
               <div className="border border-white/6 divide-y divide-white/6">
-                {filteredOutfits.length === 0 && <p className="p-6 text-sm text-gray-500">Kombin bulunamadı.</p>}
+                {filteredOutfits.length === 0 && <p className="p-6 text-sm text-fg-muted">Kombin bulunamadı.</p>}
                 {filteredOutfits.map((outfit) => (
                   <div key={outfit.id} className="flex items-center gap-4 p-3">
-                    <div className="relative w-12 h-12 shrink-0 bg-gray-100 overflow-hidden">
+                    <div className="relative w-12 h-12 shrink-0 bg-white/4 overflow-hidden">
                       <Image src={outfit.image_url} alt={outfit.title} fill sizes="48px" className="object-cover" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm text-ink truncate">{outfit.title}</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-sm text-fg truncate">{outfit.title}</p>
+                      <p className="text-xs text-fg-muted">
                         @{outfit.username} · {new Date(outfit.created_at).toLocaleDateString("tr-TR")}
                       </p>
                     </div>
                     <button
                       onClick={() => handleDeleteOutfit(outfit)}
                       disabled={busyIds.has(`outfit-${outfit.id}`)}
-                      className="text-xs uppercase tracking-wide text-accent border border-accent px-3 py-1.5 hover:bg-accent hover:text-paper transition-colors disabled:opacity-50 shrink-0"
+                      className="text-xs uppercase tracking-wide text-primary border border-primary px-3 py-1.5 hover:bg-primary hover:text-primary-ink transition-colors disabled:opacity-50 shrink-0"
                     >
                       {busyIds.has(`outfit-${outfit.id}`) ? "Siliniyor..." : "Sil"}
                     </button>
@@ -360,13 +360,13 @@ export default function AdminPage() {
 
             {tab === "applications" && (
               <div className="border border-white/6 divide-y divide-white/6">
-                {applications.length === 0 && <p className="p-6 text-sm text-gray-500">Başvuru bulunamadı.</p>}
+                {applications.length === 0 && <p className="p-6 text-sm text-fg-muted">Başvuru bulunamadı.</p>}
                 {applications.map((application) => (
                   <div key={application.id} className="flex flex-col gap-3 p-4">
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-ink">{application.brand_name}</p>
-                        <p className="text-xs text-gray-500 mt-0.5">
+                        <p className="text-sm font-medium text-fg">{application.brand_name}</p>
+                        <p className="text-xs text-fg-muted mt-0.5">
                           @{application.username} · {new Date(application.created_at).toLocaleDateString("tr-TR")}
                         </p>
                         {application.website && (
@@ -374,7 +374,7 @@ export default function AdminPage() {
                             href={application.website}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs text-accent underline underline-offset-4 mt-1 inline-block"
+                            className="text-xs text-primary underline underline-offset-4 mt-1 inline-block"
                           >
                             {application.website}
                           </a>
@@ -383,10 +383,10 @@ export default function AdminPage() {
                       <span
                         className={`text-[10px] uppercase tracking-wide px-2 py-0.5 shrink-0 border ${
                           application.status === "pending"
-                            ? "border-neutral-300 text-gray-500"
+                            ? "border-white/12 text-fg-muted"
                             : application.status === "approved"
-                              ? "border-green-600 text-green-600"
-                              : "border-red-600 text-red-600"
+                              ? "border-success text-success"
+                              : "border-danger text-danger"
                         }`}
                       >
                         {application.status === "pending"
@@ -397,7 +397,7 @@ export default function AdminPage() {
                       </span>
                     </div>
 
-                    {application.message && <p className="text-sm text-gray-600">{application.message}</p>}
+                    {application.message && <p className="text-sm text-fg-muted">{application.message}</p>}
 
                     {application.status === "pending" && (
                       <div className="flex gap-3">
@@ -411,7 +411,7 @@ export default function AdminPage() {
                         <button
                           onClick={() => handleReject(application)}
                           disabled={busyIds.has(`app-${application.id}`)}
-                          className="text-xs uppercase tracking-wide text-gray-500 border border-neutral-300 px-6 py-3 hover:border-primary hover:text-ink transition-colors disabled:opacity-50"
+                          className="text-xs uppercase tracking-wide text-fg-muted border border-white/12 px-6 py-3 hover:border-primary hover:text-fg transition-colors disabled:opacity-50"
                         >
                           {busyIds.has(`app-${application.id}`) ? "İşleniyor..." : "Reddet"}
                         </button>

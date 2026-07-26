@@ -186,9 +186,9 @@ export default function FeedLoadMore({
       )}
 
       <div ref={sentinelRef} className="h-10" />
-      {loading && <p className="text-center text-xs text-gray-500 py-4">Yükleniyor...</p>}
+      {loading && <p className="text-center text-xs text-fg-muted py-4">Yükleniyor...</p>}
       {done && items.length > 0 && (
-        <p className="text-center text-xs text-gray-500 py-4">Akışın sonuna geldin.</p>
+        <p className="text-center text-xs text-fg-muted py-4">Akışın sonuna geldin.</p>
       )}
     </>
   );

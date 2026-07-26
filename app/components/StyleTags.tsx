@@ -53,14 +53,14 @@ export default function StyleTags({
         tags.map((tag) => (
           <span
             key={tag}
-            className="border border-primary text-ink text-[11px] uppercase tracking-[0.16em] px-3 py-1"
+            className="border border-primary text-fg text-[11px] uppercase tracking-[0.16em] px-3 py-1"
           >
             {tag}
           </span>
         ))}
 
       {!editing && tags.length === 0 && isOwner && (
-        <span className="text-xs text-gray-500">Henüz moda kimliği seçilmedi.</span>
+        <span className="text-xs text-fg-muted">Henüz moda kimliği seçilmedi.</span>
       )}
 
       {isOwner && !editing && (
@@ -69,7 +69,7 @@ export default function StyleTags({
             setDraft(tags);
             setEditing(true);
           }}
-          className="flex items-center gap-1 text-xs text-gray-500 hover:text-accent transition-colors"
+          className="flex items-center gap-1 text-xs text-fg-muted hover:text-primary transition-colors"
         >
           <Pencil size={12} />
           Düzenle
@@ -77,7 +77,7 @@ export default function StyleTags({
       )}
 
       {editing && (
-        <div className="w-full border border-white/6 bg-surface p-4 mt-1">
+        <div className="w-full border border-white/6 bg-white/4 p-4 mt-1">
           <div className="flex flex-wrap gap-2 mb-4">
             {STYLE_TAGS.map((tag) => {
               const selected = draft.includes(tag);
@@ -87,8 +87,8 @@ export default function StyleTags({
                   onClick={() => toggleDraftTag(tag)}
                   className={`text-[11px] uppercase tracking-[0.16em] px-3 py-1 border transition-colors ${
                     selected
-                      ? "bg-primary text-dark border-primary"
-                      : "border-neutral-300 text-gray-600 hover:border-primary"
+                      ? "bg-primary text-primary-ink border-primary"
+                      : "border-white/12 text-fg-muted hover:border-primary"
                   }`}
                 >
                   {tag}
@@ -102,7 +102,7 @@ export default function StyleTags({
             </button>
             <button
               onClick={() => setEditing(false)}
-              className="text-xs text-gray-500 hover:text-ink transition-colors"
+              className="text-xs text-fg-muted hover:text-fg transition-colors"
             >
               Vazgeç
             </button>

@@ -7,14 +7,14 @@ export default function OpacityIndicator({ score }: { score: number | null }) {
 
   return (
     <div>
-      <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1.5">
+      <p className="text-xs font-medium text-fg-muted uppercase tracking-wide mb-1.5">
         Opaklık {score}/5
       </p>
       <div className="flex items-center gap-2" role="img" aria-label={`Opaklık ${score}/5`}>
         {DOTS.map((dot) => (
           <span
             key={dot}
-            className={`w-3 h-3 rounded-full ${dot <= score ? "bg-primary" : "bg-dark-3"}`}
+            className={`w-3 h-3 rounded-full ${dot <= score ? "bg-primary" : "bg-white/6"}`}
           />
         ))}
       </div>

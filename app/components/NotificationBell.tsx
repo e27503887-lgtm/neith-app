@@ -191,10 +191,10 @@ export default function NotificationBell() {
       {open && (
         <div className="absolute right-0 mt-1 w-[85vw] max-w-80 overflow-hidden rounded-2xl border border-white/8 bg-canvas-raised/95 backdrop-blur-xl z-50 text-left">
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/6">
-            <span className="text-sm font-semibold text-ink">Bildirimler</span>
+            <span className="text-sm font-semibold text-fg">Bildirimler</span>
             <button
               onClick={handleMarkAllRead}
-              className="text-xs text-gray-500 hover:text-accent transition-colors"
+              className="text-xs text-fg-muted hover:text-primary transition-colors"
             >
               Tümünü okundu işaretle
             </button>
@@ -202,18 +202,18 @@ export default function NotificationBell() {
 
           <div className="max-h-96 overflow-y-auto divide-y divide-white/6">
             {notifications.length === 0 ? (
-              <p className="text-sm text-gray-500 text-center py-8">Henüz bildirimin yok.</p>
+              <p className="text-sm text-fg-muted text-center py-8">Henüz bildirimin yok.</p>
             ) : (
               notifications.map((n) => (
                 <button
                   key={n.id}
                   onClick={() => handleNotificationClick(n)}
-                  className={`block w-full text-left px-4 py-3 text-sm hover:bg-gray-100 ${
-                    n.is_read ? "bg-paper" : "bg-gray-50"
+                  className={`block w-full text-left px-4 py-3 text-sm hover:bg-white/4 ${
+                    n.is_read ? "bg-canvas" : "bg-white/2"
                   }`}
                 >
-                  <p className="text-ink">{formatMessage(n)}</p>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-fg">{formatMessage(n)}</p>
+                  <p className="text-xs text-fg-muted mt-0.5">
                     {new Date(n.created_at).toLocaleDateString("tr-TR")}
                   </p>
                 </button>

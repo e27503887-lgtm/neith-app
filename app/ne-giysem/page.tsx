@@ -70,16 +70,16 @@ export default function NeGiysemPage() {
   if (checking || !token) return null;
 
   return (
-    <main className="min-h-screen bg-paper pt-24 pb-24 px-6">
+    <main className="min-h-screen bg-canvas pt-24 pb-24 px-6">
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
-          <p className="text-xs uppercase tracking-[0.24em] text-neutral-500 mb-2">Neith Stil</p>
-          <h1 className="text-4xl tracking-tight text-ink">Ne Giysem?</h1>
+          <p className="text-xs uppercase tracking-[0.24em] text-fg-muted mb-2">Neith Stil</p>
+          <h1 className="text-4xl tracking-tight text-fg">Ne Giysem?</h1>
         </div>
 
         {error === "rate_limit" ? (
           <div className="border border-white/6 bg-white/4 p-8 text-center flex flex-col items-center gap-4">
-            <p className="text-ink">Bugünlük stil hakkın doldu, yarın devam ✨</p>
+            <p className="text-fg">Bugünlük stil hakkın doldu, yarın devam ✨</p>
             <Link href="/outfits" className="btn-primary">
               Kombinlere göz at
             </Link>
@@ -98,7 +98,7 @@ export default function NeGiysemPage() {
         ) : (
           <>
             {lockedItemIds.length > 0 && (
-              <p className="mb-4 text-xs text-primary bg-dark-2 border border-primary/40 rounded-md px-3 py-2">
+              <p className="mb-4 text-xs text-primary bg-white/4 border border-primary/40 rounded-md px-3 py-2">
                 Dolabından seçtiğin parça her kombinde yer alacak.
               </p>
             )}
@@ -107,7 +107,7 @@ export default function NeGiysemPage() {
         )}
 
         {error === "generic" && (
-          <p className="mt-4 text-sm text-red-500">Bir şeyler ters gitti, tekrar dener misin?</p>
+          <p className="mt-4 text-sm text-danger">Bir şeyler ters gitti, tekrar dener misin?</p>
         )}
       </div>
     </main>
@@ -122,7 +122,7 @@ function LoadingState() {
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className="shrink-0 w-[85vw] max-w-sm h-96 bg-dark-2 border border-dark-3 motion-safe:animate-pulse"
+            className="shrink-0 w-[85vw] max-w-sm h-96 bg-white/4 border border-white/12 motion-safe:animate-pulse"
           />
         ))}
       </div>

@@ -15,7 +15,7 @@ function MediaTile({
   priority?: boolean;
 }) {
   return (
-    <div className="relative w-full h-full overflow-hidden bg-neutral-100">
+    <div className="relative w-full h-full overflow-hidden bg-white/4">
       {item.type === "video" ? (
         <>
           <video src={item.url} className="absolute inset-0 w-full h-full object-cover" muted preload="none" />

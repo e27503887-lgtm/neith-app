@@ -40,14 +40,14 @@ export default async function BrandsPage() {
         <PageHeader eyebrow="Marka Vitrini" title="Markalar" />
 
         {brands.length === 0 ? (
-          <p className="text-neutral-500 text-sm">Henüz vitrine çıkan bir marka yok.</p>
+          <p className="text-fg-muted text-sm">Henüz vitrine çıkan bir marka yok.</p>
         ) : (
           <div className="flex flex-col gap-16">
             {brands.map((brand) => (
               <Link
                 key={brand.id}
                 href={`/brands/${brand.username}`}
-                className="group relative block w-full aspect-[16/7] overflow-hidden bg-neutral-100"
+                className="group relative block w-full aspect-[16/7] overflow-hidden bg-white/4"
               >
                 {brand.cover ? (
                   <Image
@@ -58,7 +58,7 @@ export default async function BrandsPage() {
                     className="object-cover grayscale motion-safe:transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-neutral-200" />
+                  <div className="absolute inset-0 bg-white/6" />
                 )}
                 <div className="absolute inset-0 bg-black/40 transition-colors duration-200 ease-in-out group-hover:bg-black/25" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">

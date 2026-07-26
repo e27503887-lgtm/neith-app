@@ -76,8 +76,8 @@ export default async function ProductDetailPage({ params }: Props) {
 
   if (!product) {
     return (
-      <main className="min-h-screen bg-paper pt-24 px-6 flex items-center justify-center">
-        <p className="text-gray-500">İlan bulunamadı.</p>
+      <main className="min-h-screen bg-canvas pt-24 px-6 flex items-center justify-center">
+        <p className="text-fg-muted">İlan bulunamadı.</p>
       </main>
     );
   }

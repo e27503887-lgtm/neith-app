@@ -291,13 +291,13 @@ export default function AddWardrobeItemModal({
         <div className="flex items-start justify-between gap-4 p-6 pb-4 shrink-0">
           <div>
             <p className="section-label mb-1">Dolabım</p>
-            <h2 className="text-xl text-ink">{isEdit ? "Parçayı Düzenle" : "Parça Ekle"}</h2>
+            <h2 className="text-xl text-fg">{isEdit ? "Parçayı Düzenle" : "Parça Ekle"}</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="text-gray-500 hover:text-ink transition-colors"
+            className="text-fg-muted hover:text-fg transition-colors"
           >
             <X size={16} />
           </button>
@@ -328,7 +328,7 @@ export default function AddWardrobeItemModal({
               <button
                 type="button"
                 onClick={() => cameraInputRef.current?.click()}
-                className="w-full flex items-center gap-3 border border-neutral-300 px-4 py-3 text-sm text-ink hover:border-primary transition-colors"
+                className="w-full flex items-center gap-3 border border-white/12 px-4 py-3 text-sm text-fg hover:border-primary transition-colors"
               >
                 <Camera size={16} strokeWidth={1.5} />
                 Fotoğraf Çek / Yükle
@@ -336,7 +336,7 @@ export default function AddWardrobeItemModal({
               <button
                 type="button"
                 onClick={() => galleryInputRef.current?.click()}
-                className="w-full flex items-center gap-3 border border-neutral-300 px-4 py-3 text-sm text-ink hover:border-primary transition-colors"
+                className="w-full flex items-center gap-3 border border-white/12 px-4 py-3 text-sm text-fg hover:border-primary transition-colors"
               >
                 <Images size={16} strokeWidth={1.5} />
                 Galeriden Seç
@@ -345,7 +345,7 @@ export default function AddWardrobeItemModal({
                 type="button"
                 onClick={loadOwnProducts}
                 disabled={ownProducts !== null && ownProducts.length === 0}
-                className="w-full flex items-center gap-3 border border-neutral-300 px-4 py-3 text-sm text-ink hover:border-primary transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                className="w-full flex items-center gap-3 border border-white/12 px-4 py-3 text-sm text-fg hover:border-primary transition-colors disabled:opacity-40 disabled:pointer-events-none"
               >
                 <Tag size={16} strokeWidth={1.5} />
                 {ownProducts !== null && ownProducts.length === 0
@@ -374,35 +374,35 @@ export default function AddWardrobeItemModal({
                 </div>
               )}
 
-              {error && <p className="text-sm text-red-600 dark:text-red-400 mt-2">{error}</p>}
+              {error && <p className="text-sm text-danger mt-2">{error}</p>}
             </div>
           ) : (
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 {previewUrl && (
-                  <div className="relative w-16 h-16 shrink-0 overflow-hidden border border-white/6 bg-neutral-50">
+                  <div className="relative w-16 h-16 shrink-0 overflow-hidden border border-white/6 bg-white/2">
                     <Image src={previewUrl} alt="Önizleme" fill sizes="64px" className="object-cover" />
                   </div>
                 )}
                 <button
                   type="button"
                   onClick={handleChangePhoto}
-                  className="text-xs uppercase tracking-wide text-gray-500 hover:text-accent transition-colors"
+                  className="text-xs uppercase tracking-wide text-fg-muted hover:text-primary transition-colors"
                 >
                   Fotoğrafı Değiştir
                 </button>
               </div>
 
               {analyzingPhoto && (
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-fg-muted">
                   Fotoğraf işleniyor... (ilk kullanımda birkaç saniye sürebilir)
                 </p>
               )}
 
               {dominantColor && (
-                <p className="flex items-center gap-2 text-xs text-gray-500">
+                <p className="flex items-center gap-2 text-xs text-fg-muted">
                   <span
-                    className="w-4 h-4 rounded-full border border-neutral-300 shrink-0"
+                    className="w-4 h-4 rounded-full border border-white/12 shrink-0"
                     style={{ backgroundColor: dominantColor }}
                   />
                   Baskın renk otomatik algılandı.
@@ -429,7 +429,7 @@ export default function AddWardrobeItemModal({
                 <button
                   type="button"
                   onClick={() => setDetailsOpen((open) => !open)}
-                  className="flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-ink transition-colors"
+                  className="flex items-center gap-1.5 text-sm font-medium text-fg-body hover:text-fg transition-colors"
                 >
                   Detayları Ekle (opsiyonel)
                   <ChevronDown
@@ -448,7 +448,7 @@ export default function AddWardrobeItemModal({
                 )}
               </div>
 
-              {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+              {error && <p className="text-sm text-danger">{error}</p>}
 
               <button type="button" onClick={handleSubmit} disabled={busy} className="btn-primary w-full">
                 {preparing

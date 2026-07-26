@@ -47,11 +47,11 @@ export default function BrandProfileHeader({
   const identity = (
     <div className="flex items-end gap-4">
       <div className="relative w-20 h-20 md:w-28 md:h-28 shrink-0 translate-y-6 md:translate-y-8">
-        <div className="w-full h-full rounded-full overflow-hidden border-4 border-paper shadow-xl bg-neutral-200 relative">
+        <div className="w-full h-full rounded-full overflow-hidden border-4 border-canvas shadow-xl bg-white/6 relative">
           {avatar_url ? (
             <Image src={avatar_url} alt={username} fill className="object-cover" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-2xl md:text-3xl font-semibold text-gray-600">
+            <div className="w-full h-full flex items-center justify-center text-2xl md:text-3xl font-semibold text-fg-muted">
               {username?.[0]?.toUpperCase()}
             </div>
           )}
@@ -62,7 +62,7 @@ export default function BrandProfileHeader({
           <h1 className="text-2xl md:text-4xl text-white tracking-tight truncate">
             {username}
           </h1>
-          <span className="bg-paper rounded-full p-0.5 flex items-center justify-center shrink-0">
+          <span className="bg-canvas rounded-full p-0.5 flex items-center justify-center shrink-0">
             <BrandBadge />
           </span>
         </div>
@@ -73,11 +73,11 @@ export default function BrandProfileHeader({
 
   return (
     <div>
-      <div className="relative w-full aspect-[16/5] bg-neutral-100">
+      <div className="relative w-full aspect-[16/5] bg-white/4">
         {banner_url ? (
           <Image src={banner_url} alt={`${username} banner`} fill priority className="object-cover" />
         ) : (
-          <div className="absolute inset-0 bg-neutral-100" />
+          <div className="absolute inset-0 bg-white/4" />
         )}
         <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 to-transparent" />
 
@@ -95,14 +95,14 @@ export default function BrandProfileHeader({
       <div className="max-w-6xl mx-auto px-6 md:px-10 pt-10 md:pt-12 pb-6 border-b border-white/6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-sm text-gray-600 leading-6">
+            <p className="text-sm text-fg-muted leading-6">
               {bio || "Bu markanın henüz bir tanıtımı yok."}
             </p>
-            <p className="mt-3 text-xs uppercase tracking-wide text-gray-500">
+            <p className="mt-3 text-xs uppercase tracking-wide text-fg-muted">
               {productCount} ürün · {followerCount} takipçi · Katılım: {joinedLabel}
             </p>
             {showWardrobeValue && typeof wardrobeValue === "number" && (
-              <p className="mt-3 font-semibold text-lg text-ink">
+              <p className="mt-3 font-semibold text-lg text-fg">
                 Gardırop Değeri: {wardrobeValue.toLocaleString("tr-TR")} ₺
               </p>
             )}
