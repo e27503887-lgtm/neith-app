@@ -13,12 +13,14 @@ import ComposePostHost from "./ComposePostHost";
 import InstallPWAButton from "./InstallPWAButton";
 
 // Global site "chrome"u (header/footer/nav ve markalı yardımcılar) yalnızca
-// normal route'larda render eder. /kutlama izole bir sürpriz route'tur:
-// marka izolasyonu gereği orada HİÇBİR chrome (nav/footer/tema yardımcıları)
-// görünmez ve sayfa kendi bağımsız görünümünü kullanır.
+// normal route'larda render eder. /kutlama ve /surpriz izole sürpriz
+// route'lardır: marka izolasyonu gereği orada HİÇBİR chrome (nav/footer/tema
+// yardımcıları) görünmez ve sayfalar kendi bağımsız görünümlerini kullanır.
+const ISOLATED_ROUTES = ["/kutlama", "/surpriz"];
+
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isolated = pathname?.startsWith("/kutlama");
+  const isolated = ISOLATED_ROUTES.some((r) => pathname?.startsWith(r));
 
   if (isolated) {
     return <>{children}</>;
