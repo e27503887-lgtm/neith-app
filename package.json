@@ -12,6 +12,7 @@
   "dependencies": {
     "@ai-sdk/openai": "^4.0.20",
     "@ai-sdk/react": "^4.0.40",
+    "@emailjs/browser": "^4.4.1",
     "@supabase/supabase-js": "^2.110.0",
     "@tensorflow-models/mobilenet": "^2.1.1",
     "@tensorflow/tfjs": "^4.22.0",
